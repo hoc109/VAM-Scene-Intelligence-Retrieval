@@ -18,10 +18,7 @@
 
 ## 2. Thử đổi một từ mà giữ nguyên hành động
 
-Hai mô tả dưới đây do nhóm dùng để minh họa cách tính, với `is_synthetic = true`. Chưa có video hay nhãn xác nhận. Các mô tả chỉ phục vụ bài tập này.
-
-- **A** · Ở các khung liên tiếp, một người đi bộ bước xuống đường rồi đi qua các sọc trắng trên vạch sang bên kia.
-- **B** · Một người đi bộ đứng chờ bên vạch kẻ đường. Qua các khung liên tiếp, người đó vẫn ở trên vỉa hè.
+Đầu vào là trường `caption` của A và B trong [segments.json](../../samples/day01/segments.json) và trường `query` trong [queries.json](queries.json). Nhóm 4 tự soạn hai mô tả và dựng [hai chuỗi ảnh minh họa](../../samples/day01/README.md) với `is_synthetic = true`. Các ảnh dùng cho bài quan sát của CV01. TF-IDF chỉ xử lý văn bản.
 
 Lượt 1 dùng nguyên văn A và B. Lượt 2 thay “Qua các khung” bằng “Trong các khung” ở B. Mỗi lượt dựng lại từ điển TF-IDF từ đúng hai mô tả, sau đó chấm cùng năm câu. Điểm làm tròn đến bốn chữ số thập phân.
 
@@ -37,29 +34,7 @@ Lượt 1 dùng nguyên văn A và B. Lượt 2 thay “Qua các khung” bằng
 
 Đây là ví dụ về độ nhạy với cách viết trên một tập rất nhỏ. Q05 không chỉ định hành động nên việc đổi thứ hạng của câu này chưa cho thấy lỗi. Chưa có kết quả của mô hình ngữ nghĩa để so sánh.
 
-<details>
-<summary>Chạy lại hai lượt bằng Python và scikit-learn</summary>
-
-Chạy đoạn sau trong thư mục có [queries.json](queries.json). Mỗi hàng tương ứng một câu từ Q01 đến Q05. Hai cột lần lượt là A và B. Biểu thức tách từ giữ cả tiếng chỉ có một ký tự như “ở”.
-
-```python
-import json
-from pathlib import Path
-from sklearn.feature_extraction.text import TfidfVectorizer
-
-rows = json.loads(Path("queries.json").read_text(encoding="utf-8"))
-queries = [row["query"] for row in rows]
-a = "Ở các khung liên tiếp, một người đi bộ bước xuống đường rồi đi qua các sọc trắng trên vạch sang bên kia."
-b = "Một người đi bộ đứng chờ bên vạch kẻ đường. Qua các khung liên tiếp, người đó vẫn ở trên vỉa hè."
-
-for desc in (b, b.replace("Qua các khung", "Trong các khung")):
-    model = TfidfVectorizer(token_pattern=r"(?u)\b\w+\b")
-    docs = model.fit_transform([a, desc])
-    scores = model.transform(queries) @ docs.T
-    print(scores.toarray().round(4))
-```
-
-</details>
+Để chạy lại, dùng `python run_demo.py` trong thư mục chứa [run_demo.py](run_demo.py) với scikit-learn. Mỗi hàng là một câu, bốn cột lần lượt là điểm A và B của hai lượt. Biểu thức tách từ giữ cả tiếng chỉ có một ký tự như “ở”. Lượt 2 chỉ thay mô tả trong bộ nhớ, giữ nguyên tệp mẫu.
 
 ## 3. Vì sao phải giữ thứ tự khung hình?
 

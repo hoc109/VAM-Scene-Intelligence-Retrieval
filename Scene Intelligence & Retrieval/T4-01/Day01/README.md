@@ -2,7 +2,9 @@
 
 **T4-01 → T5-03 · BG01 · Sáng ngày 1**
 
-Đây là phác thảo để chọn dữ liệu. A và B là tên tạm. Nhóm chưa có ảnh nguồn, mã đoạn hay mốc thời gian đã xác nhận cho hai phác thảo này.
+Trong khi chờ dữ liệu thật từ Nhóm 5, dùng [hai chuỗi minh họa của Nhóm 4](../../samples/day01/README.md). Cả hai bắt đầu bằng cùng một ảnh. Từ khung thứ hai, người ở A đi vào vùng vạch, còn người ở B vẫn ở mép vỉa hè. Những quan sát này chỉ áp dụng cho ảnh giả lập.
+
+Khi có nguồn thật, cần xác nhận lại mã đoạn, kênh và thời điểm với T5-03. Phần dưới dùng để chọn mẫu thật.
 
 ## Nội dung gửi T5-03
 

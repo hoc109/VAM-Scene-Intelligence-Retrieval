@@ -39,7 +39,7 @@ Mỗi người giữ một mã trong cả hai tuần. Tìm mã của mình trong
 
 ### Ngày 1 · Xác định người tìm kiếm và đơn vị kết quả
 
-Tài liệu ngày 1 · [CV01 – Phác thảo A/B cho T5-03](T4-01/Day01/README.md) · [CV02 – Nghiên cứu và phân tích năm truy vấn](T4-02/Day01/README.md)
+Tài liệu ngày 1 · [Mẫu A/B giả lập và cách chạy](samples/day01/README.md) · [CV01 – Phác thảo A/B cho T5-03](T4-01/Day01/README.md) · [CV02 – Nghiên cứu và phân tích năm truy vấn](T4-02/Day01/README.md)
 
 | Người phụ trách | Việc thực hiện | Đầu ra để kiểm tra |
 | --- | --- | --- |

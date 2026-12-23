@@ -6,6 +6,7 @@ Khi người dùng hỏi “Tìm người đi bộ đang qua đường trên v�
 
 | Tài liệu | Dùng để làm gì |
 | --- | --- |
+| [Mẫu A/B giả lập và cách chạy](../../samples/day01/README.md) | Xem 8 khung, tra thời gian và chạy lại hai lượt TF-IDF trong lúc chờ dữ liệu Nhóm 5. |
 | [Ghi chú nghiên cứu](research_notes.md) | Giải thích cách tính điểm và thử đổi một từ trong mô tả để thấy thứ hạng thay đổi. |
 | [Phân tích truy vấn](query_analysis.md) | Tách ý câu gốc, so sánh năm cách hỏi và xác định bằng chứng cần xem. |
 | [Năm câu dạng JSON](queries.json) | Dùng trường `query` làm đầu vào tìm kiếm và giữ `query_id` để đối chiếu kết quả. |
@@ -15,7 +16,7 @@ Khi người dùng hỏi “Tìm người đi bộ đang qua đường trên v�
 
 Q01, Q02 và Q03 cùng yêu cầu một người đang đi qua phần đường có vạch. Q04 chuyển sang người đứng chờ bên vạch. Q05 chỉ yêu cầu người ở gần vạch, nên chưa thể loại một đoạn chỉ vì người đó đang đứng yên.
 
-Trong phép thử bằng từ khóa trên hai mô tả tự soạn, Q01 và Q02 xếp đoạn đứng chờ lên đầu, còn Q03 xếp đoạn đang qua đường lên đầu. Cả ba câu cùng ý nhưng cho thứ hạng khác nhau. Đây là ca cần kiểm tra lại khi so sánh với tìm kiếm ngữ nghĩa.
+Trong lượt đầu, [chương trình thử](run_demo.py) dùng hai mô tả trong [bộ mẫu](../../samples/day01/segments.json). Q01 và Q02 xếp đoạn đứng chờ lên đầu, còn Q03 xếp đoạn đang qua đường lên đầu. Cả ba câu cùng ý nhưng cho thứ hạng khác nhau. Khi thay “Qua các khung” bằng “Trong các khung” ở B, cả ba câu đều xếp A lên đầu. Điểm chỉ dựa trên văn bản. Chưa thử khả năng nhận diện hành động từ ảnh.
 
 ## Bàn giao trong nhóm
 

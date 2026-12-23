@@ -1,0 +1,36 @@
+[
+  {
+    "segment_id": "A",
+    "dataset_version": "t4-day01-synthetic-v1",
+    "is_synthetic": true,
+    "scene_id": "t4_sim_001",
+    "sensor_id": "SIM_FIXED",
+    "start_us": 0,
+    "end_us": 4000000,
+    "representative_frame_id": "f02",
+    "caption": "Ở các khung liên tiếp, một người đi bộ bước xuống đường rồi đi qua các sọc trắng trên vạch sang bên kia.",
+    "frames": [
+      {"frame_id": "f00", "timestamp_us": 0, "path": "frames/001_00.png"},
+      {"frame_id": "f01", "timestamp_us": 1000000, "path": "frames/001_01.png"},
+      {"frame_id": "f02", "timestamp_us": 2000000, "path": "frames/001_02.png"},
+      {"frame_id": "f03", "timestamp_us": 3000000, "path": "frames/001_03.png"}
+    ]
+  },
+  {
+    "segment_id": "B",
+    "dataset_version": "t4-day01-synthetic-v1",
+    "is_synthetic": true,
+    "scene_id": "t4_sim_002",
+    "sensor_id": "SIM_FIXED",
+    "start_us": 0,
+    "end_us": 4000000,
+    "representative_frame_id": "f02",
+    "caption": "Một người đi bộ đứng chờ bên vạch kẻ đường. Qua các khung liên tiếp, người đó vẫn ở trên vỉa hè.",
+    "frames": [
+      {"frame_id": "f00", "timestamp_us": 0, "path": "frames/002_00.png"},
+      {"frame_id": "f01", "timestamp_us": 1000000, "path": "frames/002_01.png"},
+      {"frame_id": "f02", "timestamp_us": 2000000, "path": "frames/002_02.png"},
+      {"frame_id": "f03", "timestamp_us": 3000000, "path": "frames/002_03.png"}
+    ]
+  }
+]
