@@ -1,0 +1,25 @@
+# CV02 · Tìm đúng hành động của người đi bộ
+
+**Nhóm 4 · T4-02 · Ngày 1**
+
+Khi người dùng hỏi “Tìm người đi bộ đang qua đường trên vạch”, họ cần mở đúng đoạn người đó đang di chuyển. Một ảnh có người và vạch chỉ giúp tìm ứng viên.
+
+| Tài liệu | Dùng để làm gì |
+| --- | --- |
+| [Ghi chú nghiên cứu](research_notes.md) | Giải thích cách tính điểm và thử đổi một từ trong mô tả để thấy thứ hạng thay đổi. |
+| [Phân tích truy vấn](query_analysis.md) | Tách ý câu gốc, so sánh năm cách hỏi và xác định bằng chứng cần xem. |
+| [Năm câu dạng JSON](queries.json) | Dùng trường `query` làm đầu vào tìm kiếm và giữ `query_id` để đối chiếu kết quả. |
+| [Phác thảo A/B của T4-01](../../T4-01/Day01/README.md) | Chọn hai đoạn có bối cảnh gần giống nhau để kiểm tra khả năng phân biệt hành động. |
+
+## Kết quả ngày 1
+
+Q01, Q02 và Q03 cùng yêu cầu một người đang đi qua phần đường có vạch. Q04 chuyển sang người đứng chờ bên vạch. Q05 chỉ yêu cầu người ở gần vạch, nên chưa thể loại một đoạn chỉ vì người đó đang đứng yên.
+
+Trong phép thử bằng từ khóa trên hai mô tả tự soạn, Q01 và Q02 xếp đoạn đứng chờ lên đầu, còn Q03 xếp đoạn đang qua đường lên đầu. Cả ba câu cùng ý nhưng cho thứ hạng khác nhau. Đây là ca cần kiểm tra lại khi so sánh với tìm kiếm ngữ nghĩa.
+
+## Bàn giao trong nhóm
+
+- **T4-01** có thể dùng năm câu này để mở rộng thành ít nhất tám câu thuộc bốn nhóm vào [ngày 3](../../task.md#ngay-3). Cần bổ sung truy vấn về bối cảnh và trường hợp không có kết quả.
+- **T4-04** có thể cân nhắc Q01 và Q04 làm cặp phát triển sau khi xác nhận mẫu. Chỉ dùng các ví dụ đã xem để thử quy trình. Giữ cảnh và câu đánh giá độc lập tách khỏi phần đã dùng để điều chỉnh cách tìm.
+
+Nhóm chưa kiểm chứng A/B trên ảnh thật. Các trường phân tích trong JSON mô tả yêu cầu của người tìm kiếm. Tệp không chứa đáp án cho bất kỳ đoạn nào.

@@ -1,0 +1,57 @@
+[
+  {
+    "query_id": "Q01",
+    "query": "Tìm người đi bộ đang qua đường trên vạch.",
+    "type": "original",
+    "object": "pedestrian",
+    "action": "crossing",
+    "location": "on_crosswalk",
+    "context": "road_traffic",
+    "temporal_state": "ongoing",
+    "intent": "scene_retrieval"
+  },
+  {
+    "query_id": "Q02",
+    "query": "Tìm người đang băng qua đường tại vạch dành cho người đi bộ.",
+    "type": "paraphrase",
+    "object": "pedestrian",
+    "action": "crossing",
+    "location": "on_crosswalk",
+    "context": "road_traffic",
+    "temporal_state": "ongoing",
+    "intent": "scene_retrieval"
+  },
+  {
+    "query_id": "Q03",
+    "query": "Đoạn nào có người đang đi sang phía bên kia đường theo lối kẻ sọc dành cho người đi bộ?",
+    "type": "paraphrase",
+    "object": "pedestrian",
+    "action": "crossing",
+    "location": "on_crosswalk",
+    "context": "road_traffic",
+    "temporal_state": "ongoing",
+    "intent": "scene_retrieval"
+  },
+  {
+    "query_id": "Q04",
+    "query": "Tìm người đi bộ đang đứng chờ bên vạch qua đường.",
+    "type": "contrast",
+    "object": "pedestrian",
+    "action": "waiting",
+    "location": "beside_crosswalk",
+    "context": "road_traffic",
+    "temporal_state": "ongoing",
+    "intent": "scene_retrieval"
+  },
+  {
+    "query_id": "Q05",
+    "query": "Tìm người đi bộ ở gần vạch qua đường.",
+    "type": "ambiguous",
+    "object": "pedestrian",
+    "action": null,
+    "location": "near_crosswalk",
+    "context": "road_traffic",
+    "temporal_state": null,
+    "intent": "scene_retrieval"
+  }
+]
