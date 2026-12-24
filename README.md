@@ -1,6 +1,12 @@
-# VAM · Kế hoạch phối hợp 10 ngày làm việc đầu tiên
+# VAM · Kế hoạch 10 ngày làm việc đầu tiên
 
 **5 nhóm · 26 thành viên · Tuần 1–2 của kỳ thực tập 6 tuần**
+
+> **Cập nhật từ mentor** · Mỗi nhóm thực hiện một PoC độc lập. Các mốc giao nhận giữa các nhóm trong phương án cũ bên dưới đã hết hiệu lực.
+>
+> **Nhóm 4** tự chuẩn bị dữ liệu, mô tả cảnh kiểu CoVLA và tìm cảnh bằng ngôn ngữ tự nhiên. Tra [lịch 10 ngày hiện hành](Scene%20Intelligence%20%26%20Retrieval/task.md#lich), [kế hoạch T4-04](Scene%20Intelligence%20%26%20Retrieval/T4-04.md#lich-lam-viec) và [hướng dẫn ngày 1](Scene%20Intelligence%20%26%20Retrieval/Ngay-01/Huong-dan.md). Các mốc BG01–BG35 diễn ra trong nhóm, BG36–BG40 dành cho báo cáo mentor.
+
+## Phương án phối hợp cũ · Lưu để đối chiếu
 
 Đến cuối ngày 10, mỗi nhóm cần giải thích được cách tiếp cận đã chọn, dữ liệu cần dùng, kết quả đã kiểm chứng và cách nghiệm thu bản thử nghiệm (PoC) trong tuần 3–4. Cả năm nhóm cùng thử dữ liệu vào ngày 5 và ngày 8 để phát hiện sớm sai khác về thời gian, tọa độ và cách mở cảnh.
 
