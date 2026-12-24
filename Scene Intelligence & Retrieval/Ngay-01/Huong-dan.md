@@ -6,7 +6,7 @@
 
 > **Đích của ngày 1.** Dùng cùng một cảnh để trả lời hai câu hỏi. “Điều gì đang xảy ra, bằng chứng ở đâu?” và “Nếu mô tả tình huống ấy bằng lời, hệ thống phải tìm lại đoạn nào?”
 
-Nhóm tự chuẩn bị nguồn, câu hỏi, mẫu đầu ra và cách kiểm tra. Nếu chưa có quyền đọc video, dùng A/B/D giả lập để thảo luận và ghi rõ phần chưa xác minh. Hôm nay tập trung thống nhất yêu cầu. Các giờ dưới đây là gợi ý theo lịch BG01–BG04.
+Nhóm làm việc với [BDD100K, CoVLA và Waymo E2E](../Nghien-cuu/README.md#ba-nguon). Viết câu hỏi và mô tả cảnh bằng tiếng Việt. Nếu chưa có quyền đọc video, dùng A/B/D giả lập để thảo luận và ghi rõ phần chưa xác minh. Hôm nay tập trung thống nhất yêu cầu. Các giờ dưới đây là gợi ý theo lịch BG01–BG04.
 
 ## Buổi sáng · Giao việc trong 15 phút
 
@@ -53,9 +53,9 @@ Nhóm tự chuẩn bị nguồn, câu hỏi, mẫu đầu ra và cách kiểm tr
 
 | Vấn đề | Người chuẩn bị | Lúc xem lại |
 | --- | --- | --- |
-| Mức sử dụng cả ba bộ dữ liệu, nguồn sẵn có và quyền truy cập | T4-03 | Ngày 2 |
+| Gói dữ liệu, nơi lưu mẫu và quyền truy cập từng bộ | T4-03 | Ngày 2 |
 | Schema mẫu kiểu CoVLA, cách ghi và chấm hành động Ego đề xuất | T4-01 cùng T4-04 | Ngày 3 |
-| Ngôn ngữ truy vấn, phiên bản Qwen4, phần cứng và cách dùng mô hình | T4-02 | Ngày 5 |
+| Phiên bản Qwen4, phần cứng và cách dùng mô hình với tiếng Việt | T4-02 | Ngày 5 |
 | Ưu tiên tình huống hiếm, phạm vi gán nhãn, số mẫu và ngưỡng nghiệm thu | T4-04 | Ngày 5 và 9 |
 
 ## Kiểm tra cuối ngày

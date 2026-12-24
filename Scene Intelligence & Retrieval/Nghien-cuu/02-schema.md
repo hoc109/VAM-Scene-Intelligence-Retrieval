@@ -1,0 +1,60 @@
+# 02 · Schema cho mô tả cảnh và bằng chứng
+
+[Điều phối](README.md) · [JSON Schema 0.1](scene.schema.json) · [Hai bản ghi giả lập](mau/canh.json) · [Đối chiếu ba nguồn](05-bao-cao.md#du-lieu)
+
+**T4-01** thiết kế ý nghĩa trường và mô tả. **T4-03** kiểm tra ánh xạ, khóa và thời gian. **T4-02** xác nhận trường dùng tìm kiếm. **T4-04** duyệt việc tách đáp án và khuyến nghị ở BG09, BG18 và BG22.
+
+## 1. Một đoạn có thể trả lời được gì?
+
+Trong bản ghi A, cửa sổ phát lại dài ba giây. P01 đứng ở mép trong giây đầu, sau đó bước lên vạch. Sự kiện E02 chỉ có bằng chứng trong [1,3). Khung xem trước ở giây 2. Nếu muốn biết xe Ego đã giảm tốc hay chưa, bản ghi này trả về *chưa rõ*. Có thể tìm lại phần diễn biến quan sát được mà vẫn giữ riêng lời đề xuất của người viết.
+
+Cách tách thông tin này lấy cảm hứng từ [cách tạo mô tả của CoVLA](https://arxiv.org/abs/2408.10845) và [các trường gốc](https://huggingface.co/datasets/turing-motors/CoVLA-Dataset). Đây là thiết kế nội bộ của nhóm cho cả ba nguồn. Tên trường có thể điều chỉnh sau khi xem dữ liệu được cấp.
+
+## 2. Bốn loại bản ghi trong quá trình nghiên cứu
+
+| Loại | Đầu vào và trường chính | Người giữ và người sử dụng |
+| --- | --- | --- |
+| Cảnh có mô tả | Đối tượng, bối cảnh, khoảng, sự kiện, nguồn, `caption`, quan sát và khuyến nghị riêng. [Schema](scene.schema.json) áp dụng cho từng phần tử của [mảng cảnh](mau/canh.json). | T4-01 và T4-03. T4-02 nhận bản trích dành cho tìm. |
+| Câu hỏi | [Mảng truy vấn](mau/truy-van.json) có `query_id`, họ, kiểu hỏi, `language` là `vi` và nội dung tiếng Việt trong `query`. | T4-02. Dùng văn bản làm câu tìm. Mã chỉ để đối chiếu. |
+| Đáp án tham chiếu | Phiên bản tập, mã câu, mã cảnh, đoạn hoặc sự kiện, khoảng chuẩn, phán xét, lý do, người chấm. | T4-04 giữ [phiếu độc lập](../T4-04.md#phieu) ngoài chỉ mục. Không cung cấp nhãn đúng sai hay mốc chuẩn cho bộ xếp hạng. |
+| Kết quả truy xuất | Mã lượt, phương pháp, phiên bản, câu, hạng, điểm, mã đoạn, khoảng dự đoán nếu có, khoảng phát, khung xem và lý do. | T4-02 và T4-03 xuất sau truy vấn. T4-04 đối chiếu với đáp án sau khi chốt lượt. |
+
+**Quy ước tiếng Việt.** Người soạn giữ nguyên bản gốc của nguồn ở nơi được phép. Viết mô tả tiếng Việt từ bằng chứng, kiểm lại chủ thể, hành động, phủ định và mốc thời gian. Nếu dữ liệu nguồn có chú thích sẵn, lưu tham chiếu để đối chiếu và ghi rõ ai tạo mô tả dùng để tìm. Kiểm `language = "vi"` khi chọn bản ghi cho đợt thử này. Schema chung vẫn cho phép dùng mã ngôn ngữ khác khi phạm vi thay đổi.
+
+**Chỉ mục thử đầu tiên** nhận `segment_id` và `caption` quan sát. Khi thêm bộ lọc, chỉ nhận những thuộc tính mà hệ thống có thể lấy được ở lúc tìm và đã thống nhất cho cả hai phương pháp. Mã hóa lại nếu đổi mô hình biểu diễn. Không đưa toàn bộ JSON, nội dung khuyến nghị, các trường bổ sung tùy ý hay đáp án vào văn bản để tìm.
+
+## 3. Từ điển trường của một bản ghi cảnh
+
+| Nhóm trường bắt buộc ở bản 0.1 | Kiểu dữ liệu và ý nghĩa | Điều cần kiểm bằng mắt hoặc logic bổ sung |
+| --- | --- | --- |
+| `schema_version`, `taxonomy_version` | Chuỗi chỉ phiên bản mẫu và từ điển. | Chọn đúng cách đọc trước khi ghép bản cũ với bản mới. |
+| `dataset_id`, `dataset_version`, `scene_id`, `segment_id`, `sensor_id`, `is_synthetic` | Năm chuỗi và một cờ đúng/sai. Định danh theo nguồn, phiên bản, cảnh gốc, đoạn và kênh. | Khi gộp nhiều nguồn, tạo mã đoạn duy nhất trong lượt thử và giữ bảng truy về khóa gốc. Tách tập theo cảnh gốc, tránh đưa camera khác của cùng cảnh sang tập độc lập. |
+| `start_us`, `end_us`, `representative_frame_id` | Hai số nguyên microgiây từ đầu cảnh, khung xem trước là chuỗi hoặc `null`. | `0 ≤ start_us < end_us`, đầu đóng cuối mở. Nếu thiếu khung, ghi chưa thể xem trước. |
+| `description_origin`, `language`, `caption` | Nguồn mô tả, mã ngôn ngữ `vi` và nội dung quan sát bằng tiếng Việt. | Tách bản người soạn, mô tả sẵn có và bản mô hình sinh. Lưu cấu hình để tái hiện. Tách đề xuất trước khi tìm. |
+| `entities`, `context`, `controls` | Mảng thực thể, thuộc tính bối cảnh và điều khiển. Thuộc tính có tên, giá trị, trạng thái, khoảng, mã chứng cứ. Điều khiển có `entity_id` và `applies_to`. | Trạng thái `observed` hoặc `absent` cần bằng chứng. Với `unknown` hoặc `not_applicable` dùng `null`. Đèn nhìn thấy nhưng chưa rõ hướng thì `applies_to` là `null`. |
+| `events` | Mỗi sự kiện có `event_id` riêng, `label` trong [danh mục](03-nhan-su-kien.md), `subject_id`, `relations` gồm vai trò và mã thực thể, khoảng, cờ biên trái/phải, mã chứng cứ. | Cùng chủ thể có thể có nhiều lần hành động. Kiểm xem sự kiện có đúng đối tượng và loại nhãn của phiên bản hiện tại. |
+| `evidence`, `gaps` | Mốc chứng cứ có mã, loại nguồn, tham chiếu, thời gian, diễn giải. Khoảng mất quan sát có chủ thể, hai biên và lý do. | Mở được tham chiếu đúng nguồn. Bằng chứng đặt trước và sau chuyển tiếp có thể nằm ngoài phần hành động nhưng phải nằm trong cửa sổ quan sát. |
+| `ego_observed`, `ego_recommendation` | Quan sát có trạng thái, danh sách mã sự kiện và lý do. Khuyến nghị có văn bản, trạng thái duyệt, chứng cứ hoặc cả trường bằng `null`. | Các mã sự kiện quan sát của Ego trỏ tới đúng xe. Khuyến nghị chưa duyệt không được tính thành phản ứng của xe. |
+
+Các mảng có thể rỗng khi chưa ghi nhận phần tử, ngoại trừ `evidence`. Dùng `extensions` tùy chọn để giữ thuộc tính theo nguồn, ví dụ thời gian tuyệt đối gốc, nhiều kênh, phương pháp đồng bộ, mã phiên bản mô hình hoặc liên kết từng nhận xét tới mốc chứng cứ. Khi đổi ý nghĩa, đơn vị hoặc trường bắt buộc, lập bản mới và bảng chuyển đổi. Giữ nguyên mẫu 0.1 để kiểm tra hồi quy.
+
+## 4. Từ ba nguồn về cùng cách biểu diễn
+
+- **BDD100K** · Thử ánh xạ `weather` vào `context`, đèn và màu đèn vào `entities` và `controls`. Tách gói ảnh tĩnh với gói có theo dõi. Không tự tạo nhãn E02 từ hộp người.
+- **CoVLA** · Kiểm tra khả năng ghép `frame_id`, `timestamp`, `vEgo`, `aEgo`, `brakePressed`, `caption`. Lưu giá trị gốc và đơn vị. Cần chuỗi tín hiệu để kết luận E07.
+- **Waymo E2E** · Tra `frame` cùng `past_states` để ghép hình ảnh với chuyển động của Ego. Lưu `intent` ở phần bối cảnh riêng nếu cần. Kiểm tra gốc tọa độ và mốc thời gian trước khi suy ra hành động.
+- **Cùng một phép thử** · Lấy hai thời điểm từ mẫu được phép sử dụng, lưu số gốc và hệ số chuyển đổi. Thử đi từ đoạn về nguồn rồi từ nguồn về đúng đoạn. Nếu chưa có bằng chứng về đơn vị, đánh dấu chưa chuyển đổi được. [Căn cứ và mục cần xác minh](05-bao-cao.md#du-lieu).
+
+## 5. Thử làm sai để biết giới hạn của schema
+
+[JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12) giúp kiểm kiểu và các trường bắt buộc. Các ràng buộc giữa bản ghi, ngữ nghĩa và thực tế cần được kiểm riêng. Mỗi người sao chép một mẫu rồi thay đúng một chi tiết để thử.
+
+| Ca kiểm | Kết quả cần thấy | Ai kiểm |
+| --- | --- | --- |
+| Thiếu `scene_id`, thêm `query_id` ở cấp gốc, hoặc ghi trạng thái Ego chưa rõ kèm mã sự kiện đã xảy ra | Bộ kiểm schema từ chối từng mẫu sai. | T4-03 |
+| Đảo đầu và cuối sự kiện, đặt khung xem ở đúng `end_us` | Kiểm tra thời gian từ chối, dù kiểu dữ liệu vẫn đúng. | T4-03 |
+| Đổi mã người sang một mã không tồn tại, nhập nhãn ngoài từ điển | Kiểm tra liên kết và phiên bản phát hiện mã lạ. | T4-01 |
+| Đổi lời đề xuất thành “Ego đã giảm tốc” trong mô tả A | Người duyệt phát hiện câu thiếu chứng cứ. Không dùng bản đó làm mô tả chuẩn. | T4-04 |
+| Thay riêng khuyến nghị, giữ nguyên phần quan sát | Với cùng cấu hình, nội dung gửi bộ tìm và điểm văn bản phải giữ nguyên. | T4-02 |
+
+**Để duyệt BG21–BG23**, lưu hai bản ghi, phiên bản, bảng chứng cứ và cách mở lại. Ví dụ hiện tại mô phỏng [kịch bản ba giây](../Ngay-01/Phieu-bai-toan.md#bang-chung). `SIM-A-F02` là mã minh họa ở giây 2. Các tệp [ảnh bốn giây](../samples/day01/README.md) thuộc bộ khác. Không ghép hai bộ bằng chữ A/B.

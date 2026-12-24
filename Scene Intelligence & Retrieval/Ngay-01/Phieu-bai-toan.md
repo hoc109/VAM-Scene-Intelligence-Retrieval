@@ -4,14 +4,14 @@
 
 [Hướng dẫn điều hành](Huong-dan.md) · [Bằng chứng](#bang-chung) · [Mô tả](#mo-ta) · [Năm câu hỏi](#truy-van) · [Kết quả mẫu](#ket-qua) · [Ghi chốt ngày](#chot-ngay)
 
-> **Ví dụ điền sẵn để thảo luận.** Toàn bộ mã, thời gian và diễn biến bên dưới là giả lập. Chưa có xác nhận về nguồn dữ liệu, quyền truy cập hoặc chất lượng mô hình. Khi dùng cho báo cáo thật, thay từng giả định bằng quan sát có liên kết hoặc giữ trạng thái chờ.
+> **Ví dụ điền sẵn để thảo luận.** Toàn bộ mã, thời gian và diễn biến bên dưới là giả lập. Nhóm đã chọn BDD100K, CoVLA và Waymo E2E. Cần xác nhận riêng quyền truy cập và kiểm tra chất lượng trên từng bộ. Khi dùng cho báo cáo thật, thay từng giả định bằng quan sát có liên kết hoặc giữ trạng thái chờ.
 
 ## Quyết định đề xuất · CV04 · T4-04
 
 | Mục | Nội dung mẫu |
 | --- | --- |
 | Người dùng dự kiến | Một kỹ sư cần xem lại tình huống đi bộ qua vạch để chọn đoạn kiểm tra. Nhóm dùng tình huống này để kiểm tra cách hiểu. |
-| Scene-to-Text | Với mỗi đoạn, tạo mô tả tự nhiên và bản ghi có cấu trúc. Phân biệt đối tượng, tương tác, diễn biến và hành vi Ego với khuyến nghị. |
+| Scene-to-Text | Với mỗi đoạn, tạo mô tả bằng tiếng Việt và bản ghi có cấu trúc. Phân biệt đối tượng, tương tác, diễn biến và hành vi Ego với khuyến nghị. |
 | Text-to-Scene | Dùng câu truy vấn để tìm lại đoạn, xem đúng thời điểm và giải thích căn cứ chọn. |
 | Câu hỏi chính Q1 | “Tìm đoạn người đi bộ đang qua đường trên vạch.” |
 | Đầu vào | Một câu tiếng Việt và tập đoạn video hoặc chuỗi ảnh có thời gian mà nhóm được phép dùng. |

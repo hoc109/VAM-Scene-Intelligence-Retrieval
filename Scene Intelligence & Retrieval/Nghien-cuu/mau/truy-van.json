@@ -1,0 +1,86 @@
+[
+  {
+    "query_id": "Q1",
+    "family": "crossing",
+    "type": "base",
+    "query": "Tìm đoạn người đi bộ đang qua đường trên vạch.",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q2",
+    "family": "crossing",
+    "type": "paraphrase",
+    "query": "Đoạn nào cho thấy người đi bộ đang băng qua đường theo vạch kẻ dành cho họ?",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q3",
+    "family": "crossing",
+    "type": "paraphrase",
+    "query": "Cho xem lúc có người đang đi sang đường trên vạch dành cho người đi bộ.",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q4",
+    "family": "curb",
+    "type": "duration_negation",
+    "query": "Tìm đoạn người đứng cạnh vạch suốt đoạn và chưa bước xuống đường.",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q5",
+    "family": "near_crosswalk",
+    "type": "ambiguous",
+    "query": "Tìm cảnh có người ở chỗ vạch qua đường.",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q6",
+    "family": "cut_in",
+    "type": "interaction",
+    "query": "Tìm xe máy chuyển làn vào phía trước xe Ego.",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q7",
+    "family": "rain_traffic",
+    "type": "conjunction",
+    "query": "Tìm cảnh giao thông đông khi trời mưa.",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q8",
+    "family": "stop_red",
+    "type": "traffic_control",
+    "query": "Tìm đoạn xe phía trước dừng trước đèn đỏ.",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q9",
+    "family": "ego_slowing",
+    "type": "onset_order",
+    "query": "Tìm đoạn Ego bắt đầu giảm tốc sau khi người đi bộ bước lên vạch.",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q10",
+    "family": "ego_restart",
+    "type": "sequence",
+    "query": "Tìm đoạn Ego dừng rồi đi tiếp sau khi đèn chuyển xanh.",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q11",
+    "family": "fallen_load",
+    "type": "linked_interactions",
+    "query": "Tìm đoạn hàng rơi từ xe tải xuống làn, sau đó xe máy đi vòng qua vật đó.",
+    "language": "vi"
+  },
+  {
+    "query_id": "Q12",
+    "family": "reached_curb",
+    "type": "completion",
+    "query": "Tìm đoạn người đi bộ qua vạch và đã tới vỉa hè bên kia trong đoạn quan sát.",
+    "language": "vi"
+  }
+]

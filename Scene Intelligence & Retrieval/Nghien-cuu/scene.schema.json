@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Team 4 · Bản ghi quan sát của một đoạn",
+  "description": "Thời gian tính bằng microgiây từ đầu cảnh, khoảng gồm đầu và loại trừ cuối. Đối chiếu các khóa, nội dung và tính hợp lệ của thời gian theo 02-schema.md.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "taxonomy_version",
+    "dataset_id",
+    "dataset_version",
+    "scene_id",
+    "segment_id",
+    "sensor_id",
+    "is_synthetic",
+    "start_us",
+    "end_us",
+    "representative_frame_id",
+    "description_origin",
+    "language",
+    "caption",
+    "entities",
+    "context",
+    "controls",
+    "events",
+    "gaps",
+    "evidence",
+    "ego_observed",
+    "ego_recommendation"
+  ],
+  "properties": {
+    "schema_version": {"const":"0.1"},
+    "taxonomy_version": {"$ref":"#/$defs/text"},
+    "dataset_id": {"$ref":"#/$defs/text"},
+    "dataset_version": {"$ref":"#/$defs/text"},
+    "scene_id": {"$ref":"#/$defs/text"},
+    "segment_id": {"$ref":"#/$defs/text"},
+    "sensor_id": {"$ref":"#/$defs/text"},
+    "is_synthetic": {"type":"boolean"},
+    "start_us": {"$ref":"#/$defs/us"},
+    "end_us": {"$ref":"#/$defs/us"},
+    "representative_frame_id": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+    "description_origin": {"$ref":"#/$defs/text"},
+    "language": {"$ref":"#/$defs/text"},
+    "caption": {"$ref":"#/$defs/text"},
+    "entities": {"type":"array","items":{"$ref":"#/$defs/entity"}},
+    "context": {"type":"array","items":{"$ref":"#/$defs/attribute"}},
+    "controls": {"type":"array","items":{"$ref":"#/$defs/control"}},
+    "events": {"type":"array","items":{"$ref":"#/$defs/event"}},
+    "gaps": {"type":"array","items":{"$ref":"#/$defs/gap"}},
+    "evidence": {"type":"array","items":{"$ref":"#/$defs/evidence"},"minItems":1},
+    "ego_observed": {"$ref":"#/$defs/ego"},
+    "ego_recommendation": {"anyOf":[{"type":"null"},{"$ref":"#/$defs/recommendation"}]},
+    "extensions": {"type":"object"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "text": {"type":"string","pattern":"\\S"},
+    "us": {"type":"integer","minimum":0},
+    "entity": {
+      "type": "object",
+      "required": ["entity_id","kind","evidence_ids"],
+      "properties": {
+        "entity_id": {"$ref":"#/$defs/text"},
+        "kind": {"$ref":"#/$defs/text"},
+        "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true}
+      },
+      "additionalProperties": false
+    },
+    "attribute": {
+      "type": "object",
+      "required": ["name","value","status","start_us","end_us","evidence_ids"],
+      "properties": {
+        "name": {"$ref":"#/$defs/text"},
+        "value": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "status": {"enum":["observed","absent","unknown","not_applicable"]},
+        "start_us": {"$ref":"#/$defs/us"},
+        "end_us": {"$ref":"#/$defs/us"},
+        "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"uniqueItems":true}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"status":{"enum":["observed","absent"]}}},
+          "then": {"properties":{"value":{"$ref":"#/$defs/text"},"evidence_ids":{"minItems":1}}},
+          "else": {"properties":{"value":{"type":"null"}}}
+        }
+      ]
+    },
+    "control": {
+      "type": "object",
+      "required": ["entity_id","name","applies_to","value","status","start_us","end_us","evidence_ids"],
+      "properties": {
+        "entity_id": {"$ref":"#/$defs/text"},
+        "name": {"$ref":"#/$defs/text"},
+        "applies_to": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "value": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "status": {"enum":["observed","absent","unknown","not_applicable"]},
+        "start_us": {"$ref":"#/$defs/us"},
+        "end_us": {"$ref":"#/$defs/us"},
+        "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"uniqueItems":true}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"status":{"enum":["observed","absent"]}}},
+          "then": {"properties":{"value":{"$ref":"#/$defs/text"},"evidence_ids":{"minItems":1}}},
+          "else": {"properties":{"value":{"type":"null"}}}
+        }
+      ]
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "label",
+        "subject_id",
+        "relations",
+        "start_us",
+        "end_us",
+        "evidence_ids",
+        "left_censored",
+        "right_censored"
+      ],
+      "properties": {
+        "event_id": {"$ref":"#/$defs/text"},
+        "label": {"$ref":"#/$defs/text"},
+        "subject_id": {"$ref":"#/$defs/text"},
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["role","entity_id"],
+            "properties": {"role":{"$ref":"#/$defs/text"},"entity_id":{"$ref":"#/$defs/text"}},
+            "additionalProperties": false
+          }
+        },
+        "start_us": {"$ref":"#/$defs/us"},
+        "end_us": {"$ref":"#/$defs/us"},
+        "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true},
+        "left_censored": {"type":"boolean"},
+        "right_censored": {"type":"boolean"}
+      },
+      "additionalProperties": false
+    },
+    "gap": {
+      "type": "object",
+      "required": ["subject_id","start_us","end_us","reason"],
+      "properties": {
+        "subject_id": {"$ref":"#/$defs/text"},
+        "start_us": {"$ref":"#/$defs/us"},
+        "end_us": {"$ref":"#/$defs/us"},
+        "reason": {"$ref":"#/$defs/text"}
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["evidence_id","source_kind","source_ref","timestamp_us","detail"],
+      "properties": {
+        "evidence_id": {"$ref":"#/$defs/text"},
+        "source_kind": {"$ref":"#/$defs/text"},
+        "source_ref": {"$ref":"#/$defs/text"},
+        "timestamp_us": {"$ref":"#/$defs/us"},
+        "detail": {"$ref":"#/$defs/text"}
+      },
+      "additionalProperties": false
+    },
+    "ego": {
+      "type": "object",
+      "required": ["status","event_ids","reason"],
+      "properties": {
+        "status": {"enum":["observed","absent","unknown","not_applicable"]},
+        "event_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"uniqueItems":true},
+        "reason": {"$ref":"#/$defs/text"}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"status":{"const":"observed"}}},
+          "then": {"properties":{"event_ids":{"minItems":1}}},
+          "else": {"properties":{"event_ids":{"maxItems":0}}}
+        }
+      ]
+    },
+    "recommendation": {
+      "type": "object",
+      "required": ["text","status","evidence_ids"],
+      "properties": {
+        "text": {"$ref":"#/$defs/text"},
+        "status": {"$ref":"#/$defs/text"},
+        "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true}
+      },
+      "additionalProperties": false
+    }
+  }
+}

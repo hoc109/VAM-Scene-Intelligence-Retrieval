@@ -1,0 +1,49 @@
+# 04 · Loại truy vấn và cách thiết kế bộ thử
+
+[Điều phối](README.md) · [12 câu JSON](mau/truy-van.json) · [Bộ nhãn](03-nhan-su-kien.md) · [Chấm kết quả](06-danh-gia.md)
+
+**T4-02** soạn câu, **T4-04** duyệt ý định và giữ đáp án riêng. T4-01 kiểm tra bằng chứng, T4-03 kiểm tra khả năng lấy đoạn. Dùng cho CV02, CV10, CV20, CV24 và CV34.
+
+## 1. Tách chủ đề khỏi cách hỏi
+
+Chủ đề là **nội dung cần tìm** như tương tác, điều kiện giao thông, tín hiệu điều khiển hoặc hành vi Ego. Loại truy vấn là **cách ràng buộc kết quả** như đổi cách diễn đạt, yêu cầu một hành động kéo dài, phủ định, kết hợp nhiều điều kiện hoặc quy định thứ tự. Một câu có thể mang nhiều thuộc tính.
+
+Làm lần lượt cho từng câu. Giữ nguyên câu người dùng, đánh dấu chủ thể và đối tượng liên quan, gạch chân điều kiện bắt buộc, viết quan hệ thời gian, đặt một câu dễ nhầm rồi nêu dữ liệu để phân xử. Tách điều kiện người dùng thực sự yêu cầu khỏi giả định của người phân tích.
+
+> **Q9.** “Ego bắt đầu giảm tốc sau khi người đi bộ bước lên vạch.” Cần cùng đồng hồ cho tín hiệu xe và mốc bước lên vạch. So sánh **hai thời điểm bắt đầu**. Nếu xe đã chậm dần trước lúc người bước, hai sự kiện vẫn có thể trùng nhau nhưng câu không khớp. Nếu sai số hai mốc chồng lấn, kết luận chưa rõ. Câu hỏi không yêu cầu chứng minh nguyên nhân.
+
+## 2. Bảng thiết kế 12 truy vấn
+
+Câu chữ đầy đủ nằm trong [tệp truy vấn](mau/truy-van.json). Q1–Q5 theo [phiếu ngày 1](../Ngay-01/Phieu-bai-toan.md#truy-van), khác bộ Q01–Q05 của demo bốn giây. Các mã E dùng để thiết kế phiếu kiểm tra, người chấm giữ riêng khỏi dữ liệu đưa vào tìm kiếm.
+
+| Mã · kiểu hỏi | Ý cần tìm | Điều kiện cần kiểm tra | Đối chứng dễ nhầm hoặc giới hạn |
+| --- | --- | --- | --- |
+| Q1 · hành động | Người đang qua đường trên vạch | E02 với chuyển động trên vạch của cùng người. | Mới đứng cạnh vạch hoặc đi dọc vỉa hè. |
+| Q2 · cùng ý | Băng qua đường theo vạch kẻ | Giữ điều kiện Q1. | Thay động từ không làm đổi tập phù hợp. |
+| Q3 · cùng ý | Đi sang đường trên vạch | Giữ điều kiện Q1, chưa yêu cầu tới đích. | Đánh đồng “đang đi” với “đã tới”. |
+| Q4 · kéo dài và phủ định | Đứng cạnh vạch suốt đoạn, chưa bước xuống | E01 phủ hết cửa sổ của cùng người. Phải quan sát đủ để bác bỏ việc bước xuống. | Đứng một lúc rồi qua, hoặc biến mất giữa đoạn. Hai trường hợp này cần kết luận khác nhau. |
+| Q5 · mơ hồ | Có người ở chỗ vạch | Hỏi lại người dùng muốn tìm sự hiện diện, đứng cạnh hay đang qua. | Chưa đưa vào phép tính đúng sai đến khi chốt nghĩa. |
+| Q6 · tương tác | Xe máy chuyển vào làn phía trước Ego | E04 với đúng loại xe, đúng làn và quan hệ trước–sau theo không gian. | Xe đi trước từ đầu hoặc Ego chuyển làn. |
+| Q7 · kết hợp thuộc tính | Giao thông đông khi trời mưa | Mưa và mật độ cao cùng khoảng, theo cùng vùng quan sát. | Đường ướt sau mưa hoặc đông ở phần khác của video. |
+| Q8 · điều khiển giao thông | Xe phía trước dừng trước đèn đỏ | E05 của xe phía trước, đèn đỏ áp dụng đúng hướng khi xe dừng, vị trí phù hợp. | Xe đã đứng từ đầu, chỉ thấy đèn phanh hoặc đèn đỏ thuộc hướng khác. |
+| Q9 · quan hệ lúc bắt đầu | Ego giảm tốc sau khi người bước lên vạch | Đầu E02 trước đầu E07 của Ego. Cần nhìn được bước đầu tiên. | Chỉ có lời đề xuất giảm tốc hoặc Ego giảm tốc từ trước. |
+| Q10 · chuỗi sự kiện | Ego dừng rồi đi tiếp sau đèn xanh | Xác nhận E05 của Ego, E06 đúng hướng rồi E08 của Ego theo thứ tự. | Đèn đã xanh từ đầu hoặc xe khởi hành trước khi đèn đổi. |
+| Q11 · nhiều tương tác, ứng viên hiếm | Vật rơi từ xe tải rồi xe máy đi vòng qua | E09 rồi E10, gắn cùng mã vật. Đánh dấu ưu tiên tìm mẫu. | Vật có sẵn trên đường hoặc xe đi vòng qua vật khác. |
+| Q12 · hoàn thành | Người tới lề đối diện trong đoạn | E02 rồi E03 của cùng người. Dự kiến không có kết quả trên cặp A/B ba giây, cần xác nhận cả hai. | Video dừng giữa lúc qua vạch. Câu vẫn có thể có đáp án trên tập khác. |
+
+**Độ phủ để rà ngày 5.** Đối chiếu với [phân công theo ba bộ dữ liệu](README.md#ba-nguon). Q1–Q5 và Q12 tập trung vào người và vạch. Q6 và Q11 kiểm tra tương tác giữa nhiều đối tượng. Q7 mới có một câu về điều kiện giao thông. Q8 và Q10 có đèn. Q9 và Q10 có Ego. Nhóm nên ưu tiên thêm ca đối chứng về mật độ, biển báo, tầm nhìn và hành vi Ego khi có dữ liệu. Đếm cảnh gốc song song với số câu, không cộng các cột chồng lấp để suy ra số cảnh.
+
+## 3. Chọn câu để phát triển và đánh giá
+
+- **Ngày 3.** Dùng `query_id` để đối chiếu, `family` cho họ ý định và `type` cho kiểu hỏi chính. Ghi `language` là `vi`. Chỉ dùng câu tiếng Việt trong `query` để tìm. Kiểm tra dấu tiếng Việt, chủ thể, phủ định và những từ làm đổi ý như “đang”, “đã”, “suốt đoạn”, “sau khi”.
+- **Ngày 4.** Chấm bốn cặp Q1 và Q4 với A/B. D là ca mất thông tin để thảo luận. Với Q5, kiểm tra khả năng hỏi lại. Với Q12, chỉ đánh dấu tập rỗng sau khi đã xét toàn bộ tập ứng viên xác định.
+- **Ngày 6.** Q1–Q3 cùng họ. Giữ các cách diễn đạt cùng ý trong cùng tập. Tách cả cảnh gốc, các đoạn cùng video và các họ đã dùng để chỉnh phương pháp ra khỏi phần đánh giá độc lập. Các câu đã xem khi thiết kế quy tắc chỉ dùng làm ví dụ phát triển nếu có nguy cơ lộ đáp án.
+- **Ngày 8–9.** Trên bản chốt chỉ chạy Q1, Q4 cho phép thử chính. Muốn thử câu khác thì lưu lượt riêng. Với Q6–Q11, nếu đã bác bỏ một điều kiện bắt buộc thì kết luận không phù hợp. Khi điều kiện còn lại thiếu bằng chứng và chưa bác bỏ được điều kiện nào, giữ chưa rõ.
+
+## 4. Thẻ để thêm một kiểu truy vấn
+
+| Mã, họ ý định | Chủ đề, kiểu hỏi và câu tiếng Việt nguyên văn | Điều kiện bắt buộc, quan hệ thời gian | Cặp dễ nhầm, dữ liệu còn thiếu | Tập áp dụng, phiên bản và người duyệt |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+**Để duyệt BG10 và BG30**, một người đọc được câu, một người khác nêu được điều kiện khớp và phản ví dụ mà không nhìn đáp án. Mỗi câu phải truy về nhãn sự kiện hoặc thuộc tính có quy tắc. Nếu thiếu nguồn, ghi *chờ mẫu*. Nếu có nhiều cách hiểu, ghi *cần làm rõ*. Nếu đã chấm đủ và không có ca khớp, ghi *rỗng trên tập đã xét*.

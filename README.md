@@ -1,11 +1,21 @@
 # Scene Intelligence & Retrieval
 
-Nhóm 4 phát triển một PoC giúp kỹ sư mô tả cảnh giao thông và tìm lại đúng đoạn video bằng câu hỏi tự nhiên.
+Nhóm 4 phát triển một PoC giúp kỹ sư mô tả cảnh giao thông và tìm lại đúng đoạn video bằng câu hỏi tự nhiên. Giai đoạn này dùng **tiếng Việt** cho cả mô tả và truy vấn trên **BDD100K, CoVLA và Waymo E2E**.
 
 - **Scene-to-Text** tạo mô tả kiểu CoVLA có đối tượng, tương tác, diễn biến và bằng chứng theo thời gian. Nhóm ghi riêng hành vi quan sát được của xe Ego và hành động đề xuất.
 - **Text-to-Scene** xếp hạng các đoạn phù hợp với truy vấn, kèm khoảng thời gian, khung đại diện và lý do chọn. Nhóm quan tâm cả tình huống hiếm, khó và có nhiều tương tác.
 
-[**Kế hoạch 10 ngày**](Scene%20Intelligence%20%26%20Retrieval/task.md#lich) · [Hướng dẫn ngày 1](Scene%20Intelligence%20%26%20Retrieval/Ngay-01/Huong-dan.md) · [Hồ sơ bàn giao](Scene%20Intelligence%20%26%20Retrieval/task.md#ban-giao) · [Mẫu Excel ngoại tuyến](Nhom%204%20-%20Tien%20do%2010%20ngay%20dau.xlsx)
+[**Nghiên cứu 10 ngày**](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/README.md) · [Giờ giao nhận](Scene%20Intelligence%20%26%20Retrieval/task.md#lich) · [Hướng dẫn ngày 1](Scene%20Intelligence%20%26%20Retrieval/Ngay-01/Huong-dan.md) · [Hồ sơ bàn giao](Scene%20Intelligence%20%26%20Retrieval/task.md#ban-giao) · [Mẫu Excel ngoại tuyến](Nhom%204%20-%20Tien%20do%2010%20ngay%20dau.xlsx)
+
+## Trọng tâm hai tuần đầu
+
+Tuần 1, nhóm [đối chiếu từng bộ dữ liệu với các truy vấn](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/README.md#ba-nguon), thống nhất cách mô tả cảnh và chấm thử độc lập. Tuần 2, nhóm so sánh phương pháp, kiểm tra tiêu chí và chuẩn bị phương án triển khai. Sáu tài liệu dưới đây là bản nháp để từng người bổ sung minh chứng.
+
+| Câu hỏi nghiên cứu | Tài liệu để làm việc |
+| --- | --- |
+| Cảnh thuộc những nhóm nào và có sự kiện gì? | [Taxonomy](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/01-taxonomy.md) · [Bộ nhãn sự kiện](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/03-nhan-su-kien.md) |
+| Lưu dữ liệu thế nào để tìm lại đúng đoạn? | [Schema và mẫu JSON](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/02-schema.md) · [Loại truy vấn](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/04-truy-van.md) |
+| Dùng phương pháp nào và kiểm tra chất lượng ra sao? | [Báo cáo nghiên cứu](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/05-bao-cao.md) · [Tiêu chí đánh giá](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/06-danh-gia.md) |
 
 ## Chạy thử với hai cảnh giả lập
 
@@ -59,5 +69,5 @@ Nhóm cập nhật tiến độ trên Google Sheets nội bộ theo mã công vi
 | Giai đoạn | Đầu ra dự kiến |
 | --- | --- |
 | Tuần 1–2 | Khảo sát BDD100K, CoVLA và Waymo E2E. Xây bộ nhãn, định dạng mô tả, bộ truy vấn và tiêu chí đánh giá. |
-| Tuần 3–4 | Triển khai cả hai chức năng trên nguồn được phép dùng. Đối chiếu mô tả và kết quả tìm kiếm với bằng chứng trong video. |
+| Tuần 3–4 | Triển khai hai chức năng lần lượt trên BDD100K, CoVLA và Waymo E2E theo quyền truy cập từng nguồn. Đối chiếu mô tả và kết quả tìm kiếm với bằng chứng trong video. |
 | Tuần 5–6 | Trình diễn tìm cảnh hiếm và mô tả kiểu CoVLA. Báo cáo Precision@K, Recall@K, độ chính xác, độ đầy đủ sự kiện và tính nhất quán theo thời gian. |

@@ -4,6 +4,8 @@
 
 Google Sheets nội bộ **Nhóm 4 – Tiến độ 10 ngày đầu** · [Lịch cá nhân của trưởng nhóm](T4-04.md) · [Bắt đầu ngày 1](Ngay-01/Huong-dan.md) · [Hồ sơ ngày 10](#ban-giao)
 
+**Bắt đầu từ [kế hoạch nghiên cứu và sáu đầu ra](Nghien-cuu/README.md).** Mỗi người chọn ngày, mở [nguồn đọc theo vai trò](Nghien-cuu/05-bao-cao.md#ly-thuyet), bổ sung minh chứng vào tài liệu tương ứng rồi đối chiếu giờ bàn giao tại đây. Hai trang dùng chung mã CV và BG.
+
 ## Một PoC độc lập, hai chức năng có thể trình diễn riêng
 
 Nhóm 4 tự chọn và đọc dữ liệu, mô tả cảnh, xây chỉ mục, tìm kiếm, xem lại kết quả và đánh giá. Mọi đầu vào, định dạng và mốc kiểm tra do bốn thành viên quản lý. Chỉ phần báo cáo cuối đợt hướng tới mentor.
@@ -20,7 +22,7 @@ Nhóm 4 tự chọn và đọc dữ liệu, mô tả cảnh, xây chỉ mục, t
 | Mã | Phạm vi | Tài liệu người này quản lý |
 | --- | --- | --- |
 | **T4-01** | Hiểu cảnh, phát hiện, theo dõi, diễn biến theo thời gian, chú thích ảnh, mô hình thị giác – ngôn ngữ (VLM) và thị giác – ngôn ngữ – hành động (VLA). | Quy tắc sự kiện, định dạng mô tả kiểu CoVLA, ví dụ có bằng chứng và phiếu kiểm tra mô tả. |
-| **T4-02** | Câu truy vấn, biểu diễn đa phương thức (embedding), lấy mẫu khung, độ tương đồng và xếp hạng. | So sánh CLIP, SigLIP2, các ứng viên video, tìm theo từ khóa và ngữ nghĩa. Xác minh tên “Qwen4” ghi trên slide trước khi chọn phiên bản. |
+| **T4-02** | Câu truy vấn, biểu diễn đa phương thức (embedding), lấy mẫu khung, độ tương đồng và xếp hạng. | So sánh CLIP, SigLIP2, các ứng viên video, tìm theo từ khóa và ngữ nghĩa. Xác nhận phiên bản Qwen4 và điều kiện dùng trước khi thử. |
 | **T4-03** | Khảo sát nguồn, chuẩn hóa dữ liệu trong nhóm, thiết kế chỉ mục và cơ sở dữ liệu vector, lọc, gộp, mở đoạn. | Bản kê mẫu, ma trận ba bộ dữ liệu, sơ đồ xử lý, mẫu kết quả và cách tái hiện. |
 | **T4-04 · Lead** | Phân loại cảnh, kiểm soát phạm vi, độ phủ truy vấn, đáp án tham chiếu, đánh giá hai chức năng và điều phối. | Từ điển nhãn, phiếu chấm tách khỏi chỉ mục, sổ rủi ro, điều kiện nghiệm thu và lịch tuần 3. |
 
@@ -29,27 +31,27 @@ Nhóm 4 tự chọn và đọc dữ liệu, mô tả cảnh, xây chỉ mục, t
 1. Mỗi ngày có bốn mã **CV**. Mỗi người ghi một đầu ra có thể kiểm tra vào cột **Minh chứng** của trang **Công việc**. Khi khảo sát công nghệ, lưu nguồn gốc, phiên bản, yêu cầu tài nguyên, giả định và lý do chọn hoặc loại.
 2. Mã **BG** là lượt người nhận kiểm tra sản phẩm. Giờ dưới đây là đề xuất trong ngày. Chọn **Chờ xác nhận** khi đã chuyển tài liệu. Chỉ chọn **Hoàn thành** sau khi bên nhận xác nhận. Với dòng ghi **Nhóm 4**, người chốt ghi kết quả họp và điểm chưa thống nhất.
 3. Trưởng nhóm theo dõi hằng ngày. Người chốt luân phiên kiểm tra điều kiện ở từng ngày rồi ghi kết luận, minh chứng, người xử lý và hẹn lại ở **Chốt ngày**. Giữ nguyên trạng thái thật của các mục còn mở.
-4. Khảo sát cả **BDD100K, CoVLA, Waymo E2E** và lập phương án sử dụng từng nguồn ở tuần 3–4. Với từng trường, đánh dấu đã kiểm tra trên mẫu, mới thấy trong tài liệu hoặc chưa xác minh. Nếu chưa có quyền đọc, dùng dữ liệu giả lập có `is_synthetic = true` và ghi riêng trở ngại.
+4. Dùng **BDD100K, CoVLA và Waymo E2E** theo [phân công từng nguồn](Nghien-cuu/README.md#ba-nguon). Mọi truy vấn, mô tả và lý do chọn đoạn đều viết bằng **tiếng Việt**. Với từng trường, đánh dấu đã kiểm tra trên mẫu, mới thấy trong tài liệu hoặc chưa xác minh. Nếu chưa có quyền đọc, dùng dữ liệu giả lập có `is_synthetic = true` và ghi riêng trở ngại.
 5. Phân biệt **dữ liệu nguồn**, **mô tả dùng để tìm**, **đáp án được kiểm tra** và **kết quả dự đoán**. Giữ riêng phiếu chấm, cột đúng/sai và mã truy vấn khỏi chỉ mục. Tách nội dung Ego quan sát được khỏi đề xuất hành động. Chỉ dùng phần quan sát để tìm sự kiện đã xảy ra.
 
-Các giờ giao nhận, 12 câu thử, ký hiệu A/B/D, phiên bản 0.1–0.2 và cách chia vai là đề xuất của nhóm. Phiên bản 0.1–0.2 áp dụng cho tài liệu do nhóm tự soạn. Phạm vi thực thi trên ba nguồn, mẫu chuẩn CoVLA, tài nguyên, ngôn ngữ, độ chi tiết của khuyến nghị Ego và ngưỡng đạt cần ghi theo phản hồi thực tế của mentor.
+Các giờ giao nhận, 12 câu thử, ký hiệu A/B/D, phiên bản 0.1–0.2 và cách chia vai là đề xuất của nhóm. Phiên bản 0.1–0.2 áp dụng cho tài liệu do nhóm tự soạn. Nhóm còn cần xác nhận gói dữ liệu và quyền truy cập từng nguồn, mẫu mô tả kiểu CoVLA, tài nguyên, mức chi tiết của khuyến nghị Ego và ngưỡng đạt.
 
 <a id="lich" name="lich"></a>
 
 ## Lịch 10 ngày
 
-| Ngày | Trọng tâm | Người chốt | Công việc | Bàn giao |
-| --- | --- | --- | --- | --- |
-| [01](#ngay-1) | Hai chức năng của PoC | T4-04 | CV01–CV04 | BG01–BG04 |
-| [02](#ngay-2) | Bộ nhãn và dữ liệu | T4-01 | CV05–CV08 | BG05–BG07 |
-| [03](#ngay-3) | Mẫu mô tả và truy vấn | T4-03 | CV09–CV12 | BG08–BG12 |
-| [04](#ngay-4) | Chấm thử độc lập | T4-04 | CV13–CV16 | BG13–BG14 |
-| [05](#ngay-5) | Rà soát tuần 1 | T4-01 | CV17–CV20 | BG15–BG17 |
-| [06](#ngay-6) | Chọn hướng kỹ thuật | T4-02 | CV21–CV24 | BG18–BG20 |
-| [07](#ngay-7) | Thiết kế và cách chấm | T4-03 | CV25–CV28 | BG21–BG23 |
-| [08](#ngay-8) | Thử cả hai chức năng | T4-03 | CV29–CV32 | BG24–BG27 |
-| [09](#ngay-9) | Tiêu chí và rủi ro | T4-04 | CV33–CV36 | BG28–BG32 |
-| [10](#ngay-10) | Hồ sơ và kế hoạch tuần 3 | T4-04 | CV37–CV40 | BG33–BG40 |
+| Ngày | Trọng tâm | Người chốt | Công việc | Bàn giao | Câu hỏi nghiên cứu |
+| --- | --- | --- | --- | --- | --- |
+| [01](#ngay-1) | Hai chức năng của PoC | T4-04 | CV01–CV04 | BG01–BG04 | [Bằng chứng cần có](Nghien-cuu/README.md#ngay-1) |
+| [02](#ngay-2) | Bộ nhãn và dữ liệu | T4-01 | CV05–CV08 | BG05–BG07 | [Điều kiện gán nhãn](Nghien-cuu/README.md#ngay-2) |
+| [03](#ngay-3) | Mẫu mô tả và truy vấn | T4-03 | CV09–CV12 | BG08–BG12 | [Trường cần lưu](Nghien-cuu/README.md#ngay-3) |
+| [04](#ngay-4) | Chấm thử độc lập | T4-04 | CV13–CV16 | BG13–BG14 | [Bất đồng](Nghien-cuu/README.md#ngay-4) |
+| [05](#ngay-5) | Rà soát tuần 1 | T4-01 | CV17–CV20 | BG15–BG17 | [Độ phủ](Nghien-cuu/README.md#ngay-5) |
+| [06](#ngay-6) | Chọn hướng kỹ thuật | T4-02 | CV21–CV24 | BG18–BG20 | [Cách so sánh](Nghien-cuu/README.md#ngay-6) |
+| [07](#ngay-7) | Thiết kế và cách chấm | T4-03 | CV25–CV28 | BG21–BG23 | [Cách kiểm chứng](Nghien-cuu/README.md#ngay-7) |
+| [08](#ngay-8) | Thử cả hai chức năng | T4-03 | CV29–CV32 | BG24–BG27 | [Nguồn gây lỗi](Nghien-cuu/README.md#ngay-8) |
+| [09](#ngay-9) | Tiêu chí và rủi ro | T4-04 | CV33–CV36 | BG28–BG32 | [Tái hiện](Nghien-cuu/README.md#ngay-9) |
+| [10](#ngay-10) | Hồ sơ và kế hoạch tuần 3 | T4-04 | CV37–CV40 | BG33–BG40 | [Duyệt hồ sơ](Nghien-cuu/README.md#ngay-10) |
 
 ## Tuần 1 · Hiểu cảnh và xác định cách thu thập bằng chứng
 
@@ -284,6 +286,8 @@ Phiếu trên dùng ví dụ ba giây. Demo TF-IDF dùng bộ mẫu riêng có b
 <a id="ban-giao" name="ban-giao"></a>
 
 ## Hồ sơ trình mentor cuối ngày 10
+
+[Sáu tài liệu nghiên cứu](Nghien-cuu/README.md) được trình bày theo [năm mốc BG36–BG40](Nghien-cuu/05-bao-cao.md#tong-hop). Dùng [bài rà 15 phút](Nghien-cuu/README.md#duyet) để kiểm tra nội bộ trước buổi họp.
 
 | Mốc | Người trình bày | Cần mở được trong buổi rà soát |
 | --- | --- | --- |
