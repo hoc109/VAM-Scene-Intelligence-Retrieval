@@ -15,7 +15,7 @@ Nhóm 4 tự chọn và đọc dữ liệu, mô tả cảnh, xây chỉ mục, t
 
 **Mốc ngày 10** là bộ hồ sơ giúp nhóm bắt tay triển khai. Tuần 3–4 mới tập trung xây PoC chạy được và kiểm tra thủ công. Tuần 5–6 trình diễn tìm cảnh hiếm và mô tả kiểu CoVLA, đo hiệu quả trên tập đủ căn cứ. Trong 10 ngày đầu, một phép thử nhỏ giúp kiểm tra cách làm. Ghi rõ phần mới thiết kế, thử bằng tay hoặc đã chạy trên mô hình.
 
-## Phân công cố định
+## Phân công trong 10 ngày đầu
 
 | Mã | Phạm vi | Tài liệu người này quản lý |
 | --- | --- | --- |
@@ -192,6 +192,8 @@ Phiếu trên dùng ví dụ ba giây. Demo TF-IDF dùng bộ mẫu riêng có b
 ### Ngày 7 · Nối hai chức năng bằng định dạng chung và chốt cách chấm
 
 **Kiểm tra đường đi của dữ liệu.** Bạn đọc nhập câu hỏi, nhận mã đoạn và có thể lần về bằng chứng. Tách khoảng xem lại khỏi khoảng sự kiện. Trước khi thử xếp hạng, ghi rõ cách đếm kết quả trùng và khi nào cho phép trả rỗng.
+
+**Kiểm tra khả năng mở rộng.** Trên sơ đồ CV27, thử thay nguồn video hoặc cách xếp hạng. Chỉ ra bước nào cần sửa và cách giữ nguyên mã đoạn, mốc bằng chứng và phiếu chấm. Nếu cần đổi nghĩa của một trường, ghi phiên bản mới và cách đọc lại dữ liệu cũ.
 
 | Mã | Người phụ trách | Việc cần làm | Đầu ra cần kiểm tra |
 | --- | --- | --- | --- |

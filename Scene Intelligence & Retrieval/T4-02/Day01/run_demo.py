@@ -1,5 +1,6 @@
-"""Check Team 4's synthetic frames and reproduce the two Day 1 TF-IDF runs."""
+"""Reproduce Day 1 or rank a custom set of captions with TF-IDF."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -7,9 +8,11 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 HERE = Path(__file__).resolve().parent
 SAMPLES = HERE.parents[1] / "samples" / "day01" / "segments.json"
+QUERIES = HERE / "queries.json"
 
 
 def load_captions(manifest):
+    """Validate the frames and assumptions specific to the original experiment."""
     segments = json.loads(manifest.read_text(encoding="utf-8"))
     captions = {}
     frame_keys = set()
@@ -43,28 +46,72 @@ def load_captions(manifest):
     return captions
 
 
-def score(queries, captions):
+def score(queries, captions, *, sparse=False):
     vectorizer = TfidfVectorizer(token_pattern=r"(?u)\b\w+\b")
     docs = vectorizer.fit_transform(captions)
-    return (vectorizer.transform(queries) @ docs.T).toarray()
+    scores = vectorizer.transform(queries) @ docs.T
+    return scores.tocsr() if sparse else scores.toarray()
 
 
-def main():
-    rows = json.loads((HERE / "queries.json").read_text(encoding="utf-8"))
-    queries = [row["query"] for row in rows]
-    captions = load_captions(SAMPLES)
+def read_texts(path, id_key, text_key):
+    rows = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(rows, list) or not rows:
+        raise ValueError(f"{path}: expected a non-empty JSON array")
+    texts = {}
+    for number, row in enumerate(rows, 1):
+        if not isinstance(row, dict):
+            raise ValueError(f"{path}: item {number} must be a JSON object")
+        for key in (id_key, text_key):
+            if not isinstance(row.get(key), str) or not row[key].strip():
+                raise ValueError(f"{path}: item {number} needs a non-empty string for {key}")
+        name = row[id_key]
+        if name in texts:
+            raise ValueError(f"{path}: duplicate {id_key} {name!r}")
+        texts[name] = row[text_key]
+    return texts
+
+
+def run_day01(queries, captions):
     a, b = captions["A"], captions["B"]
     edited = b.replace("Qua các khung", "Trong các khung", 1)
     if edited == b:
         raise ValueError("Caption B no longer contains the test phrase")
 
-    first = score(queries, [a, b])
-    second = score(queries, [a, edited])
+    texts = list(queries.values())
+    first = score(texts, [a, b])
+    second = score(texts, [a, edited])
     print("Synthetic A/B | TF-IDF | captions only")
     print("Query    A (1)   B (1)   A (2)   B (2)")
-    for row, before, after in zip(rows, first, second):
+    for query_id, before, after in zip(queries, first, second):
         values = "  ".join(f"{v:.4f}" for v in (*before, *after))
-        print(f"{row['query_id']:<7}  {values}")
+        print(f"{query_id:<7}  {values}")
+
+
+def run_ranking(queries, captions):
+    names = list(captions)
+    scores = score(list(queries.values()), list(captions.values()), sparse=True)
+    print("TF-IDF | captions only | positive scores")
+    for query_id, row in zip(queries, scores):
+        # Sort only matching captions, breaking ties by input position.
+        ranked = sorted(zip(row.indices, row.data), key=lambda item: (-item[1], item[0]))
+        results = [f"{names[i]} ({value:.4f})" for i, value in ranked if value > 0]
+        print(f"{query_id}  " + (", ".join(results) or "No shared terms"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--captions", type=Path, help="JSON array with segment_id and caption")
+    parser.add_argument("--queries", type=Path, help="JSON array with query_id and query")
+    args = parser.parse_args()
+    try:
+        queries = read_texts(args.queries or QUERIES, "query_id", "query")
+        if args.captions is None and args.queries is None:
+            run_day01(queries, load_captions(SAMPLES))
+        else:
+            captions = read_texts(args.captions or SAMPLES, "segment_id", "caption")
+            run_ranking(queries, captions)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":

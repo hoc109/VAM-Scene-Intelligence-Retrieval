@@ -29,6 +29,20 @@ Nếu dùng Python và pip, xem [cách chạy cùng tám khung mẫu](Scene%20In
 
 **Cách đọc kết quả.** Ở lượt đầu, Q01 xếp B (0,5446) trên A (0,5199). Khi đổi “Qua các khung” thành “Trong các khung” trong mô tả B, A (0,5387) vượt B (0,4395). Chỉ một từ trùng với câu hỏi đã làm đổi thứ hạng dù hành động trong ảnh giữ nguyên. Xem [năm truy vấn](Scene%20Intelligence%20%26%20Retrieval/T4-02/Day01/queries.json) và [bảng điểm hai lượt](Scene%20Intelligence%20%26%20Retrieval/T4-02/Day01/research_notes.md).
 
+Để thử thêm tình huống như xe chuyển làn hoặc dừng trước đèn đỏ, [truyền mô tả và câu hỏi riêng](Scene%20Intelligence%20%26%20Retrieval/T4-02/Day01/README.md#thu-them) bằng `--captions` và `--queries`. Lệnh mặc định vẫn tái hiện thí nghiệm A/B.
+
+## Hướng mở rộng PoC
+
+Nhóm thống nhất cách nhận diện đoạn video và cách kiểm chứng kết quả. Mỗi lần thử, nhóm có thể thay nguồn dữ liệu, mô hình hoặc công cụ tìm kiếm dựa trên chất lượng, tốc độ và tài nguyên thực tế.
+
+| Khi cần thay đổi | Cách giữ lại phần đã làm |
+| --- | --- |
+| Thêm nguồn video | Chuyển dữ liệu của nguồn mới về bản ghi chung có mã nguồn, phiên bản, mã cảnh, mã đoạn và khoảng thời gian. Giữ thông tin riêng của từng nguồn ở các trường bổ sung. |
+| Thêm loại tình huống | Bổ sung định nghĩa nhãn, ví dụ đúng, phản ví dụ và câu hỏi vào bộ thử có phiên bản. Giữ các mẫu cũ để kiểm tra lại. |
+| Đổi mô hình mô tả, cách xếp hạng hoặc chỉ mục | Giữ cách truy về đoạn gốc và mốc bằng chứng. So sánh từng thay đổi trên cùng bộ thử, ghi phiên bản và cấu hình. Khi đổi mô hình embedding, mã hóa lại dữ liệu và truy vấn bằng bộ mã hóa tương thích. |
+
+TF-IDF là mốc so sánh ban đầu. Nhóm sẽ [chọn phương pháp](Scene%20Intelligence%20%26%20Retrieval/task.md#ngay-6) sau khi khảo sát và [kiểm tra thiết kế](Scene%20Intelligence%20%26%20Retrieval/task.md#ngay-7) trước khi triển khai.
+
 ## Phân công
 
 | Thành viên | Phụ trách | Tài liệu bắt đầu |
