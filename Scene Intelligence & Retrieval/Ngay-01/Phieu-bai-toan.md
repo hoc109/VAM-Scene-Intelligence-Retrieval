@@ -11,10 +11,10 @@
 | Mục | Nội dung mẫu |
 | --- | --- |
 | Người dùng dự kiến | Một kỹ sư cần xem lại tình huống đi bộ qua vạch để chọn đoạn kiểm tra. Nhóm dùng tình huống này để kiểm tra cách hiểu. |
-| Scene-to-Text | Với mỗi đoạn, tạo mô tả bằng tiếng Việt và bản ghi có cấu trúc. Phân biệt đối tượng, tương tác, diễn biến và hành vi Ego với khuyến nghị. |
-| Text-to-Scene | Dùng câu truy vấn để tìm lại đoạn, xem đúng thời điểm và giải thích căn cứ chọn. |
-| Câu hỏi chính Q1 | “Tìm đoạn người đi bộ đang qua đường trên vạch.” |
-| Đầu vào | Một câu tiếng Việt và tập đoạn video hoặc chuỗi ảnh có thời gian mà nhóm được phép dùng. |
+| Scene-to-Text | Với mỗi đoạn, tạo mô tả tự nhiên bằng tiếng Việt hoặc tiếng Anh (`vi` / `en`) và bản ghi có cấu trúc. Phân biệt đối tượng, tương tác, diễn biến và hành vi Ego với khuyến nghị. |
+| Text-to-Scene | Dùng câu truy vấn tiếng Việt hoặc tiếng Anh để tìm lại đoạn, xem đúng thời điểm và giải thích căn cứ chọn. |
+| Câu hỏi chính Q1 | `vi`: “Tìm đoạn người đi bộ đang qua đường trên vạch.” · `en`: “Find segments where a pedestrian is crossing the street on a crosswalk.” |
+| Đầu vào | Một câu truy vấn (`vi` hoặc `en`) và tập đoạn video hoặc chuỗi ảnh có thời gian mà nhóm được phép dùng. |
 | Đơn vị kết quả | Một đoạn ngắn cho một sự kiện, có cảnh nguồn, thời gian bắt đầu và kết thúc, khung đại diện, camera và lý do chọn. |
 | Người dùng làm gì tiếp? | Xem ảnh đại diện, bấm để xem lại từ trước lúc người đi bộ bước lên vạch, đối chiếu chuyển động. |
 | Điều cần chứng minh hôm nay | Một đồng đội có thể mô tả cả hai đoạn và giải thích vì sao ưu tiên đoạn A cho Q1, khi nào chọn B và khi nào cần thêm dữ liệu. |

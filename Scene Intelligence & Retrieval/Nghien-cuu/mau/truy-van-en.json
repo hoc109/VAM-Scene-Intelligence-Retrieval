@@ -1,0 +1,86 @@
+[
+  {
+    "query_id": "Q1",
+    "family": "crossing",
+    "type": "base",
+    "query": "Find segments where a pedestrian is crossing the street on a crosswalk.",
+    "language": "en"
+  },
+  {
+    "query_id": "Q2",
+    "family": "crossing",
+    "type": "paraphrase",
+    "query": "Which clip shows a person walking across the road along the marked pedestrian zebra crossing?",
+    "language": "en"
+  },
+  {
+    "query_id": "Q3",
+    "family": "crossing",
+    "type": "paraphrase",
+    "query": "Show moments with someone actively traversing the roadway within a pedestrian crosswalk.",
+    "language": "en"
+  },
+  {
+    "query_id": "Q4",
+    "family": "curb",
+    "type": "duration_negation",
+    "query": "Find segments where a pedestrian stands beside the crosswalk on the sidewalk throughout the clip without stepping onto the road.",
+    "language": "en"
+  },
+  {
+    "query_id": "Q5",
+    "family": "near_crosswalk",
+    "type": "ambiguous",
+    "query": "Find scenes with a person near a crosswalk.",
+    "language": "en"
+  },
+  {
+    "query_id": "Q6",
+    "family": "cut_in",
+    "type": "interaction",
+    "query": "Find a motorcycle changing lanes to cut in front of the Ego vehicle.",
+    "language": "en"
+  },
+  {
+    "query_id": "Q7",
+    "family": "rain_traffic",
+    "type": "conjunction",
+    "query": "Find scenes with heavy traffic while it is raining.",
+    "language": "en"
+  },
+  {
+    "query_id": "Q8",
+    "family": "stop_red",
+    "type": "traffic_control",
+    "query": "Find segments where the lead vehicle stops for a red traffic light.",
+    "language": "en"
+  },
+  {
+    "query_id": "Q9",
+    "family": "ego_slowing",
+    "type": "onset_order",
+    "query": "Find segments where the Ego vehicle starts decelerating after a pedestrian steps onto the crosswalk.",
+    "language": "en"
+  },
+  {
+    "query_id": "Q10",
+    "family": "ego_restart",
+    "type": "sequence",
+    "query": "Find segments where the Ego vehicle stops and then resumes moving after the traffic light turns green.",
+    "language": "en"
+  },
+  {
+    "query_id": "Q11",
+    "family": "fallen_load",
+    "type": "linked_interactions",
+    "query": "Find segments where cargo falls from a truck onto the lane and a motorcycle subsequently swerves around that fallen object.",
+    "language": "en"
+  },
+  {
+    "query_id": "Q12",
+    "family": "reached_curb",
+    "type": "completion",
+    "query": "Find segments where a pedestrian crosses on the crosswalk and reaches the opposite sidewalk within the observed window.",
+    "language": "en"
+  }
+]

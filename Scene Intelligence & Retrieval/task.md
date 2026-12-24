@@ -2,7 +2,7 @@
 
 **10 ngày đầu · 4 thành viên · Giai đoạn nghiên cứu và khảo sát kỹ thuật**
 
-Google Sheets nội bộ **Nhóm 4 – Tiến độ 10 ngày đầu** · [Hồ sơ T4-01](T4-01.md) · [Hồ sơ T4-02](T4-02.md) · [Lịch cá nhân của trưởng nhóm](T4-04.md) · [Bắt đầu ngày 1](Ngay-01/Huong-dan.md) · [Hồ sơ ngày 10](#ban-giao)
+Google Sheets nội bộ **Nhóm 4 – Tiến độ 10 ngày đầu** · [Hồ sơ T4-01](T4-01.md) · [Hồ sơ T4-02](T4-02.md) · [Hồ sơ T4-04](T4-04/ho-so-T4-04.md) · [Lịch cá nhân của trưởng nhóm](T4-04.md) · [Bắt đầu ngày 1](Ngay-01/Huong-dan.md) · [Hồ sơ ngày 10](#ban-giao)
 
 **Bắt đầu từ [kế hoạch nghiên cứu và sáu đầu ra](Nghien-cuu/README.md).** Mỗi người chọn ngày, mở [nguồn đọc theo vai trò](Nghien-cuu/05-bao-cao.md#ly-thuyet), bổ sung minh chứng vào tài liệu tương ứng rồi đối chiếu giờ bàn giao tại đây. Hai trang dùng chung mã CV và BG.
 
@@ -31,7 +31,7 @@ Nhóm 4 tự chọn và đọc dữ liệu, mô tả cảnh, xây chỉ mục, t
 1. Mỗi ngày có bốn mã **CV**. Mỗi người ghi một đầu ra có thể kiểm tra vào cột **Minh chứng** của trang **Công việc**. Khi khảo sát công nghệ, lưu nguồn gốc, phiên bản, yêu cầu tài nguyên, giả định và lý do chọn hoặc loại.
 2. Mã **BG** là lượt người nhận kiểm tra sản phẩm. Giờ dưới đây là đề xuất trong ngày. Chọn **Chờ xác nhận** khi đã chuyển tài liệu. Chỉ chọn **Hoàn thành** sau khi bên nhận xác nhận. Với dòng ghi **Nhóm 4**, người chốt ghi kết quả họp và điểm chưa thống nhất.
 3. Trưởng nhóm theo dõi hằng ngày. Người chốt luân phiên kiểm tra điều kiện ở từng ngày rồi ghi kết luận, minh chứng, người xử lý và hẹn lại ở **Chốt ngày**. Giữ nguyên trạng thái thật của các mục còn mở.
-4. Dùng **BDD100K, CoVLA và Waymo E2E** theo [phân công từng nguồn](Nghien-cuu/README.md#ba-nguon). Mọi truy vấn, mô tả và lý do chọn đoạn đều viết bằng **tiếng Việt**. Với từng trường, đánh dấu đã kiểm tra trên mẫu, mới thấy trong tài liệu hoặc chưa xác minh. Nếu chưa có quyền đọc, dùng dữ liệu giả lập có `is_synthetic = true` và ghi riêng trở ngại.
+4. Dùng **BDD100K, CoVLA và Waymo E2E** theo [phân công từng nguồn](Nghien-cuu/README.md#ba-nguon). Hỗ trợ cả **tiếng Việt (`vi`) và tiếng Anh (`en`)** cho truy vấn, mô tả cảnh và lý do chọn đoạn (gắn trường `language` rõ ràng cho từng bản ghi; cho phép dùng trực tiếp caption tiếng Anh gốc như trong CoVLA song song với mô tả tiếng Việt). Với từng trường, đánh dấu đã kiểm tra trên mẫu, mới thấy trong tài liệu hoặc chưa xác minh. Nếu chưa có quyền đọc, dùng dữ liệu giả lập có `is_synthetic = true` và ghi riêng trở ngại.
 5. Phân biệt **dữ liệu nguồn**, **mô tả dùng để tìm**, **đáp án được kiểm tra** và **kết quả dự đoán**. Giữ riêng phiếu chấm, cột đúng/sai và mã truy vấn khỏi chỉ mục. Tách nội dung Ego quan sát được khỏi đề xuất hành động. Chỉ dùng phần quan sát để tìm sự kiện đã xảy ra.
 
 Các giờ giao nhận, 12 câu thử, ký hiệu A/B/D, phiên bản 0.1–0.2 và cách chia vai là đề xuất của nhóm. Phiên bản 0.1–0.2 áp dụng cho tài liệu do nhóm tự soạn. Nhóm còn cần xác nhận gói dữ liệu và quyền truy cập từng nguồn, mẫu mô tả kiểu CoVLA, tài nguyên, mức chi tiết của khuyến nghị Ego và ngưỡng đạt.

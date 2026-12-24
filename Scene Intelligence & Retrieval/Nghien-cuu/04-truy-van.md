@@ -1,6 +1,6 @@
 # 04 · Loại truy vấn và cách thiết kế bộ thử
 
-[Điều phối](README.md) · [12 câu JSON](mau/truy-van.json) · [Bộ nhãn](03-nhan-su-kien.md) · [Chấm kết quả](06-danh-gia.md)
+[Điều phối](README.md) · [12 câu `vi`](mau/truy-van.json) · [12 câu `en`](mau/truy-van-en.json) · [Bộ nhãn](03-nhan-su-kien.md) · [Chấm kết quả](06-danh-gia.md)
 
 **T4-02** soạn câu, **T4-04** duyệt ý định và giữ đáp án riêng. T4-01 kiểm tra bằng chứng, T4-03 kiểm tra khả năng lấy đoạn. Dùng cho CV02, CV10, CV20, CV24 và CV34.
 
@@ -14,7 +14,7 @@ Làm lần lượt cho từng câu. Giữ nguyên câu người dùng, đánh d�
 
 ## 2. Bảng thiết kế 12 truy vấn
 
-Câu chữ đầy đủ nằm trong [tệp truy vấn](mau/truy-van.json). Q1–Q5 theo [phiếu ngày 1](../Ngay-01/Phieu-bai-toan.md#truy-van), khác bộ Q01–Q05 của demo bốn giây. Các mã E dùng để thiết kế phiếu kiểm tra, người chấm giữ riêng khỏi dữ liệu đưa vào tìm kiếm.
+Câu chữ đầy đủ nằm trong cặp tệp song ngữ [truy-van.json (`vi`)](mau/truy-van.json) và [truy-van-en.json (`en`)](mau/truy-van-en.json). Hai bản dùng chung `query_id` và `family`, ánh xạ 1–1 về mặt ý nghĩa nên chia sẻ cùng bộ đáp án sự kiện chuẩn. Q1–Q5 theo [phiếu ngày 1](../Ngay-01/Phieu-bai-toan.md#truy-van), khác bộ Q01–Q05 của demo bốn giây. Các mã E dùng để thiết kế phiếu kiểm tra, người chấm giữ riêng khỏi dữ liệu đưa vào tìm kiếm.
 
 | Mã · kiểu hỏi | Ý cần tìm | Điều kiện cần kiểm tra | Đối chứng dễ nhầm hoặc giới hạn |
 | --- | --- | --- | --- |
@@ -35,19 +35,19 @@ Câu chữ đầy đủ nằm trong [tệp truy vấn](mau/truy-van.json). Q1–
 
 ## 3. Chọn câu để phát triển và đánh giá
 
-- **Ngày 3.** Dùng `query_id` để đối chiếu, `family` cho họ ý định và `type` cho kiểu hỏi chính. Ghi `language` là `vi`. Chỉ dùng câu tiếng Việt trong `query` để tìm. Kiểm tra dấu tiếng Việt, chủ thể, phủ định và những từ làm đổi ý như “đang”, “đã”, “suốt đoạn”, “sau khi”.
+- **Ngày 3.** Dùng `query_id` để đối chiếu, `family` cho họ ý định và `type` cho kiểu hỏi chính. Ghi `language` là `"vi"` hoặc `"en"`. Chỉ dùng văn bản trong `query` để tìm. Kiểm tra sắc thái từ ngữ ở cả hai ngôn ngữ làm đổi điều kiện khớp như *“đang / đã / suốt đoạn / chưa / sau khi”* (`vi`) và *“crossing / has reached / throughout ... without / after”* (`en`).
 - **Ngày 4.** Chấm bốn cặp Q1 và Q4 với A/B. D là ca mất thông tin để thảo luận. Với Q5, kiểm tra khả năng hỏi lại. Với Q12, chỉ đánh dấu tập rỗng sau khi đã xét toàn bộ tập ứng viên xác định.
-- **Ngày 6.** Q1–Q3 cùng họ. Giữ các cách diễn đạt cùng ý trong cùng tập. Tách cả cảnh gốc, các đoạn cùng video và các họ đã dùng để chỉnh phương pháp ra khỏi phần đánh giá độc lập. Các câu đã xem khi thiết kế quy tắc chỉ dùng làm ví dụ phát triển nếu có nguy cơ lộ đáp án.
+- **Ngày 6.** Q1–Q3 cùng họ, và bản dịch song ngữ (`vi`/`en`) của cùng một câu cũng thuộc cùng họ ý định đó. **Giữ bản tiếng Việt và bản tiếng Anh của cùng một họ truy vấn trong cùng một tập (`dev` hoặc `eval_holdout`)**. Tách cả cảnh gốc, các đoạn cùng video và các họ đã dùng để chỉnh phương pháp ra khỏi phần đánh giá độc lập. Các câu đã xem khi thiết kế quy tắc chỉ dùng làm ví dụ phát triển nếu có nguy cơ lộ đáp án.
 - **Ngày 8–9.** Trên bản chốt chỉ chạy Q1, Q4 cho phép thử chính. Muốn thử câu khác thì lưu lượt riêng. Với Q6–Q11, nếu đã bác bỏ một điều kiện bắt buộc thì kết luận không phù hợp. Khi điều kiện còn lại thiếu bằng chứng và chưa bác bỏ được điều kiện nào, giữ chưa rõ.
 
 ## 4. Thẻ để thêm một kiểu truy vấn
 
-| Mã, họ ý định | Chủ đề, kiểu hỏi và câu tiếng Việt nguyên văn | Điều kiện bắt buộc, quan hệ thời gian | Cặp dễ nhầm, dữ liệu còn thiếu | Tập áp dụng, phiên bản và người duyệt |
+| Mã, họ ý định | Chủ đề, kiểu hỏi và câu nguyên văn (`vi` / `en`) | Điều kiện bắt buộc, quan hệ thời gian | Cặp dễ nhầm, dữ liệu còn thiếu | Tập áp dụng, phiên bản và người duyệt |
 | --- | --- | --- | --- | --- |
-| V01 · crossing | “Lúc nào có người băng ngang đường trên phần vạch dành cho người đi bộ?” | Cùng E02 như Q1. | A khớp, B chỉ đứng. | A/B, vi-12-r2, chờ T4-04 |
-| V02 · curb | “Tìm người đứng bên vạch trọn đoạn, không bước xuống lần nào.” | Cùng E01 phủ toàn đoạn, không có khoảng che. | B khớp, A chỉ đứng lúc đầu, D chưa rõ. | A/B/D, vi-12-r2, chờ T4-04 |
-| V03 · reached_curb | “Ai đã đặt chân lên lề bên kia sau khi qua vạch?” | E02 rồi E03 cùng người. | A vẫn trên vạch. Đối chứng dương giả định bổ sung mốc lên lề. | Q12 rỗng trên A/B, vi-12-r2, chờ T4-04 |
-| V04 · fallen_load | “Tìm xe máy vòng qua đúng kiện hàng vừa rơi từ xe tải xuống làn.” | E09 rồi E10, cùng vật. | Đối chứng dưới đây. | Kịch bản giả định, vi-12-r2, chờ T4-04 |
+| V01 · crossing | `vi`: “Lúc nào có người băng ngang đường trên phần vạch dành cho người đi bộ?”<br>`en`: “When is someone walking across the street on the pedestrian crosswalk?” | Cùng E02 như Q1. | A khớp, B chỉ đứng. | A/B (`dev`), vi/en-12-r2, **T4-04 đã duyệt giữ ở `dev`** |
+| V02 · curb | `vi`: “Tìm người đứng bên vạch trọn đoạn, không bước xuống lần nào.”<br>`en`: “Find a person standing by the crosswalk for the entire clip without stepping down once.” | Cùng E01 phủ toàn đoạn, không có khoảng che. | B khớp, A chỉ đứng lúc đầu, D chưa rõ. | A/B/D (`dev` / `REG-01`), vi/en-12-r2, **T4-04 đã duyệt giữ ở `dev`** |
+| V03 · reached_curb | `vi`: “Ai đã đặt chân lên lề bên kia sau khi qua vạch?”<br>`en`: “Who has stepped onto the opposite curb after crossing the zebra stripes?” | E02 rồi E03 cùng người. | A vẫn trên vạch. Đối chứng dương giả định bổ sung mốc lên lề. | Q12 rỗng trên A/B (`dev`), vi/en-12-r2, **T4-04 đã duyệt quy tắc rỗng** |
+| V04 · fallen_load | `vi`: “Tìm xe máy vòng qua đúng kiện hàng vừa rơi từ xe tải xuống làn.”<br>`en`: “Find a motorcycle swerving around the exact package that just fell from a truck onto the lane.” | E09 rồi E10, cùng vật. | Đối chứng dưới đây. | Kịch bản giả định (`dev`), vi/en-12-r2, **T4-04 đã duyệt, chờ mẫu Waymo E2E** |
 
 <a id="doi-chung"></a>
 

@@ -8,14 +8,15 @@
 
 **Đến ngày cần làm** · [1 · Phạm vi](#ngay-1) · [2 · Phân loại](#ngay-2) · [3 · Cấu trúc](#ngay-3) · [4 · Chấm thử](#ngay-4) · [5 · Độ phủ](#ngay-5) · [6 · Chọn cách thử](#ngay-6) · [7 · Quy tắc](#ngay-7) · [8 · Truy lỗi](#ngay-8) · [9 · Kiểm lại](#ngay-9) · [10 · Báo cáo](#ngay-10)
 
-## Minh chứng của T4-01 và T4-02
+## Minh chứng của các thành viên
 
 | Hồ sơ 10 ngày | Mở nhanh khi rà | Còn cần xác nhận |
 | --- | --- | --- |
-| [T4-01 · CV01–CV37 theo vai trò](../T4-01.md) | [Phiếu thử 0.1](../T4-01/phieu-CV13.md) · [Hai bản ghi 0.2](mau/canh-0.2.json) · [Chấm lại](../T4-01.md#cv33) | Hai người chấm riêng, biên bản bất đồng nếu có và BG36 |
-| [T4-02 · CV02–CV38 theo vai trò](../T4-02.md) | [12 câu](../T4-02.md#cv10) · [Ma trận nguồn](../T4-02.md#cv22) · [Hạng TF-IDF và MiniLM](../T4-02.md#cv30) · [Tái hiện](../T4-02.md#chay) | Quyền từng nguồn, bản mô hình trong slide và BG37 |
+| [T4-01 · CV01–CV37 theo vai trò](../T4-01.md) | [Phiếu thử 0.1](../T4-01/phieu-CV13.md) · [Hai bản ghi 0.2 (`vi`)](mau/canh-0.2.json) · [Chấm lại](../T4-01.md#cv33) | Chấm mù trên cảnh thật chưa công khai đáp án và xác nhận BG36 |
+| [T4-02 · CV02–CV38 theo vai trò](../T4-02.md) | [12 câu](../T4-02.md#cv10) · [Ma trận nguồn](../T4-02.md#cv22) · [Hạng TF-IDF và MiniLM](../T4-02.md#cv30) · [Tái hiện](../T4-02.md#chay) | Quyền từng nguồn, quỹ GPU cho `Qwen4` và xác nhận BG37 |
+| [T4-04 · CV04–CV40 theo vai trò](../T4-04/ho-so-T4-04.md) | [Phiếu số 2 · CV16](../T4-04/phieu-CV16.md) · [Biên bản BG14 & CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md) · [Phiếu trống](../T4-04/phieu-cham/phieu-cham-trong-v0.1.md) · [Script kiểm tra](../T4-04/check_integrity_and_metrics.py) | Phần bàn giao `T4-03`, phản hồi 6 câu hỏi gửi Mentor và xác nhận BG39–BG40 |
 
-Hai hồ sơ dùng chung kịch bản giả lập ba giây. Chưa có kết quả trên clip thật. Phiếu thử và lịch BG không thay cho xác nhận của người nhận.
+Các hồ sơ trên dùng chung kịch bản giả lập ba giây (hỗ trợ đối xứng cả `vi` và `en`). Chưa có kết quả trên clip thật. Phiếu thử và lịch BG không thay cho xác nhận của người nhận.
 
 ## Sáu đầu ra cần duyệt
 
@@ -36,15 +37,15 @@ Các tệp bên dưới là **bản khởi đầu để nghiên cứu và chỉn
 
 ## Ba bộ dữ liệu và nhiệm vụ cho từng bộ
 
-**Phạm vi đã chốt.** Nhóm sử dụng cả BDD100K, CoVLA và Waymo E2E. Trong giai đoạn này, mô tả cảnh, truy vấn, phần nhận xét và lý do trả kết quả đều bằng tiếng Việt. Giữ mã trường gốc để truy về dữ liệu. Các câu dưới đây là mục tiêu tìm mẫu, chưa phải kết luận các tình huống đó đã có trong tập nhóm được cấp.
+**Phạm vi đã chốt.** Nhóm sử dụng cả BDD100K, CoVLA và Waymo E2E. Hệ thống hỗ trợ cả **tiếng Việt (`vi`) và tiếng Anh (`en`)** cho mô tả cảnh, câu truy vấn, phần nhận xét và lý do trả kết quả (gắn trường `language` rõ ràng cho từng bản ghi). Giữ mã trường gốc để truy về dữ liệu. Các câu dưới đây là mục tiêu tìm mẫu, chưa phải kết luận các tình huống đó đã có trong tập nhóm được cấp.
 
 | Bộ dữ liệu | Câu hỏi nghiên cứu ưu tiên | Mẫu đối chiếu cần tìm | Minh chứng cần có trong báo cáo ngày 10 |
 | --- | --- | --- | --- |
 | **BDD100K** | Q1, Q4, Q12 phân biệt đang qua đường, đứng cạnh vạch và đã sang tới nơi. Q7 kiểm tra mưa và mật độ xe. | Hai chuỗi có cùng bối cảnh nhưng khác hành động. Với Q7, tìm thêm cảnh đường ướt nhưng chưa rõ có mưa. | Chỉ rõ gói ảnh hay chuỗi theo dõi, cách giữ đúng mã người, mốc thời gian và giới hạn của một ảnh đơn. |
-| **CoVLA** | Q8–Q10 kiểm tra quan hệ giữa tín hiệu đèn, chuyển động của xe phía trước và hành vi Ego. | Cặp có diễn biến khác nhau về thứ tự. Ví dụ Ego giảm tốc trước hoặc sau lúc người bước lên vạch. | Bảng ghép khung với tín hiệu Ego, một mô tả tiếng Việt có bằng chứng và phần khuyến nghị riêng. Đánh dấu trường chưa đủ căn cứ. |
+| **CoVLA** | Q8–Q10 kiểm tra quan hệ giữa tín hiệu đèn, chuyển động của xe phía trước và hành vi Ego. | Cặp có diễn biến khác nhau về thứ tự. Ví dụ Ego giảm tốc trước hoặc sau lúc người bước lên vạch. | Bảng ghép khung với tín hiệu Ego, đối chiếu caption tiếng Anh gốc (`en`) với mô tả tiếng Việt/tiếng Anh có bằng chứng và phần khuyến nghị riêng. Đánh dấu trường chưa đủ căn cứ. |
 | **Waymo E2E** | Q6 kiểm tra chuyển làn vào trước Ego. Q11 kiểm tra khả năng nối hai tương tác qua cùng vật thể. | Xe từ làn khác đi vào trước Ego so với xe đã đi trước từ đầu. Tìm thêm ca khó nhiều góc nhìn nếu có. | Mã cảnh, các camera và mốc đối chiếu, cách tránh đếm trùng một sự kiện. Báo riêng nếu chưa tìm được cảnh cho Q11. |
 
-**Cách phối hợp cho cả ba bộ.** Ngày 2, T4-03 điền [phiếu kiểm nguồn](05-bao-cao.md#du-lieu). Ngày 5, T4-01 rà nhãn và cách biểu diễn, T4-02 ghép câu tiếng Việt với trường cần có, T4-04 thống kê độ phủ theo từng bộ. Ngày 8, dùng cặp A/B đã chốt cho phép thử chung. Ghi các thử nghiệm với mẫu thực thành lượt riêng nếu đã sẵn sàng. Ngày 10, BG37 trình đủ ba dòng nguồn và BG40 báo phạm vi chấm của từng bộ.
+**Cách phối hợp cho cả ba bộ.** Ngày 2, T4-03 điền [phiếu kiểm nguồn](05-bao-cao.md#du-lieu). Ngày 5, T4-01 rà nhãn và cách biểu diễn, T4-02 ghép câu truy vấn (`vi` / `en`) với trường cần có, T4-04 thống kê độ phủ theo từng bộ. Ngày 8, dùng cặp A/B đã chốt cho phép thử chung. Ghi các thử nghiệm với mẫu thực thành lượt riêng nếu đã sẵn sàng. Ngày 10, BG37 trình đủ ba dòng nguồn và BG40 báo phạm vi chấm của từng bộ.
 
 Nếu chưa mở được dữ liệu, giữ nguyên dòng của nguồn đó, ghi căn cứ tài liệu, phần thiếu, người xử lý và ngày kiểm tra lại. Mẫu giả lập dùng để thử quy trình và được thống kê riêng.
 
@@ -55,7 +56,7 @@ Nếu chưa mở được dữ liệu, giữ nguyên dòng của nguồn đó, g
 - **Khối áp dụng, khoảng 90–120 phút.** Lấy một ví dụ đúng, một phản ví dụ và một ca chưa rõ. Thử bỏ một tín hiệu, đổi chủ thể hoặc đảo trình tự. Ghi điều gì làm kết luận thay đổi.
 - **Rà chéo và chốt.** Người nhận làm lại một bước trước khi xác nhận. Ghi kết luận, liên kết minh chứng, phần còn thiếu, người xử lý và hạn xem lại ngay vào CV/BG hiện có. Dành 15 phút cuối ngày cập nhật [bảng quyết định](05-bao-cao.md#tong-hop).
 
-**Quy ước nguồn.** Mỗi phát hiện ghi rõ *theo tài liệu*, *đã kiểm tra mẫu*, *đã chạy* hoặc *đề xuất*. Bắt đầu bằng [kịch bản A/B/D dài 3 giây](../Ngay-01/Phieu-bai-toan.md#bang-chung) nếu chưa có quyền đọc mẫu thật. D minh họa mất dấu. [Demo A/B bốn giây](../samples/day01/README.md) có bộ câu Q01–Q05 riêng. Giữ hai phiên bản tách biệt. Dùng [12 truy vấn tiếng Việt](mau/truy-van.json) để thiết kế phép thử. Q2 và Q3 là hai cách diễn đạt lại của Q1. Q5 cần làm rõ ý người hỏi.
+**Quy ước nguồn.** Mỗi phát hiện ghi rõ *theo tài liệu*, *đã kiểm tra mẫu*, *đã chạy* hoặc *đề xuất*. Bắt đầu bằng [kịch bản A/B/D dài 3 giây](../Ngay-01/Phieu-bai-toan.md#bang-chung) nếu chưa có quyền đọc mẫu thật. D minh họa mất dấu. [Demo A/B bốn giây](../samples/day01/README.md) có bộ câu Q01–Q05 riêng. Giữ hai phiên bản tách biệt. Dùng [12 truy vấn tiếng Việt](mau/truy-van.json) và [12 truy vấn tiếng Anh song song](mau/truy-van-en.json) (cùng [mẫu cảnh 0.1 `vi`](mau/canh.json) / [`en`](mau/canh-en.json) và [mẫu cảnh 0.2 `vi`](mau/canh-0.2.json) / [`en`](mau/canh-0.2-en.json)) để thiết kế phép thử. Q2 và Q3 là hai cách diễn đạt lại của Q1. Q5 cần làm rõ ý người hỏi.
 
 ## Tuần 1 · Từ quan sát đến bộ định nghĩa có thể kiểm tra
 
@@ -83,7 +84,7 @@ Nếu chưa mở được dữ liệu, giữ nguyên dòng của nguồn đó, g
 | Người · việc | Nghiên cứu và minh chứng cuối ngày |
 | --- | --- |
 | T4-01 · CV05 | Đọc về phát hiện và theo dõi. Vẽ chuỗi P01, P02, P03. Giao quy tắc E01/E02, lúc mất dấu và ví dụ nhầm chuyển động máy quay. |
-| T4-02 · CV06 | So sánh CLIP và SigLIP 2 theo đầu vào, khả năng xử lý tiếng Việt, cách biểu diễn, tài nguyên và khả năng phân biệt diễn biến. Vẽ một sự kiện lọt giữa hai lần lấy khung. |
+| T4-02 · CV06 | So sánh CLIP và SigLIP 2 theo đầu vào, khả năng xử lý tiếng Anh (`en`) và tiếng Việt (`vi`), cách biểu diễn, tài nguyên và khả năng phân biệt diễn biến. Vẽ một sự kiện lọt giữa hai lần lấy khung. |
 | T4-03 · CV07 | Tách gói ảnh với chuỗi theo dõi của BDD100K, tra tín hiệu xe trong CoVLA và Waymo E2E. Với từng nguồn ghi trường sẵn có, trường phải suy ra và chưa xác minh. |
 | **T4-04 · CV08** | Nhận BG05 rồi tạo trục phân loại. Sau BG06, gắn mỗi trục với căn cứ và phản ví dụ. Giao từ điển 0.1 cho T4-01 thử trên A và D. |
 
@@ -128,7 +129,7 @@ Nếu chưa mở được dữ liệu, giữ nguyên dòng của nguồn đó, g
 | Người · việc | Nghiên cứu và minh chứng cuối ngày |
 | --- | --- |
 | T4-01 · CV17 | Sửa nhãn và schema thành bản làm việc 0.2 sau đối chiếu. Thử mô tả xe máy đổi làn bằng cùng trường dữ liệu. Ghi cái gì phải thêm và lý do. |
-| T4-02 · CV18 | Đọc VideoLLaMA 2 và tài liệu Qwen4. Đối chiếu với nhóm mã hóa CLIP, SigLIP 2 theo từng chức năng. Ghi phiên bản, phần cứng và bằng chứng về khả năng hiểu hoặc sinh tiếng Việt. |
+| T4-02 · CV18 | Đọc VideoLLaMA 2 và tài liệu Qwen4. Đối chiếu với nhóm mã hóa CLIP, SigLIP 2 theo từng chức năng. Ghi phiên bản, phần cứng và bằng chứng về khả năng hiểu hoặc sinh tiếng Việt và tiếng Anh (`vi`/`en`). |
 | T4-03 · CV19 | Ánh xạ một trường của từng nguồn vào schema, đánh dấu mất thông tin và chỗ cần quy đổi. Tái hiện đường đi từ mã tới một đoạn hoặc chỉ ra nơi đang thiếu quyền. |
 | **T4-04 · CV20** | Lập bảng cảnh gốc × nhãn và câu × bằng chứng. Đếm các ca chấm được, chưa rõ và còn trống. Ưu tiên bổ sung cặp có và không có tương tác, đèn, mật độ và chuyển động Ego. |
 
@@ -145,7 +146,7 @@ Nếu chưa mở được dữ liệu, giữ nguyên dòng của nguồn đó, g
 | Người · việc | Nghiên cứu và minh chứng cuối ngày |
 | --- | --- |
 | T4-01 · CV21 | So nhiều ảnh có thời gian với mô hình video. Đề xuất hướng chính và cách làm khi thiếu GPU hoặc tín hiệu Ego. Giao nội dung quan sát được phép dùng để tìm. |
-| T4-02 · CV22 | Chọn mốc từ khóa và một hướng tìm theo nghĩa. Ghi câu tiếng Việt, nguồn, chi phí, phần giữ nguyên và yếu tố thay đổi. Tách thử nghiệm ảnh–chữ khỏi so sánh trên cùng văn bản. |
+| T4-02 · CV22 | Chọn mốc từ khóa và một hướng tìm theo nghĩa. Ghi bộ câu song ngữ (`vi`/`en`), nguồn, chi phí, phần giữ nguyên và yếu tố thay đổi. Tách thử nghiệm ảnh–chữ khỏi so sánh trên cùng văn bản và tách đơn ngữ khỏi xuyên ngữ. |
 | T4-03 · CV23 | Chọn thứ tự thử BDD100K, CoVLA, Waymo E2E theo quyền và độ phù hợp. Vẽ cách nạp, lọc, xếp hạng và mở bằng chứng. Nêu lúc nào cần cơ sở dữ liệu vector. |
 | **T4-04 · CV24** | Chốt Q1/Q4, phiên bản A/B, K = 1 và 2 cho thử nhỏ. Giữ riêng đáp án. Kiểm cảnh và câu cùng họ. Nếu chưa có nguồn khác, ghi rõ chưa có tập đánh giá độc lập. |
 
@@ -225,7 +226,7 @@ Nếu chưa mở được dữ liệu, giữ nguyên dòng của nguồn đó, g
 | --- | --- | --- | --- |
 | Tập con và quyền truy cập từng bộ, nơi lưu mẫu, quyền đưa lên dịch vụ ngoài | T4-03 | Ngày 2 và 6 | Khảo sát cả ba bằng tài liệu. Dùng ví dụ giả lập trong repo. |
 | Mẫu mô tả kiểu CoVLA, mức chi tiết và người duyệt khuyến nghị Ego | T4-01 và T4-04 | Ngày 3 | Tách quan sát và đề xuất, ghi rõ phần chờ duyệt. |
-| Phiên bản Qwen4, tài nguyên tính toán và cách gọi mô hình | T4-02 | Ngày 5 | Dùng mô tả viết tay và câu hỏi tiếng Việt. Ghi riêng mô hình chưa kiểm chứng. |
+| Phiên bản Qwen4, tài nguyên tính toán và cách gọi mô hình | T4-02 | Ngày 5 | Dùng mô tả viết tay và bộ câu hỏi song ngữ (`vi`/`en`). Ghi riêng mô hình chưa kiểm chứng. |
 | Tình huống hiếm ưu tiên, đơn vị kết quả, cỡ tập chấm, K và ngưỡng | T4-04 | Ngày 5 và 9 | Báo tần suất kèm mẫu số, thử quy trình trước. Đề xuất ngưỡng sau khi có mốc đối chứng tuần 3. |
 
 [Trở lại sáu đầu ra](README.md) · [Mở lịch công việc](../task.md#lich)

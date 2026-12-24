@@ -14,6 +14,10 @@
     "description_origin": "human_script",
     "language": "vi",
     "caption": "Một người đi bộ đứng ở mép vỉa hè rồi bước lên vạch và tiếp tục đi qua đường. Đoạn kết thúc khi người đó còn trên vạch.",
+    "captions_i18n": {
+      "vi": "Một người đi bộ đứng ở mép vỉa hè rồi bước lên vạch và tiếp tục đi qua đường. Đoạn kết thúc khi người đó còn trên vạch.",
+      "en": "A pedestrian stands at the curb edge, then steps onto the crosswalk and continues walking across the street. The segment ends while the pedestrian is still on the crosswalk."
+    },
     "entities": [
       {"entity_id":"P01","kind":"pedestrian","evidence_ids":["t0","t1","t2"]},
       {"entity_id":"Z01","kind":"crosswalk","evidence_ids":["t0","t1","t2"]}
@@ -92,6 +96,10 @@
     "ego_observed": {"status":"unknown","event_ids":[],"reason":"Kịch bản không có dữ liệu chuyển động của Ego."},
     "ego_recommendation": {
       "text": "Đề xuất xem xét nhường đường cho người đang trên vạch.",
+      "text_i18n": {
+        "vi": "Đề xuất xem xét nhường đường cho người đang trên vạch.",
+        "en": "Recommend yielding to the pedestrian currently crossing on the crosswalk."
+      },
       "status": "needs_review",
       "evidence_ids": ["t1","t2"]
     }
@@ -111,6 +119,10 @@
     "description_origin": "human_script",
     "language": "vi",
     "caption": "Một người đứng cạnh vạch trên vỉa hè suốt đoạn và chưa bước xuống đường.",
+    "captions_i18n": {
+      "vi": "Một người đứng cạnh vạch trên vỉa hè suốt đoạn và chưa bước xuống đường.",
+      "en": "A pedestrian stands beside the crosswalk on the sidewalk throughout the entire segment and has not stepped onto the roadway."
+    },
     "entities": [
       {"entity_id":"P02","kind":"pedestrian","evidence_ids":["t0","t1","t2"]},
       {"entity_id":"Z01","kind":"crosswalk","evidence_ids":["t0","t1","t2"]}

@@ -172,7 +172,7 @@ Một quyết định chấm là một *relevance judgment*. Các quyết địn
 ### Đáp án gợi ý
 
 1. Kiểm tra xếp hạng và các kết quả trùng phía trước A. Hệ thống đã tìm thấy A nhưng chưa ưu tiên tốt theo nhu cầu.
-2. Kiểm tra hai câu có cùng ý và cùng tập ứng viên, mô tả còn giữ hành động hay không, cách xử lý tiếng Việt, điểm tương đồng và bộ lọc sau khi tính điểm.
+2. Kiểm tra hai câu có cùng ý và cùng tập ứng viên, mô tả còn giữ hành động hay không, cách xử lý ngôn ngữ (`vi` / `en` hoặc đối sánh xuyên ngữ), điểm tương đồng và bộ lọc sau khi tính điểm.
 3. Có thể đúng nếu đó là khoảng xem lại có thêm ngữ cảnh. Kiểm tra riêng khoảng hệ thống gán cho hành động.
 4. Giữ B. Đây là kết quả phù hợp cho Q4 và một ví dụ dễ gây nhầm cho Q1.
 5. Chưa. P03 bị che. Sự đồng thuận của người chấm không thay thế phần bằng chứng còn thiếu.

@@ -14,18 +14,18 @@
 
 ## Danh mục nhãn 0.1
 
-| Mã `label` · loại | Chủ thể và điều kiện bắt đầu | Kết thúc và căn cứ cần giữ | Phản ví dụ hoặc trường hợp chưa rõ |
+| Mã `label` · tên song ngữ (`vi` / `en`) | Chủ thể và điều kiện bắt đầu | Kết thúc và căn cứ cần giữ | Phản ví dụ hoặc trường hợp chưa rõ |
 | --- | --- | --- | --- |
-| E01 · Đứng cạnh vạch | Người ở mép vỉa hè, sát đầu vạch, vị trí ổn định qua các mốc. | Tới khi rời vị trí, mất dấu hoặc hết đoạn. So với mốc cố định trên đường. | Đi dọc vỉa hè. Một ảnh chỉ cho biết vị trí. Chưa suy ra ý định chờ. |
-| E02 · Đang qua đường trên vạch | Cùng người từ mép bước vào vùng vạch rồi di chuyển sang phía bên kia. Ghi từ lần đầu thấy trên vạch khi đã xác nhận diễn biến. | Khi rời vạch, dừng hẳn, bị che hoặc hết đoạn. Lưu mốc trước và trong lúc qua. | Chỉ đứng trên sọc trắng. Nếu bắt đầu giữa hành động, ghi biên thiếu và xem quy tắc của câu hỏi. |
-| E03 · Tới lề đối diện | Theo được cùng người đi từ vùng vạch lên lề bên kia. | Kết thúc tại cuối khoảng xác nhận chuyển tiếp, giữ khung cuối trên đường và khung đầu trên lề. | Vẫn đang ở trên vạch lúc video kết thúc. Không tự hoàn thành phần còn lại. |
-| E04 · Xe chuyển làn vào trước Ego | Xe ban đầu ở làn khác, tiến qua ranh giới vào làn Ego ở phía trước. | Tới lúc xe vào ổn định hoặc mất quan sát. Ghi làn, vị trí tương đối và mã Ego. | Xe đã đi trước từ đầu, hoặc chính Ego đổi làn. Thiếu ranh giới, cần thêm góc nhìn. |
-| E05 · Xe chuyển sang dừng | Xe đang di chuyển rồi đi vào trạng thái đứng yên theo tiêu chí đã thống nhất. | Đến lúc đi tiếp hoặc hết quan sát. Kiểm tra chuyển động so với nền đường, hoặc tốc độ nếu là Ego. | Một ảnh có đèn phanh. Xe vẫn bò chậm. Tách trạng thái đèn đường khỏi hành động xe. |
-| E06 · Đèn chuyển xanh | Cùng cụm đèn của hướng xét có trạng thái trước khác xanh và chuyển sang xanh. | Giữ khoảng chuyển tiếp từ quan sát cuối trước đổi tới quan sát đầu sau đổi, kèm mã hướng. | Đèn khác hướng chuyển xanh hoặc chỉ thấy một khung xanh. |
-| E07 · Giảm tốc | Độ lớn vận tốc chủ thể giảm theo chuỗi đã đồng bộ, vượt mức nhiễu đã chọn. | Tới khi tốc độ ổn định, tăng hoặc mất tín hiệu. Ghi giá trị đầu, cuối, đơn vị và nguồn. | Một giá trị tốc độ, lời khuyên giảm tốc hay tín hiệu phanh riêng lẻ chưa đủ. |
-| E08 · Xe bắt đầu đi tiếp | Cùng xe từ trạng thái đứng yên chuyển sang di chuyển. | Giữ khoảng chuyển từ đứng yên tới xác nhận xe chạy, kèm căn cứ E05 hoặc quan sát đã dừng từ trước. | Xe đang đi chậm rồi tăng tốc. Chưa chứng minh có dừng. |
-| E09 · Vật rơi từ xe xuống làn | Vật tách khỏi xe nguồn và di chuyển xuống phần đường. | Khi thấy vật chạm mặt đường hoặc mất dấu. Muốn kết luận rơi xuống làn phải xác nhận cả vị trí đến. | Thấy vật đã nằm trên đường, thiếu mốc tách khỏi xe. |
-| E10 · Xe đi vòng qua vật | Xe thay đổi đường đi bên cạnh vật và tiếp tục đi qua vị trí vật. | Tới khi vượt qua vật. Ghi quỹ đạo tương đối, mã xe và mã vật. | Hai xe ở hai làn khác nhau hoặc xe đổi hướng ở xa vật. Tránh gán ý định cho người lái. |
+| E01 · Đứng cạnh vạch / *Standing by crosswalk* | Người ở mép vỉa hè, sát đầu vạch, vị trí ổn định qua các mốc. | Tới khi rời vị trí, mất dấu hoặc hết đoạn. So với mốc cố định trên đường. | Đi dọc vỉa hè. Một ảnh chỉ cho biết vị trí. Chưa suy ra ý định chờ. |
+| E02 · Đang qua đường trên vạch / *Crossing on crosswalk* | Cùng người từ mép bước vào vùng vạch rồi di chuyển sang phía bên kia. Ghi từ lần đầu thấy trên vạch khi đã xác nhận diễn biến. | Khi rời vạch, dừng hẳn, bị che hoặc hết đoạn. Lưu mốc trước và trong lúc qua. | Chỉ đứng trên sọc trắng. Nếu bắt đầu giữa hành động, ghi biên thiếu và xem quy tắc của câu hỏi. |
+| E03 · Tới lề đối diện / *Reaching opposite curb* | Theo được cùng người đi từ vùng vạch lên lề bên kia. | Kết thúc tại cuối khoảng xác nhận chuyển tiếp, giữ khung cuối trên đường và khung đầu trên lề. | Vẫn đang ở trên vạch lúc video kết thúc. Không tự hoàn thành phần còn lại. |
+| E04 · Xe chuyển làn vào trước Ego / *Cut-in ahead of Ego* | Xe ban đầu ở làn khác, tiến qua ranh giới vào làn Ego ở phía trước. | Tới lúc xe vào ổn định hoặc mất quan sát. Ghi làn, vị trí tương đối và mã Ego. | Xe đã đi trước từ đầu, hoặc chính Ego đổi làn. Thiếu ranh giới, cần thêm góc nhìn. |
+| E05 · Xe chuyển sang dừng / *Coming to a stop* | Xe đang di chuyển rồi đi vào trạng thái đứng yên theo tiêu chí đã thống nhất. | Đến lúc đi tiếp hoặc hết quan sát. Kiểm tra chuyển động so với nền đường, hoặc tốc độ nếu là Ego. | Một ảnh có đèn phanh. Xe vẫn bò chậm. Tách trạng thái đèn đường khỏi hành động xe. |
+| E06 · Đèn chuyển xanh / *Light turning green* | Cùng cụm đèn của hướng xét có trạng thái trước khác xanh và chuyển sang xanh. | Giữ khoảng chuyển tiếp từ quan sát cuối trước đổi tới quan sát đầu sau đổi, kèm mã hướng. | Đèn khác hướng chuyển xanh hoặc chỉ thấy một khung xanh. |
+| E07 · Giảm tốc / *Decelerating* | Độ lớn vận tốc chủ thể giảm theo chuỗi đã đồng bộ, vượt mức nhiễu đã chọn. | Tới khi tốc độ ổn định, tăng hoặc mất tín hiệu. Ghi giá trị đầu, cuối, đơn vị và nguồn. | Một giá trị tốc độ, lời khuyên giảm tốc hay tín hiệu phanh riêng lẻ chưa đủ. |
+| E08 · Xe bắt đầu đi tiếp / *Resuming motion from stop* | Cùng xe từ trạng thái đứng yên chuyển sang di chuyển. | Giữ khoảng chuyển từ đứng yên tới xác nhận xe chạy, kèm căn cứ E05 hoặc quan sát đã dừng từ trước. | Xe đang đi chậm rồi tăng tốc. Chưa chứng minh có dừng. |
+| E09 · Vật rơi từ xe xuống làn / *Object falling onto lane* | Vật tách khỏi xe nguồn và di chuyển xuống phần đường. | Khi thấy vật chạm mặt đường hoặc mất dấu. Muốn kết luận rơi xuống làn phải xác nhận cả vị trí đến. | Thấy vật đã nằm trên đường, thiếu mốc tách khỏi xe. |
+| E10 · Xe đi vòng qua vật / *Swerving around obstacle* | Xe thay đổi đường đi bên cạnh vật và tiếp tục đi qua vị trí vật. | Tới khi vượt qua vật. Ghi quỹ đạo tương đối, mã xe và mã vật. | Hai xe ở hai làn khác nhau hoặc xe đổi hướng ở xa vật. Tránh gán ý định cho người lái. |
 
 Đối với E05, E07 và E08, đến ngày 6 ghi nguồn tốc độ, đơn vị, sai số, độ dài khoảng và ngưỡng thử phù hợp với tín hiệu. Với E04, ghi cách xác định vị trí xe so với ranh giới làn. Khi thiếu điều kiện, chỉ mô tả dấu hiệu nhìn thấy và đánh dấu cần kiểm tra. Không có một ngưỡng vật lý mặc định cho cả ba nguồn.
 
@@ -63,5 +63,5 @@ Giữ định nghĩa nền 0.1 ở trên, bổ sung giới hạn dưới đây. 
 
 - **BG05–BG07** · T4-01 thử E01 và E02, T4-04 kiểm tra cách ghi mất dấu. T4-03 chỉ ra trường nguồn cho ít nhất một nhãn ngoài ví dụ đi bộ.
 - **BG13–BG14** · Hai người chấm riêng, lưu bất đồng theo chủ thể, vị trí, biên, mức quan sát hoặc nghĩa nhãn. Giữ hai phiếu gốc.
-- **BG15–BG17** · Sửa từng mục, ghi bản cũ, bản mới, lý do, câu và bản ghi cần kiểm tra lại. T4-02 thử diễn đạt lại nhãn bằng câu tiếng Việt tự nhiên.
+- **BG15–BG17** · Sửa từng mục, ghi bản cũ, bản mới, lý do, câu và bản ghi cần kiểm tra lại. T4-02 thử diễn đạt lại nhãn bằng cả câu tiếng Việt và tiếng Anh tự nhiên.
 - **BG33 và BG36** · Công bố danh mục theo trạng thái *đã thử trên mẫu*, *chỉ mới định nghĩa*, *chờ nguồn*. Duyệt khi mỗi mã có định nghĩa, chủ thể, biên, dấu hiệu, phản ví dụ và cách hồi cứu minh chứng. Số mã có thể thay đổi theo kết quả chấm.

@@ -40,8 +40,9 @@
     "end_us": {"$ref":"#/$defs/us"},
     "representative_frame_id": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
     "description_origin": {"$ref":"#/$defs/text"},
-    "language": {"$ref":"#/$defs/text"},
+    "language": {"enum":["vi","en"]},
     "caption": {"$ref":"#/$defs/text"},
+    "captions_i18n": {"$ref":"#/$defs/i18n_text"},
     "entities": {"type":"array","items":{"$ref":"#/$defs/entity"}},
     "context": {"type":"array","items":{"$ref":"#/$defs/attribute"}},
     "controls": {"type":"array","items":{"$ref":"#/$defs/control"}},
@@ -58,7 +59,7 @@
     "required": ["extensions"],
     "properties": {
       "taxonomy_version": {"const":"0.2"},
-      "language": {"const":"vi"},
+      "language": {"enum":["vi","en"]},
       "events": {"items":{"properties":{"label":{"pattern":"^E(0[1-9]|10)$"}}}},
       "extensions": {
         "type": "object",
@@ -85,6 +86,15 @@
   },
   "$defs": {
     "text": {"type":"string","pattern":"\\S"},
+    "i18n_text": {
+      "type": "object",
+      "properties": {
+        "vi": {"$ref":"#/$defs/text"},
+        "en": {"$ref":"#/$defs/text"}
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    },
     "us": {"type":"integer","minimum":0},
     "entity": {
       "type": "object",
@@ -217,6 +227,7 @@
       "required": ["text","status","evidence_ids"],
       "properties": {
         "text": {"$ref":"#/$defs/text"},
+        "text_i18n": {"$ref":"#/$defs/i18n_text"},
         "status": {"$ref":"#/$defs/text"},
         "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true}
       },

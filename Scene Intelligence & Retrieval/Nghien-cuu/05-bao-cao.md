@@ -8,7 +8,7 @@
 
 Một kỹ sư tìm “người đang qua đường trên vạch”. Để chọn đúng đoạn, nhóm cần biết người nào, đang làm gì, so với vạch ở đâu và vào lúc nào. Nếu câu đổi thành “Ego giảm tốc sau khi người bước lên vạch”, cần thêm tín hiệu của xe và thứ tự hai mốc. Do đó, nhóm sẽ thử cả **khả năng viết đúng sự kiện** và **khả năng tìm lại đúng sự kiện**. Một phép đo đơn lẻ sẽ khó chỉ ra lỗi nằm ở đâu.
 
-**Đề xuất ban đầu cho tuần 3.** Dùng mô tả kiểm tra bằng tay làm đầu vào đối chứng, đo tìm theo từ khóa rồi thay riêng cách biểu diễn. Sau đó giữ cách tìm và thay mô tả tay bằng mô tả mô hình trên cùng đoạn. So sánh trực tiếp ảnh với câu là một nhánh thử riêng. Sau BG18–BG20, chốt thứ tự thử BDD100K, CoVLA và Waymo E2E theo quyền truy cập và máy thực tế. Các phép thử dùng câu hỏi và mô tả bằng tiếng Việt.
+**Đề xuất ban đầu cho tuần 3.** Dùng mô tả kiểm tra bằng tay làm đầu vào đối chứng, đo tìm theo từ khóa rồi thay riêng cách biểu diễn. Sau đó giữ cách tìm và thay mô tả tay bằng mô tả mô hình trên cùng đoạn. So sánh trực tiếp ảnh với câu là một nhánh thử riêng. Sau BG18–BG20, chốt thứ tự thử BDD100K, CoVLA và Waymo E2E theo quyền truy cập và máy thực tế. Các phép thử hỗ trợ câu hỏi và mô tả bằng cả **tiếng Việt (`vi`) và tiếng Anh (`en`)** (bao gồm khai thác trực tiếp caption tiếng Anh gốc của CoVLA và đối chiếu xuyên ngữ `vi ↔ en`).
 
 <a id="ly-thuyet" name="ly-thuyet"></a>
 
@@ -46,20 +46,20 @@ Một kỹ sư tìm “người đang qua đường trên vạch”. Để chọ
 | Mô tả kiểu [CoVLA](https://arxiv.org/abs/2408.10845) | Kết hợp dấu hiệu từ dữ liệu xe và mô tả thị giác. Nghiên cứu cách tách thông tin hành vi và nhận định về bối cảnh. | Nếu lời mô tả và tín hiệu mâu thuẫn thì lưu hai nguồn thế nào? Phần nào cần con người xác nhận? |
 | Tìm theo từ khóa | Câu và mô tả tay → điểm TF-IDF. [Kết quả ngày 1](../T4-02/Day01/research_notes.md) cho thấy đổi một từ có thể đảo hạng. | Chạy cùng câu với cách diễn đạt khác. Sự thay đổi do từ xuất hiện trong mô tả hay do khác hành vi? |
 | Tìm theo nghĩa của mô tả | Mã hóa câu và mô tả cùng không gian, chẳng hạn [multilingual E5](https://arxiv.org/abs/2402.05672). | Giữ nguyên mô tả và câu, đổi duy nhất bộ mã hóa. Thử đồng nghĩa, phủ định và cụm chỉ thời gian. Xác minh cách đặt tiền tố truy vấn, tài liệu theo đúng phiên bản. |
-| Tìm ảnh bằng câu | [CLIP](https://proceedings.mlr.press/v139/radford21a.html) và [SigLIP 2](https://arxiv.org/abs/2502.14786) tạo biểu diễn ảnh và chữ. Có thể xếp hạng đoạn từ điểm các khung. | Với cùng số khung và cùng mốc, so sánh lấy điểm cao nhất với trung bình. Một khung có điểm cao có đủ cho “suốt đoạn” không? Kiểm tra khả năng hiểu câu tiếng Việt trên ví dụ của nhóm. |
+| Tìm ảnh bằng câu | [CLIP](https://proceedings.mlr.press/v139/radford21a.html) và [SigLIP 2](https://arxiv.org/abs/2502.14786) tạo biểu diễn ảnh và chữ. Có thể xếp hạng đoạn từ điểm các khung. | Với cùng số khung và cùng mốc, so sánh lấy điểm cao nhất với trung bình. Một khung có điểm cao có đủ cho “suốt đoạn” không? Đối chiếu độ ổn định giữa câu tiếng Anh (`en`) và câu tiếng Việt (`vi`) trên cùng khung hình. |
 | Tìm trên vector | Quét chính xác làm đối chứng. Khảo sát [pgvector](https://github.com/pgvector/pgvector) với lọc trường, lưu bền và chỉ mục gần đúng nếu cần. | Cùng vector, K và bộ lọc, so tốc độ, bộ nhớ, tỷ lệ trùng top K với tìm chính xác. Tỷ lệ trùng này khác Recall@K theo nhãn người chấm. |
 
-**Bổ sung trước BG18–BG20.** Với từng ứng viên, điền mã phiên bản, cách chạy cục bộ hoặc qua dịch vụ được phép, bằng chứng hỗ trợ tiếng Việt, số khung và độ phân giải, độ dài câu, phần cứng, bộ nhớ, thời gian mỗi đoạn, điều khoản sử dụng, loại minh chứng và hạn chế. Phân biệt yêu cầu do tác giả công bố, ước tính và số đo tại nhóm. Nếu thiếu máy, giữ phương án trên giấy và dùng mô tả thủ công để thử quy tắc. Không suy ra mô hình chạy được chỉ từ số tham số.
+**Bổ sung trước BG18–BG20.** Với từng ứng viên, điền mã phiên bản, cách chạy cục bộ hoặc qua dịch vụ được phép, bằng chứng hỗ trợ tiếng Anh (`en`) và tiếng Việt (`vi`), số khung và độ phân giải, độ dài câu, phần cứng, bộ nhớ, thời gian mỗi đoạn, điều khoản sử dụng, loại minh chứng và hạn chế. Phân biệt yêu cầu do tác giả công bố, ước tính và số đo tại nhóm. Nếu thiếu máy, giữ phương án trên giấy và dùng mô tả thủ công để thử quy tắc. Không suy ra mô hình chạy được chỉ từ số tham số.
 
 ### Ví dụ cách so sánh hai mô hình cho CV06
 
 | Câu cần trả lời | CLIP | SigLIP 2 |
 | --- | --- | --- |
 | Học cách ghép ảnh và chữ ra sao? | [Bài gốc, hình 3](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf) minh họa cách chuẩn hóa hai vector và so sánh các cặp ảnh–câu trong cùng lô bằng độ tương đồng cosine. | [Bài gốc, mục 2.2](https://arxiv.org/html/2502.14786v1) mô tả cách học với hàm mất mát sigmoid trên cặp ảnh–chữ và nhiệm vụ bổ trợ. |
-| Cần tra phiên bản nào? | [Bản ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32) không được tác giả khuyến nghị cho truy vấn tiếng Việt. Giữ bản này trong phần nghiên cứu nguyên lý. | [Ví dụ base-patch16-224](https://huggingface.co/google/siglip2-base-patch16-224) thuộc họ mô hình đa ngôn ngữ. Cần kiểm chứng riêng trên câu tiếng Việt của nhóm. |
+| Cần tra phiên bản nào? | [Bản ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32) phù hợp làm mốc đối chứng cho truy vấn tiếng Anh (`en`), nhưng hạn chế với truy vấn tiếng Việt (`vi`). | [Ví dụ base-patch16-224](https://huggingface.co/google/siglip2-base-patch16-224) thuộc họ mô hình đa ngôn ngữ, cho phép thử trực tiếp cả `en` và `vi` trên cùng khung hình. |
 | Sai ở đâu nếu chỉ xét một ảnh? | Ảnh đầu của A và B giống nhau, không chứa chuyển động tiếp theo. | Dù có biểu diễn đa ngôn ngữ, ảnh đầu vẫn không cho biết người sẽ bước xuống hay đứng yên. |
 
-**Thiết kế thử bằng tiếng Việt.** Khảo sát cả CLIP và SigLIP 2 theo yêu cầu của mentor. Với mỗi phiên bản, ghi rõ tác giả có công bố hỗ trợ tiếng Việt hay không và nhóm đã thử đến đâu. Dùng TF-IDF trên mô tả tiếng Việt làm đối chứng. Khi đủ điều kiện, giữ nguyên mô tả và truy vấn để thử thêm bộ mã hóa văn bản có hỗ trợ tiếng Việt. Với hướng tìm ảnh bằng câu, dùng chung câu tiếng Việt, khung hình, tập ứng viên và cách gộp giữa các phiên bản thích hợp. Không dịch câu trước khi tìm.
+**Thiết kế thử song ngữ Việt – Anh (`vi` / `en`).** Khảo sát cả CLIP và SigLIP 2 trên hai ngôn ngữ. Với mỗi phiên bản, ghi rõ mức hỗ trợ `en` và `vi` theo công bố của tác giả và kết quả nhóm tự đo. Dùng TF-IDF trên cặp văn bản cùng ngôn ngữ (`vi → vi`, `en → en`) làm đối chứng từ khóa; giữ nguyên mô tả và truy vấn để thử thêm bộ mã hóa ngữ nghĩa đa ngôn ngữ (`MiniLM` / `multilingual-e5`), đồng thời thử truy xuất xuyên ngôn ngữ (`vi ↔ en`) mà không dịch ngầm câu hỏi. Nếu dùng pipeline dịch tự động thì tách thành cấu hình riêng để đo lỗi dịch.
 
 **Cách kiểm tra.** Dùng Q1–Q3 để xem thứ hạng có ổn định khi thay “qua đường” bằng “băng qua đường”. So Q1 với Q4 để kiểm tra từ “chưa” và cụm “suốt đoạn”. Với Q9, đổi “sau khi” thành “trước khi” trên một bản thử riêng, đối chiếu với mốc đã xác minh. So sánh thứ hạng và lỗi theo từng họ truy vấn. Mỗi phương pháp có thể dùng thang điểm khác nhau.
 
@@ -113,17 +113,17 @@ Dùng các mục trên làm phần khảo sát, đính kèm năm tài liệu chu
 | BG36 | T4-01 | Từ [taxonomy](01-taxonomy.md) và [nhãn](03-nhan-su-kien.md) tới [mô tả](02-schema.md). Điều gì buộc phải xem nhiều khung? | [Mẫu đã rà, nhật ký và lời trình bày](../T4-01.md#cv37). Còn cần đối chiếu độc lập. |
 | BG37 | T4-02 | Bảng mô hình và ba nguồn do T4-03 kiểm tra. Chọn một cách mô tả và hai cách tìm để đối chiếu. | [Ma trận, phiên bản, điều kiện đổi hướng và lời trình bày](../T4-02.md#cv38). Quyền tài khoản cần kiểm lại. |
 | BG38 | T4-03 | Đọc nguồn → tạo mô tả → lập chỉ mục → truy vấn → trả đoạn, thời gian, lý do. Chỉ rõ phần mới thiết kế. | Mở lại một kết quả. Ghi cách xử lý rỗng, sai mã và thay nguồn. |
-| BG39 | T4-04 | [Rủi ro](../T4-04.md#rui-ro), giới hạn mẫu và đề nghị mentor xác nhận. | Mỗi điểm mở có người xử lý, lịch thử lại và phương án dự phòng. |
-| BG40 | T4-04 | [Truy vấn](04-truy-van.md), [tiêu chí đánh giá](06-danh-gia.md) và quyết định cho tuần 3. | Phiếu độc lập, mẫu số, ca chưa chấm được, người đo và thời điểm đặt ngưỡng. |
+| BG39 | T4-04 | [Rủi ro](../T4-04.md#rui-ro), giới hạn mẫu và đề nghị mentor xác nhận. | [Sổ rủi ro P1-01..P1-03 & 6 câu hỏi Mentor](../T4-04/ho-so-T4-04.md#cv36). Chờ phản hồi tại buổi báo cáo. |
+| BG40 | T4-04 | [Truy vấn](04-truy-van.md), [tiêu chí đánh giá](06-danh-gia.md) và quyết định cho tuần 3. | [Phiếu CV16](../T4-04/phieu-CV16.md), [biên bản BG14/CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md), [script kiểm tra](../T4-04/check_integrity_and_metrics.py). |
 
 **Bảng quyết định để cập nhật sau mỗi lần rà**
 
 | Ngày · tác giả | Câu hỏi và kết luận tạm | Nguồn hoặc nhật ký, mức kiểm chứng | Hạn chế, cách thử lại | Người duyệt, hạn |
 | --- | --- | --- | --- | --- |
-| 5 · T4-01 | Giữ E02 tách E03, ghi căn cứ theo câu. | [Nhật ký 0.2](../T4-01.md#cv17), đã rà trên kịch bản. | Thiếu hai phiếu chấm độc lập. Kiểm lại A, B và mất dấu D. | T4-04, trước khi công bố đồng thuận |
-| 6 · T4-02 | Cùng caption, hai bộ mã hóa văn bản, K = 1 và 2. | [Cấu hình CV26](../T4-02/protocol.json), phát triển. | Ảnh–chữ thử riêng khi có quyền và máy. | T4-04, BG20 và BG25 |
-| 8 · T4-01 và T4-02 | Giữ TF-IDF làm mốc. MiniLM xếp A trên B cho Q4. | [Rà câu](../T4-01.md#cv29) · [điểm thô](../T4-02/ranks.json), đã chạy trên kịch bản. | Kiểm độ phủ E01, tìm cặp mới đầu tuần 3. | T4-04, BG31 |
-| 8 · T4-03 | | | | |
-| 9–10 · T4-04 | | | | |
+| 5 · T4-01 | Giữ E02 tách E03, ghi căn cứ theo câu. | [Nhật ký 0.2](../T4-01.md#cv17), đã rà trên kịch bản. | Kịch bản A/B đã công khai kỳ vọng; cần chấm mù lại trên cảnh thật tuần 3. | **T4-04 đã rà kịch bản** · [CV16](../T4-04/phieu-CV16.md) |
+| 6 · T4-02 | Cùng caption, hai bộ mã hóa văn bản, K = 1 và 2. | [Cấu hình CV26](../T4-02/protocol.json), phát triển. | Ảnh–chữ và xuyên ngữ `vi ↔ en` thử riêng khi mở mẫu thật. | **T4-04 đã duyệt cấu hình `dev`** · [CV24](../T4-04/ho-so-T4-04.md#cv24) |
+| 8 · T4-01 và T4-02 | Giữ TF-IDF làm mốc. MiniLM xếp A trên B cho Q4. | [Rà câu](../T4-01.md#cv29) · [điểm thô](../T4-02/ranks.json), đã chạy trên kịch bản. | Lỗi `E-XepHang` do dense vector mù lượng từ *"suốt ba giây"*; cần cổng hậu kiểm độ phủ E01. | **T4-04 đã phân tích lỗi** · [CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md) |
+| 8 · T4-03 | | | | Chờ bàn giao T4-03 |
+| 9–10 · T4-04 | Khóa quy tắc `DL20`, mở song ngữ `vi`/`en`, tách `REG-01`/dev khỏi eval và lập cổng kiểm toàn vẹn tự động. | [Hồ sơ T4-04](../T4-04/ho-so-T4-04.md) · [Script tự kiểm](../T4-04/check_integrity_and_metrics.py), đã vượt test 0.1 & 0.2. | Chưa đặt ngưỡng nghiệm thu số học khi chưa có mẫu thật; hẹn sau lượt đối chứng đầu tuần 3. | Nhóm 4 & Mentor, BG39–BG40 |
 
 **Dàn ý tóm tắt một trang.** Nêu người dùng và hai chức năng. Chọn một cảnh đi từ bằng chứng đến kết quả. Viết ba kết luận có nguồn, một lựa chọn kèm lý do, lỗi quan trọng nhất, điều chưa đo được và quyết định cần mentor hỗ trợ. Chốt việc đầu tuần 3 bằng tên người, đầu vào, minh chứng và giờ xem lại.

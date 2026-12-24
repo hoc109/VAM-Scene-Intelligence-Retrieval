@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Team 4 · Bộ đáp án tham chiếu độc lập (qrels v0.1)",
+  "description": "Dành riêng cho T4-04 lưu trữ đáp án sau khi đối chiếu phiếu chấm độc lập. Tuyệt đối không nạp tệp theo schema này vào chỉ mục tìm kiếm hoặc mô tả cảnh.",
+  "type": "object",
+  "required": [
+    "qrels_version",
+    "taxonomy_version",
+    "dataset_version",
+    "split",
+    "locked_at",
+    "adjudicated_by",
+    "queries_meta",
+    "judgments"
+  ],
+  "properties": {
+    "qrels_version": {"const": "0.1"},
+    "taxonomy_version": {"$ref": "#/$defs/text"},
+    "dataset_version": {"$ref": "#/$defs/text"},
+    "supported_languages": {
+      "type": "array",
+      "items": {"enum": ["vi", "en"]},
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Các ngôn ngữ truy vấn áp dụng chung bộ đáp án sự kiện chuẩn này (ví dụ ['vi', 'en'])."
+    },
+    "split": {
+      "enum": ["dev_illustration", "dev", "eval_holdout"],
+      "description": "Tách tập theo cảnh gốc (scene_id) và họ truy vấn (family). Không đưa câu diễn đạt lại cùng họ sang eval_holdout."
+    },
+    "locked_at": {"$ref": "#/$defs/text"},
+    "adjudicated_by": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/text"},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "queries_meta": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/query_eval_meta"},
+      "minItems": 1
+    },
+    "judgments": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/judgment"},
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "us": {"type": "integer", "minimum": 0},
+    "query_eval_meta": {
+      "type": "object",
+      "required": ["query_id", "family", "eval_mode", "exhaustive_pool_judged"],
+      "properties": {
+        "query_id": {"$ref": "#/$defs/text"},
+        "family": {"$ref": "#/$defs/text"},
+        "eval_mode": {
+          "enum": ["standard_retrieval", "empty_expected", "clarification_required"],
+          "description": "clarification_required dùng cho câu mơ hồ như Q5 (loại khỏi mẫu số đúng/sai cho tới khi làm rõ)."
+        },
+        "exhaustive_pool_judged": {
+          "type": "boolean",
+          "description": "Chỉ tính Recall@K hoặc xác nhận R=0 khi đã chấm đầy đủ toàn bộ tập ứng viên (true)."
+        },
+        "notes": {"$ref": "#/$defs/text"}
+      },
+      "additionalProperties": false
+    },
+    "judgment": {
+      "type": "object",
+      "required": [
+        "query_id",
+        "scene_id",
+        "segment_id",
+        "relevance",
+        "gt_event_uid",
+        "gt_action_start_us",
+        "gt_action_end_us",
+        "rationale",
+        "evidence_refs"
+      ],
+      "properties": {
+        "query_id": {"$ref": "#/$defs/text"},
+        "scene_id": {"$ref": "#/$defs/text"},
+        "segment_id": {"$ref": "#/$defs/text"},
+        "relevance": {
+          "enum": ["relevant", "not_relevant", "unknown"]
+        },
+        "gt_event_uid": {
+          "anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}],
+          "description": "Mã định danh duy nhất của lần xảy ra sự kiện chuẩn (ví dụ SIM-A#E02#1) để ghép 1-1, chống đếm trùng khi nhiều đoạn/khung cùng trỏ vào một sự kiện."
+        },
+        "gt_action_start_us": {
+          "anyOf": [{"$ref": "#/$defs/us"}, {"type": "null"}]
+        },
+        "gt_action_end_us": {
+          "anyOf": [{"$ref": "#/$defs/us"}, {"type": "null"}]
+        },
+        "onset_uncertainty_us": {
+          "anyOf": [{"$ref": "#/$defs/us"}, {"type": "null"}],
+          "description": "Độ bất định mốc bắt đầu do chu kỳ lấy mẫu khung hình (ví dụ 200000 cho 5 Hz)."
+        },
+        "rationale": {"$ref": "#/$defs/text"},
+        "evidence_refs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/text"}
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"relevance": {"const": "relevant"}}},
+          "then": {
+            "properties": {
+              "gt_event_uid": {"$ref": "#/$defs/text"},
+              "gt_action_start_us": {"$ref": "#/$defs/us"},
+              "gt_action_end_us": {"$ref": "#/$defs/us"},
+              "evidence_refs": {"minItems": 1}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -26,7 +26,25 @@ Một cảnh chứa nhiều đoạn. Mỗi đoạn có thể có nhiều thực 
 | Hành vi Ego · sự kiện | `ego_observed` liên kết các sự kiện của Ego, ví dụ giảm tốc, dừng, đi tiếp | Tín hiệu đã đồng bộ hoặc bằng chứng chuyển động được duyệt. Ghi nguồn và đơn vị. | Câu “nên giảm tốc”, lệnh rẽ hoặc quỹ đạo dự đoán không chứng minh hành vi đã xảy ra. |
 | Quan sát và thời gian · từng kết luận | `evidence`, `gaps`, biên sự kiện và cờ bị cắt | Mốc đầu/cuối nhìn thấy và nguyên nhân thiếu quan sát. | Mất dấu người sau giây 1 chỉ cho biết khoảng đó chưa kiểm chứng được. |
 
-**Quy ước giá trị thiếu.** Phân biệt *thấy có*, *quan sát đủ và thấy không có*, *chưa đủ bằng chứng* và *không áp dụng*. Mảng trống chỉ có nghĩa chưa ghi nhận mục nào. Để kết luận phủ định cần ghi rõ phạm vi đã kiểm tra. Câu khuyến nghị dành riêng cho `ego_recommendation`.
+**Quy ước giá trị thiếu và tương thích với `scene.schema.json`.** Phân biệt 4 trạng thái trong `context`, `controls` và `extensions.vehicle_interaction`:
+- `observed` (*thấy có*): Quan sát đủ căn cứ xác nhận thuộc tính mang giá trị `value` (bắt buộc `value != null` và `evidence_ids` có ít nhất 1 mốc).
+- `absent` (*quan sát đủ và thấy không có*): Đã quan sát rõ vùng/khoảng cần xét và đủ bằng chứng **bác bỏ** một giả thuyết cụ thể. Lưu ý trong [scene.schema.json](scene.schema.json), `status = "absent"` vẫn **bắt buộc `value` là chuỗi khác `null`** và có `evidence_ids` — dùng `value` để ghi chính điều kiện đã kiểm tra và bác bỏ (ví dụ: `name = "precipitation"`, `value = "rain"`, `status = "absent"` khi thấy rõ bầu trời/kính chắn gió không mưa dù mặt đường ướt).
+- `unknown` (*chưa đủ bằng chứng*): Bị khuất, góc quay không thấy, thiếu cảm biến hoặc độ phân giải không đủ (`value = null`).
+- `not_applicable` (*không áp dụng*): Thuộc tính không tồn tại cho bối cảnh/thực thể đang xét (`value = null`).
+
+Mảng trống chỉ có nghĩa chưa ghi nhận mục nào. Câu khuyến nghị dành riêng cho `ego_recommendation`, tuyệt đối không chuyển thành sự kiện trong `events` hay `ego_observed`.
+
+### 2.1. Từ điển mã chuẩn hóa (Controlled Vocabulary v0.1 / v0.2)
+
+Để `T4-01` (gán nhãn/mô tả bằng `vi` hoặc `en`), `T4-02` (phân tích truy vấn song ngữ) và `T4-03` (lập bộ lọc metadata) không dùng lệch khóa giữa hai ngôn ngữ, thống nhất dùng **mã khóa tiếng Anh dạng `snake_case`** làm tầng trung gian độc lập ngôn ngữ trong JSON:
+
+| Vị trí trong Schema | Khóa `name` / `kind` chuẩn | Các giá trị `value` chuẩn | Ghi chú kiểm chứng |
+| --- | --- | --- | --- |
+| `entities[].kind` | `ego`, `pedestrian`, `car`, `motorcycle`, `bicycle`, `truck`, `bus`, `crosswalk`, `traffic_light`, `traffic_sign`, `stop_line`, `lane_marking`, `lane`, `object` | *(Định danh thực thể qua `entity_id`, ví dụ `EGO`, `P01`, `V01`, `Z01`, `TL01`, `O01`)* | Nếu có sự kiện liên quan tới xe gắn cảm biến, khai báo thực thể có `kind = "ego"`. |
+| `context[]` | `road_type`, `time_of_day`, `weather`, `road_surface`, `traffic_density`, `visibility_condition` | `urban_street`/`intersection`/`highway`; `daytime`/`night`/`dawn_dusk`; `clear`/`overcast`/`rain`/`fog`; `dry`/`wet`; `low`/`moderate`/`heavy`/`stop_and_go`; `clear`/`glare`/`low_light`/`heavy_spray`/`partially_obstructed` | Tách `road_surface = "wet"` khỏi `weather = "rain"` cho `Q7`. Với `traffic_density`, chỉ đếm xe đang lưu thông trong vùng nhìn chính (loại dãy xe đỗ tĩnh sát lề). |
+| `controls[]` | `signal_state`, `visibility` | `red`/`yellow`/`green`/`flashing_yellow`/`off`; `visible`/`partially_visible`/`occluded` | Trường `applies_to` ghi hướng/làn áp dụng (`ego_lane`, `cross_traffic`, `pedestrian_crossing` hoặc mã thực thể) hay `null` nếu chưa xác định được hướng. |
+| `extensions.vehicle_interaction` *(bản 0.2)* | `pedestrian_vehicle_interaction` | `yielding`, `conflict`, `no_interaction`, hoặc `null` khi `unknown` | Tách rõ `unknown` (không thấy xe/tín hiệu) khỏi `absent` (quan sát đủ và không có tương tác). |
+| `events[].relations[].role` | `crosswalk`, `ego_ref`, `ahead_of`, `from_lane`, `to_lane`, `target_lane_of`, `traffic_control`, `source_vehicle`, `obstacle` | `entity_id` của thực thể liên quan | Khớp với cả ví dụ `E01`/`E02` trên vạch và ví dụ `E04` xe máy chuyển làn của `T4-01`. |
 
 ## 3. Chọn tình huống để đánh giá
 
@@ -50,7 +68,9 @@ Duy trì bảng phân tích riêng theo `dataset_version + scene_id`, thêm mã 
 
 | Mã hoặc trục cần sửa | Bất đồng và bằng chứng | Giữ, tách hay gộp? | Tác động đến nhãn, schema, câu hỏi, phiếu chấm | Người phụ trách, phiên bản |
 | --- | --- | --- | --- | --- |
-| Hiện diện, trạng thái và sự kiện | A và B giống nhau lúc 0 s. D bị che từ 1 s. | Tách vị trí, E01 và E02 theo người. | Không gán chuyển động từ một ảnh. D chưa đủ cho cả Q1 và Q4. | [T4-01 · CV05](../T4-01.md#cv05), đề xuất 0.2 |
-| Tương tác với xe | B có người và vạch nhưng thiếu căn cứ về xe. | Tách `unknown` khỏi `absent`. | Giữ `vehicle_interaction` riêng, không gán phản ứng Ego. | [T4-01 · CV17](../T4-01.md#cv17), đề xuất 0.2 |
+| Hiện diện, trạng thái và sự kiện | A và B giống nhau lúc 0 s. D bị che từ 1 s. | Tách vị trí, E01 và E02 theo người. | Không gán chuyển động từ một ảnh. D chưa đủ cho cả Q1 và Q4. | [T4-01 · CV05](../T4-01.md#cv05), T4-04 đã duyệt ở 0.2 |
+| Tương tác với xe | B có người và vạch nhưng thiếu căn cứ về xe. | Tách `unknown` khỏi `absent`. | Giữ `vehicle_interaction` riêng, không gán phản ứng Ego. | [T4-01 · CV17](../T4-01.md#cv17), T4-04 đã duyệt ở 0.2 |
+| Trạng thái xe dừng sẵn vs `E05` (chuyển sang dừng) | `Q8` và `Q10` trên clip ngắn hay gặp xe đã đứng yên sẵn từ đầu đoạn (`left_censored`), chưa thấy lúc giảm tốc dừng lại. | Giữ `E05` cho chuyển tiếp dừng; khi mở clip thật đầu tuần 3, kiểm xem có cần nhãn `stationary` riêng cho `Q10` không. | Ảnh hưởng điều kiện khớp `Q8`, `Q10` ở [04-truy-van.md](04-truy-van.md). | [T4-04 · CV20](../T4-04/ho-so-T4-04.md#cv20), rà tuần 3 |
+| Mưa (`weather=rain`) vs Đường ướt (`road_surface=wet`) | Mặt đường bóng nước dễ bị nhầm là trời đang mưa ở `Q7`. | Tách 2 thuộc tính `weather` và `road_surface` trong `context[]`. | Giữ đối chứng âm rõ ràng cho `Q7` trên BDD100K. | T4-04 & T4-03 · chuẩn hóa v0.2 |
 
 **Điều kiện để duyệt.** Bốn chủ đề của mentor đều có định nghĩa, dấu hiệu, phản ví dụ và cách ghi thiếu bằng chứng. Một thành viên khác giải thích được vì sao B có người cạnh vạch nhưng chưa có tương tác với xe. Mọi nhãn mới có liên kết tới câu cần trả lời hoặc lý do đánh giá. Giữ mã cũ khi đổi tên hiển thị, lưu bảng chuyển đổi và chấm lại mẫu chịu ảnh hưởng nếu đổi nghĩa.

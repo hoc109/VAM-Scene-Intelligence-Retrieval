@@ -1,6 +1,6 @@
 # 02 · Schema cho mô tả cảnh và bằng chứng
 
-[Điều phối](README.md) · [JSON Schema 0.1 và 0.2](scene.schema.json) · [Bản gốc](mau/canh.json) · [Bản giao 0.2](mau/canh-0.2.json) · [Đối chiếu ba nguồn](05-bao-cao.md#du-lieu)
+[Điều phối](README.md) · [JSON Schema 0.1 và 0.2](scene.schema.json) · [Bản gốc 0.1 `vi`](mau/canh.json) · [Bản gốc 0.1 `en`](mau/canh-en.json) · [Bản giao 0.2 `vi`](mau/canh-0.2.json) · [Bản giao 0.2 `en`](mau/canh-0.2-en.json) · [Đối chiếu ba nguồn](05-bao-cao.md#du-lieu)
 
 **T4-01** thiết kế ý nghĩa trường và mô tả. **T4-03** kiểm tra ánh xạ, khóa và thời gian. **T4-02** xác nhận trường dùng tìm kiếm. **T4-04** duyệt việc tách đáp án và khuyến nghị ở BG09, BG18 và BG22.
 
@@ -15,11 +15,13 @@ Cách tách thông tin này lấy cảm hứng từ [cách tạo mô tả của 
 | Loại | Đầu vào và trường chính | Người giữ và người sử dụng |
 | --- | --- | --- |
 | Cảnh có mô tả | Đối tượng, bối cảnh, khoảng, sự kiện, nguồn, `caption`, quan sát và khuyến nghị riêng. [Schema](scene.schema.json) áp dụng cho từng phần tử của [mảng cảnh](mau/canh.json). | T4-01 và T4-03. T4-02 nhận bản trích dành cho tìm. |
-| Câu hỏi | [Mảng truy vấn](mau/truy-van.json) có `query_id`, họ, kiểu hỏi, `language` là `vi` và nội dung tiếng Việt trong `query`. | T4-02. Dùng văn bản làm câu tìm. Mã chỉ để đối chiếu. |
+| Câu hỏi | Mảng truy vấn song ngữ ([tiếng Việt](mau/truy-van.json) · [tiếng Anh](mau/truy-van-en.json)) có `query_id`, họ, kiểu hỏi, `language` (`"vi"` hoặc `"en"`) và nội dung trong `query`. | T4-02. Dùng văn bản `query` làm câu tìm. Mã chỉ để đối chiếu. |
 | Đáp án tham chiếu | Phiên bản tập, mã câu, mã cảnh, đoạn hoặc sự kiện, khoảng chuẩn, phán xét, lý do, người chấm. | T4-04 giữ [phiếu độc lập](../T4-04.md#phieu) ngoài chỉ mục. Không cung cấp nhãn đúng sai hay mốc chuẩn cho bộ xếp hạng. |
 | Kết quả truy xuất | Mã lượt, phương pháp, phiên bản, câu, hạng, điểm, mã đoạn, khoảng dự đoán nếu có, khoảng phát, khung xem và lý do. | T4-02 và T4-03 xuất sau truy vấn. T4-04 đối chiếu với đáp án sau khi chốt lượt. |
 
-**Quy ước tiếng Việt.** Người soạn giữ nguyên bản gốc của nguồn ở nơi được phép. Viết mô tả tiếng Việt từ bằng chứng, kiểm lại chủ thể, hành động, phủ định và mốc thời gian. Nếu dữ liệu nguồn có chú thích sẵn, lưu tham chiếu để đối chiếu và ghi rõ ai tạo mô tả dùng để tìm. Kiểm `language = "vi"` khi chọn bản ghi cho đợt thử này. Schema chung vẫn cho phép dùng mã ngôn ngữ khác khi phạm vi thay đổi.
+**Quy ước song ngữ Việt – Anh (`vi` / `en`).** Hệ thống chấp nhận cả `language = "vi"` và `language = "en"` cho mô tả cảnh lẫn câu truy vấn ở cả bản `0.1` và `0.2`:
+- Người soạn giữ nguyên bản gốc của nguồn ở nơi được phép (ví dụ nạp trực tiếp `caption` tiếng Anh gốc của CoVLA với `language = "en"`). Khi viết hoặc sinh mô tả bằng tiếng Việt hay tiếng Anh từ bằng chứng, kiểm lại chủ thể, hành động, phủ định và mốc thời gian.
+- Khi một đoạn có sẵn cả hai bản mô tả đối xứng, trường `caption` giữ ngôn ngữ ghi trong `language`, còn trường tùy chọn `captions_i18n` (`{"vi": "...", "en": "..."}`) và `ego_recommendation.text_i18n` lưu cặp văn bản song ngữ phục vụ ba chế độ truy xuất: **đơn ngữ Việt (`vi → vi`)**, **đơn ngữ Anh (`en → en`)** và **xuyên ngôn ngữ (`vi ↔ en`)**. Riêng tệp [mau/canh-0.2.json](mau/canh-0.2.json) giữ nguyên khóa băm SHA-256 của lượt chạy cố định `dev-vi-ab-02`, còn bản đối xứng tiếng Anh nằm tại [mau/canh-0.2-en.json](mau/canh-0.2-en.json).
 
 **Chỉ mục thử đầu tiên** nhận `segment_id` và `caption` quan sát. Khi thêm bộ lọc, chỉ nhận những thuộc tính mà hệ thống có thể lấy được ở lúc tìm và đã thống nhất cho cả hai phương pháp. Mã hóa lại nếu đổi mô hình biểu diễn. Không đưa toàn bộ JSON, nội dung khuyến nghị, các trường bổ sung tùy ý hay đáp án vào văn bản để tìm.
 
@@ -30,7 +32,7 @@ Cách tách thông tin này lấy cảm hứng từ [cách tạo mô tả của 
 | `schema_version`, `taxonomy_version` | Chuỗi chỉ phiên bản mẫu và từ điển. | Chọn đúng cách đọc trước khi ghép bản cũ với bản mới. |
 | `dataset_id`, `dataset_version`, `scene_id`, `segment_id`, `sensor_id`, `is_synthetic` | Năm chuỗi và một cờ đúng/sai. Định danh theo nguồn, phiên bản, cảnh gốc, đoạn và kênh. | Khi gộp nhiều nguồn, tạo mã đoạn duy nhất trong lượt thử và giữ bảng truy về khóa gốc. Tách tập theo cảnh gốc, tránh đưa camera khác của cùng cảnh sang tập độc lập. |
 | `start_us`, `end_us`, `representative_frame_id` | Hai số nguyên microgiây từ đầu cảnh, khung xem trước là chuỗi hoặc `null`. | `0 ≤ start_us < end_us`, đầu đóng cuối mở. Nếu thiếu khung, ghi chưa thể xem trước. |
-| `description_origin`, `language`, `caption` | Nguồn mô tả, mã ngôn ngữ `vi` và nội dung quan sát bằng tiếng Việt. | Tách bản người soạn, mô tả sẵn có và bản mô hình sinh. Lưu cấu hình để tái hiện. Tách đề xuất trước khi tìm. |
+| `description_origin`, `language`, `caption` *(và tùy chọn `captions_i18n`)* | Nguồn mô tả, mã ngôn ngữ (`"vi"` hoặc `"en"`) và nội dung quan sát tương ứng. | Tách bản người soạn, mô tả sẵn có và bản mô hình sinh. Lưu cấu hình để tái hiện. Tách đề xuất trước khi tìm. |
 | `entities`, `context`, `controls` | Mảng thực thể, thuộc tính bối cảnh và điều khiển. Thuộc tính có tên, giá trị, trạng thái, khoảng, mã chứng cứ. Điều khiển có `entity_id` và `applies_to`. | Trạng thái `observed` hoặc `absent` cần bằng chứng. Với `unknown` hoặc `not_applicable` dùng `null`. Đèn nhìn thấy nhưng chưa rõ hướng thì `applies_to` là `null`. |
 | `events` | Mỗi sự kiện có `event_id` riêng, `label` trong [danh mục](03-nhan-su-kien.md), `subject_id`, `relations` gồm vai trò và mã thực thể, khoảng, cờ biên trái/phải, mã chứng cứ. | Cùng chủ thể có thể có nhiều lần hành động. Kiểm xem sự kiện có đúng đối tượng và loại nhãn của phiên bản hiện tại. |
 | `evidence`, `gaps` | Mốc chứng cứ có mã, loại nguồn, tham chiếu, thời gian, diễn giải. Khoảng mất quan sát có chủ thể, hai biên và lý do. | Mở được tham chiếu đúng nguồn. Bằng chứng đặt trước và sau chuyển tiếp có thể nằm ngoài phần hành động nhưng phải nằm trong cửa sổ quan sát. |
@@ -42,7 +44,7 @@ Các mảng có thể rỗng khi chưa ghi nhận phần tử, ngoại trừ `ev
 
 ### Bản làm việc 0.2 · CV17, CV25 và CV26
 
-[Schema dùng chung](scene.schema.json) giữ nhánh 0.1 để đọc bản gốc. Bản 0.2 là mẫu nghiên cứu bằng tiếng Việt cho bài tập này. [Schema 0.4 của thiết kế PoC](../Team4_Research_and_Technical_Design.md#ch09) có cấu trúc khác. Không đưa thẳng bản ghi 0.2 vào bộ kiểm 0.4.
+[Schema dùng chung](scene.schema.json) giữ nhánh 0.1 để đọc bản gốc và nhánh 0.2 (hỗ trợ `language` là `"vi"` hoặc `"en"`) cho bản có gắn chứng cứ từng câu ([0.2 `vi`](mau/canh-0.2.json) · [0.2 `en`](mau/canh-0.2-en.json)). [Schema 0.4 của thiết kế PoC](../Team4_Research_and_Technical_Design.md#ch09) có cấu trúc khác. Không đưa thẳng bản ghi 0.2 vào bộ kiểm 0.4.
 
 | Thành phần | Cách chuyển từ 0.1 sang 0.2 | Kiểm tra |
 | --- | --- | --- |

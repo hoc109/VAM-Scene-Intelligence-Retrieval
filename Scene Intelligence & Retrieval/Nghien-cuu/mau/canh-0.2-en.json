@@ -1,0 +1,279 @@
+[
+  {
+    "schema_version": "0.2",
+    "taxonomy_version": "0.2",
+    "dataset_id": "t4-worksheet",
+    "dataset_version": "demo-day1",
+    "scene_id": "SIM-A",
+    "segment_id": "A",
+    "sensor_id": "CAM_FRONT_DEMO",
+    "is_synthetic": true,
+    "start_us": 0,
+    "end_us": 3000000,
+    "representative_frame_id": "SIM-A-F02",
+    "description_origin": "ai_assisted_script",
+    "language": "en",
+    "caption": "A pedestrian stands beside the crosswalk at the curb edge. At the one-second mark, that pedestrian steps onto the first stripe. Afterward, the pedestrian continues walking across the street on the crosswalk. When the segment ends, the pedestrian is still on the crosswalk.",
+    "captions_i18n": {
+      "en": "A pedestrian stands beside the crosswalk at the curb edge. At the one-second mark, that pedestrian steps onto the first stripe. Afterward, the pedestrian continues walking across the street on the crosswalk. When the segment ends, the pedestrian is still on the crosswalk.",
+      "vi": "Một người đi bộ đứng cạnh vạch ở mép vỉa hè. Ở giây thứ nhất, người đó bước lên sọc đầu tiên. Sau đó, người này tiếp tục đi qua đường trên vạch. Khi đoạn kết thúc, người này vẫn còn trên vạch."
+    },
+    "entities": [
+      {
+        "entity_id": "P01",
+        "kind": "pedestrian",
+        "evidence_ids": ["t0", "t1", "t2"]
+      },
+      {
+        "entity_id": "Z01",
+        "kind": "crosswalk",
+        "evidence_ids": ["t0", "t1", "t2"]
+      }
+    ],
+    "context": [
+      {
+        "name": "traffic_density",
+        "value": null,
+        "status": "unknown",
+        "start_us": 0,
+        "end_us": 3000000,
+        "evidence_ids": []
+      },
+      {
+        "name": "weather",
+        "value": null,
+        "status": "unknown",
+        "start_us": 0,
+        "end_us": 3000000,
+        "evidence_ids": []
+      }
+    ],
+    "controls": [
+      {
+        "entity_id": "Z01",
+        "name": "visibility",
+        "applies_to": null,
+        "value": "visible",
+        "status": "observed",
+        "start_us": 0,
+        "end_us": 3000000,
+        "evidence_ids": ["t0", "t1", "t2"]
+      }
+    ],
+    "events": [
+      {
+        "event_id": "A-1",
+        "label": "E01",
+        "subject_id": "P01",
+        "relations": [{"role": "crosswalk", "entity_id": "Z01"}],
+        "start_us": 0,
+        "end_us": 1000000,
+        "evidence_ids": ["t0", "t1"],
+        "left_censored": true,
+        "right_censored": false
+      },
+      {
+        "event_id": "A-2",
+        "label": "E02",
+        "subject_id": "P01",
+        "relations": [{"role": "crosswalk", "entity_id": "Z01"}],
+        "start_us": 1000000,
+        "end_us": 3000000,
+        "evidence_ids": ["t0", "t1", "t2"],
+        "left_censored": false,
+        "right_censored": true
+      }
+    ],
+    "gaps": [],
+    "evidence": [
+      {
+        "evidence_id": "t0",
+        "source_kind": "script",
+        "source_ref": "SIM-A-F00",
+        "timestamp_us": 0,
+        "detail": "P01 stands beside the start of the crosswalk at the curb."
+      },
+      {
+        "evidence_id": "t1",
+        "source_kind": "script",
+        "source_ref": "SIM-A-F01",
+        "timestamp_us": 1000000,
+        "detail": "P01 steps onto the first stripe of the crosswalk."
+      },
+      {
+        "evidence_id": "t2",
+        "source_kind": "script",
+        "source_ref": "SIM-A-F02",
+        "timestamp_us": 2000000,
+        "detail": "P01 advances across the stripes. The clip ends while P01 is still on the crosswalk."
+      }
+    ],
+    "ego_observed": {
+      "status": "unknown",
+      "event_ids": [],
+      "reason": "The synthetic script provides no Ego vehicle motion telemetry."
+    },
+    "ego_recommendation": {
+      "text": "Recommend yielding to the pedestrian currently crossing on the crosswalk.",
+      "text_i18n": {
+        "en": "Recommend yielding to the pedestrian currently crossing on the crosswalk.",
+        "vi": "Đề xuất xem xét nhường đường cho người đang trên vạch."
+      },
+      "status": "needs_review",
+      "evidence_ids": ["t1", "t2"]
+    },
+    "extensions": {
+      "claims": [
+        {
+          "text": "A pedestrian stands beside the crosswalk at the curb edge.",
+          "evidence_ids": ["t0", "t1"]
+        },
+        {
+          "text": "At the one-second mark, that pedestrian steps onto the first stripe.",
+          "evidence_ids": ["t0", "t1"]
+        },
+        {
+          "text": "Afterward, the pedestrian continues walking across the street on the crosswalk.",
+          "evidence_ids": ["t1", "t2"]
+        },
+        {
+          "text": "When the segment ends, the pedestrian is still on the crosswalk.",
+          "evidence_ids": ["t2"]
+        }
+      ],
+      "vehicle_interaction": {
+        "name": "pedestrian_vehicle_interaction",
+        "value": null,
+        "status": "unknown",
+        "start_us": 0,
+        "end_us": 3000000,
+        "evidence_ids": []
+      }
+    }
+  },
+  {
+    "schema_version": "0.2",
+    "taxonomy_version": "0.2",
+    "dataset_id": "t4-worksheet",
+    "dataset_version": "demo-day1",
+    "scene_id": "SIM-B",
+    "segment_id": "B",
+    "sensor_id": "CAM_FRONT_DEMO",
+    "is_synthetic": true,
+    "start_us": 0,
+    "end_us": 3000000,
+    "representative_frame_id": "SIM-B-F02",
+    "description_origin": "ai_assisted_script",
+    "language": "en",
+    "caption": "A pedestrian stands beside the crosswalk at the curb edge throughout all three seconds. During this segment, that pedestrian has not stepped onto the roadway.",
+    "captions_i18n": {
+      "en": "A pedestrian stands beside the crosswalk at the curb edge throughout all three seconds. During this segment, that pedestrian has not stepped onto the roadway.",
+      "vi": "Một người đứng cạnh vạch ở mép vỉa hè suốt ba giây. Trong đoạn này, người đó chưa bước xuống đường."
+    },
+    "entities": [
+      {
+        "entity_id": "P02",
+        "kind": "pedestrian",
+        "evidence_ids": ["t0", "t1", "t2"]
+      },
+      {
+        "entity_id": "Z01",
+        "kind": "crosswalk",
+        "evidence_ids": ["t0", "t1", "t2"]
+      }
+    ],
+    "context": [
+      {
+        "name": "traffic_density",
+        "value": null,
+        "status": "unknown",
+        "start_us": 0,
+        "end_us": 3000000,
+        "evidence_ids": []
+      },
+      {
+        "name": "weather",
+        "value": null,
+        "status": "unknown",
+        "start_us": 0,
+        "end_us": 3000000,
+        "evidence_ids": []
+      }
+    ],
+    "controls": [
+      {
+        "entity_id": "Z01",
+        "name": "visibility",
+        "applies_to": null,
+        "value": "visible",
+        "status": "observed",
+        "start_us": 0,
+        "end_us": 3000000,
+        "evidence_ids": ["t0", "t1", "t2"]
+      }
+    ],
+    "events": [
+      {
+        "event_id": "B-1",
+        "label": "E01",
+        "subject_id": "P02",
+        "relations": [{"role": "crosswalk", "entity_id": "Z01"}],
+        "start_us": 0,
+        "end_us": 3000000,
+        "evidence_ids": ["t0", "t1", "t2"],
+        "left_censored": true,
+        "right_censored": true
+      }
+    ],
+    "gaps": [],
+    "evidence": [
+      {
+        "evidence_id": "t0",
+        "source_kind": "script",
+        "source_ref": "SIM-B-F00",
+        "timestamp_us": 0,
+        "detail": "P02 stands beside the crosswalk on the sidewalk."
+      },
+      {
+        "evidence_id": "t1",
+        "source_kind": "script",
+        "source_ref": "SIM-B-F01",
+        "timestamp_us": 1000000,
+        "detail": "P02 remains at the same curb position."
+      },
+      {
+        "evidence_id": "t2",
+        "source_kind": "script",
+        "source_ref": "SIM-B-F02",
+        "timestamp_us": 2000000,
+        "detail": "P02 continues standing on the sidewalk through the end of the continuous observation window."
+      }
+    ],
+    "ego_observed": {
+      "status": "unknown",
+      "event_ids": [],
+      "reason": "The synthetic script provides no Ego vehicle motion telemetry."
+    },
+    "ego_recommendation": null,
+    "extensions": {
+      "claims": [
+        {
+          "text": "A pedestrian stands beside the crosswalk at the curb edge throughout all three seconds.",
+          "evidence_ids": ["t0", "t1", "t2"]
+        },
+        {
+          "text": "During this segment, that pedestrian has not stepped onto the roadway.",
+          "evidence_ids": ["t0", "t1", "t2"]
+        }
+      ],
+      "vehicle_interaction": {
+        "name": "pedestrian_vehicle_interaction",
+        "value": null,
+        "status": "unknown",
+        "start_us": 0,
+        "end_us": 3000000,
+        "evidence_ids": []
+      }
+    }
+  }
+]
