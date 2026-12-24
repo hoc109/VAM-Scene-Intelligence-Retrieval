@@ -2,7 +2,7 @@
 
 **10 ngày đầu · 4 thành viên · Giai đoạn nghiên cứu và khảo sát kỹ thuật**
 
-Google Sheets nội bộ **Nhóm 4 – Tiến độ 10 ngày đầu** · [Lịch cá nhân của trưởng nhóm](T4-04.md) · [Bắt đầu ngày 1](Ngay-01/Huong-dan.md) · [Hồ sơ ngày 10](#ban-giao)
+Google Sheets nội bộ **Nhóm 4 – Tiến độ 10 ngày đầu** · [Hồ sơ T4-01](T4-01.md) · [Hồ sơ T4-02](T4-02.md) · [Lịch cá nhân của trưởng nhóm](T4-04.md) · [Bắt đầu ngày 1](Ngay-01/Huong-dan.md) · [Hồ sơ ngày 10](#ban-giao)
 
 **Bắt đầu từ [kế hoạch nghiên cứu và sáu đầu ra](Nghien-cuu/README.md).** Mỗi người chọn ngày, mở [nguồn đọc theo vai trò](Nghien-cuu/05-bao-cao.md#ly-thuyet), bổ sung minh chứng vào tài liệu tương ứng rồi đối chiếu giờ bàn giao tại đây. Hai trang dùng chung mã CV và BG.
 

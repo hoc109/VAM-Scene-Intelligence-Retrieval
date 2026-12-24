@@ -1,0 +1,75 @@
+{
+  "run_id": "dev-vi-ab-02",
+  "observations_sha256": "63f22d531546c0ae094c48d448af0a9a9d0ba033b3bac318f7c55e99117a204a",
+  "input_sha256": "eba279e7196bca09e889ecd4f1a31ecfe8dccf7e827bd008564451d829ec596d",
+  "python": "3.10.0",
+  "packages": {
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "jsonschema": "4.26.0",
+    "onnxruntime": "1.21.1",
+    "tokenizers": "0.21.1"
+  },
+  "rankings": {
+    "tfidf": {
+      "Q1": [
+        {
+          "rank": 1,
+          "segment_id": "A",
+          "score": 0.6220789584455287,
+          "tie": false
+        },
+        {
+          "rank": 2,
+          "segment_id": "B",
+          "score": 0.27450603949775604,
+          "tie": false
+        }
+      ],
+      "Q4": [
+        {
+          "rank": 1,
+          "segment_id": "B",
+          "score": 0.7083854819029916,
+          "tie": false
+        },
+        {
+          "rank": 2,
+          "segment_id": "A",
+          "score": 0.3352630639803114,
+          "tie": false
+        }
+      ]
+    },
+    "minilm": {
+      "Q1": [
+        {
+          "rank": 1,
+          "segment_id": "A",
+          "score": 0.7169147705535333,
+          "tie": false
+        },
+        {
+          "rank": 2,
+          "segment_id": "B",
+          "score": 0.4769824007054351,
+          "tie": false
+        }
+      ],
+      "Q4": [
+        {
+          "rank": 1,
+          "segment_id": "A",
+          "score": 0.7225079376806588,
+          "tie": false
+        },
+        {
+          "rank": 2,
+          "segment_id": "B",
+          "score": 0.6216650548410416,
+          "tie": false
+        }
+      ]
+    }
+  }
+}

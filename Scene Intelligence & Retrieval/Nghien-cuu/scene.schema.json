@@ -28,7 +28,7 @@
     "ego_recommendation"
   ],
   "properties": {
-    "schema_version": {"const":"0.1"},
+    "schema_version": {"enum":["0.1","0.2"]},
     "taxonomy_version": {"$ref":"#/$defs/text"},
     "dataset_id": {"$ref":"#/$defs/text"},
     "dataset_version": {"$ref":"#/$defs/text"},
@@ -53,6 +53,36 @@
     "extensions": {"type":"object"}
   },
   "additionalProperties": false,
+  "if": {"properties":{"schema_version":{"const":"0.2"}}},
+  "then": {
+    "required": ["extensions"],
+    "properties": {
+      "taxonomy_version": {"const":"0.2"},
+      "language": {"const":"vi"},
+      "events": {"items":{"properties":{"label":{"pattern":"^E(0[1-9]|10)$"}}}},
+      "extensions": {
+        "type": "object",
+        "required": ["claims","vehicle_interaction"],
+        "properties": {
+          "claims": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["text","evidence_ids"],
+              "properties": {
+                "text": {"$ref":"#/$defs/text"},
+                "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true}
+              },
+              "additionalProperties": false
+            }
+          },
+          "vehicle_interaction": {"$ref":"#/$defs/attribute"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
   "$defs": {
     "text": {"type":"string","pattern":"\\S"},
     "us": {"type":"integer","minimum":0},
