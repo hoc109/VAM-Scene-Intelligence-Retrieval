@@ -1,11 +1,27 @@
 # Scene Intelligence & Retrieval
 
-Nhóm 4 phát triển một PoC giúp kỹ sư mô tả cảnh giao thông và tìm lại đúng đoạn video bằng câu hỏi tự nhiên. Hệ thống hỗ trợ cả **tiếng Việt (`vi`) và tiếng Anh (`en`)** cho mô tả cảnh và câu truy vấn trên **BDD100K, CoVLA và Waymo E2E**.
+Nhóm 4 phát triển hai PoC dùng chung một kiến trúc để mô tả cảnh giao thông và tìm lại đoạn video bằng câu hỏi tự nhiên. Mục tiêu là hỗ trợ cả **tiếng Việt (`vi`) và tiếng Anh (`en`)** cho mô tả cảnh và câu truy vấn trên **BDD100K, CoVLA và Waymo E2E**.
 
-- **Scene-to-Text** tạo mô tả kiểu CoVLA có đối tượng, tương tác, diễn biến và bằng chứng theo thời gian. Nhóm ghi riêng hành vi quan sát được của xe Ego và hành động đề xuất.
-- **Text-to-Scene** xếp hạng các đoạn phù hợp với truy vấn, kèm khoảng thời gian, khung đại diện và lý do chọn. Nhóm quan tâm cả tình huống hiếm, khó và có nhiều tương tác.
+- **PoC 1 · Scene-to-Text** tạo mô tả kiểu CoVLA có đối tượng, tương tác, diễn biến và bằng chứng theo thời gian. Nhóm ghi riêng hành vi quan sát được của xe Ego và hành động đề xuất.
+- **PoC 2 · Text-to-Scene** xếp hạng các đoạn phù hợp với truy vấn, kèm khoảng thời gian, khung đại diện và lý do chọn. Nhóm quan tâm cả tình huống hiếm, khó và có nhiều tương tác.
 
 [**Nghiên cứu 10 ngày**](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/README.md) · [Giờ giao nhận](Scene%20Intelligence%20%26%20Retrieval/task.md#lich) · [Hướng dẫn ngày 1](Scene%20Intelligence%20%26%20Retrieval/Ngay-01/Huong-dan.md) · [Hồ sơ bàn giao](Scene%20Intelligence%20%26%20Retrieval/task.md#ban-giao) · [Mẫu Excel ngoại tuyến](Nhom%204%20-%20Tien%20do%2010%20ngay%20dau.xlsx)
+
+## Kiến trúc và cách chạy
+
+[**Sơ đồ sáu tầng, hai PoC và ranh giới bằng chứng**](Scene%20Intelligence%20%26%20Retrieval/Team4_Research_and_Technical_Design.md#ch12) · [**T4-03 · Dữ liệu, lưu trữ và hướng dẫn đầy đủ**](Scene%20Intelligence%20%26%20Retrieval/T4-03.md#cv39)
+
+Từ gốc repo, dùng Python 3.10 và các gói trong [requirements.txt](poc/requirements.txt). Lệnh đầu tạo mô tả từ các sự kiện có sẵn. Lệnh thứ hai tìm cảnh hiếm rồi kiểm chứng trước khi lấy K. Dữ liệu minh họa là kịch bản giả lập. Chưa có phép đo trên ba bộ video thật.
+
+```powershell
+python -m pip install -r poc/requirements.txt
+python -B -X utf8 -m poc describe --scene S-C
+python -B -X utf8 -m poc search --query "Chỉ lấy cảnh hiếm có người lộ ra rồi qua vạch." --top-k 3
+python -B -X utf8 -m poc replay --scene S-R
+python -B -X utf8 -m unittest discover -s tests
+```
+
+Kết quả mong đợi là mô tả S-C có phần đề xuất riêng, một kết quả S-R với hai sự kiện r1 và r2, khung xem lại f02 ở giây 2. Dùng `--fixture worksheet --lang en` để đọc A/B tiếng Anh. DuckDB, FAISS, Qdrant và GPU đều tùy chọn.
 
 ## Trọng tâm hai tuần đầu
 

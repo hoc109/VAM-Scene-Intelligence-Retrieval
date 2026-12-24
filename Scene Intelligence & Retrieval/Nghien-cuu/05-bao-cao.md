@@ -81,9 +81,9 @@ Một kỹ sư tìm “người đang qua đường trên vạch”. Để chọ
 
 | Nguồn | Phiên bản, gói, tập con và phạm vi được dùng | Mã cảnh, camera, gốc thời gian, tần số, đơn vị | Trường đã thấy, thiếu, suy ra, chưa xác minh | Người kiểm tra, minh chứng, ngày xem lại |
 | --- | --- | --- | --- | --- |
-| BDD100K | Chờ xác nhận | | | T4-03 · ngày 2 và 6 |
-| CoVLA | Chờ xác nhận | | | T4-03 · ngày 2 và 6 |
-| Waymo E2E | Chờ xác nhận | | | T4-03 · ngày 2 và 6 |
+| BDD100K | MOT 2020, chưa xác nhận quyền và split | ID theo video, gói 5 Hz. Chưa mở khung thật. | Cần kiểm ánh xạ lại thời gian nguồn. | [T4-03 · CV07](../T4-03.md#cv07), đầu tuần 3 |
+| CoVLA | CoVLA-Dataset, chờ quyền từng gói | Clip và frame_id, chưa kiểm đơn vị. | vEgo và brakePressed theo thẻ, chờ kiểm lệch đồng hồ. | [T4-03 · CV19](../T4-03.md#cv19), đầu tuần 3 |
+| Waymo E2E | TFRecord E2E, chưa xác nhận quyền và split | Camera 10 Hz, quá khứ 4 Hz. | Chờ mã đoạn, đồng bộ, liên kết vật qua camera. | [T4-03 · CV19](../T4-03.md#cv19), đầu tuần 3 |
 
 Nếu được phép mở một mẫu, lấy hai mốc liên tiếp, kiểm tra khóa, đổi về thời gian tương đối, mở lại đoạn và ghi một trường có thể dùng ngay cùng một trường còn thiếu. Nếu chưa được cấp mẫu, ghi cách kiểm tra dự kiến và dùng [A/B giả lập](mau/canh.json) để duyệt cấu trúc. Giữ dữ liệu, đường dẫn nội bộ và quyền truy cập trong nơi nhóm được phép sử dụng.
 
@@ -112,7 +112,7 @@ Dùng các mục trên làm phần khảo sát, đính kèm năm tài liệu chu
 | --- | --- | --- | --- |
 | BG36 | T4-01 | Từ [taxonomy](01-taxonomy.md) và [nhãn](03-nhan-su-kien.md) tới [mô tả](02-schema.md). Điều gì buộc phải xem nhiều khung? | [Mẫu đã rà, nhật ký và lời trình bày](../T4-01.md#cv37). Còn cần đối chiếu độc lập. |
 | BG37 | T4-02 | Bảng mô hình và ba nguồn do T4-03 kiểm tra. Chọn một cách mô tả và hai cách tìm để đối chiếu. | [Ma trận, phiên bản, điều kiện đổi hướng và lời trình bày](../T4-02.md#cv38). Quyền tài khoản cần kiểm lại. |
-| BG38 | T4-03 | Đọc nguồn → tạo mô tả → lập chỉ mục → truy vấn → trả đoạn, thời gian, lý do. Chỉ rõ phần mới thiết kế. | Mở lại một kết quả. Ghi cách xử lý rỗng, sai mã và thay nguồn. |
+| BG38 | T4-03 | Đọc nguồn → tạo mô tả → lập chỉ mục → truy vấn → trả đoạn, thời gian, lý do. Chỉ rõ phần mới thiết kế. | [Kiến trúc, lệnh và nhật ký sai mã, rỗng, thay nguồn](../T4-03.md#cv39). Chờ xác nhận người chạy lại. |
 | BG39 | T4-04 | [Rủi ro](../T4-04.md#rui-ro), giới hạn mẫu và đề nghị mentor xác nhận. | [Sổ rủi ro P1-01..P1-03 & 6 câu hỏi Mentor](../T4-04/ho-so-T4-04.md#cv36). Chờ phản hồi tại buổi báo cáo. |
 | BG40 | T4-04 | [Truy vấn](04-truy-van.md), [tiêu chí đánh giá](06-danh-gia.md) và quyết định cho tuần 3. | [Phiếu CV16](../T4-04/phieu-CV16.md), [biên bản BG14/CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md), [script kiểm tra](../T4-04/check_integrity_and_metrics.py). |
 
@@ -123,7 +123,7 @@ Dùng các mục trên làm phần khảo sát, đính kèm năm tài liệu chu
 | 5 · T4-01 | Giữ E02 tách E03, ghi căn cứ theo câu. | [Nhật ký 0.2](../T4-01.md#cv17), đã rà trên kịch bản. | Kịch bản A/B đã công khai kỳ vọng; cần chấm mù lại trên cảnh thật tuần 3. | **T4-04 đã rà kịch bản** · [CV16](../T4-04/phieu-CV16.md) |
 | 6 · T4-02 | Cùng caption, hai bộ mã hóa văn bản, K = 1 và 2. | [Cấu hình CV26](../T4-02/protocol.json), phát triển. | Ảnh–chữ và xuyên ngữ `vi ↔ en` thử riêng khi mở mẫu thật. | **T4-04 đã duyệt cấu hình `dev`** · [CV24](../T4-04/ho-so-T4-04.md#cv24) |
 | 8 · T4-01 và T4-02 | Giữ TF-IDF làm mốc. MiniLM xếp A trên B cho Q4. | [Rà câu](../T4-01.md#cv29) · [điểm thô](../T4-02/ranks.json), đã chạy trên kịch bản. | Lỗi `E-XepHang` do dense vector mù lượng từ *"suốt ba giây"*; cần cổng hậu kiểm độ phủ E01. | **T4-04 đã phân tích lỗi** · [CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md) |
-| 8 · T4-03 | | | | Chờ bàn giao T4-03 |
+| 8 · T4-03 | Tách lỗi mở lại khỏi thiếu bằng chứng. | [CV31–35](../T4-03.md#cv31), đã chạy trên kịch bản. | Chưa mở tệp thật, đối chiếu quyền và mốc khi có nguồn. | T4-04, chờ BG35 |
 | 9–10 · T4-04 | Khóa quy tắc `DL20`, mở song ngữ `vi`/`en`, tách `REG-01`/dev khỏi eval và lập cổng kiểm toàn vẹn tự động. | [Hồ sơ T4-04](../T4-04/ho-so-T4-04.md) · [Script tự kiểm](../T4-04/check_integrity_and_metrics.py), đã vượt test 0.1 & 0.2. | Chưa đặt ngưỡng nghiệm thu số học khi chưa có mẫu thật; hẹn sau lượt đối chứng đầu tuần 3. | Nhóm 4 & Mentor, BG39–BG40 |
 
 **Dàn ý tóm tắt một trang.** Nêu người dùng và hai chức năng. Chọn một cảnh đi từ bằng chứng đến kết quả. Viết ba kết luận có nguồn, một lựa chọn kèm lý do, lỗi quan trọng nhất, điều chưa đo được và quyết định cần mentor hỗ trợ. Chốt việc đầu tuần 3 bằng tên người, đầu vào, minh chứng và giờ xem lại.

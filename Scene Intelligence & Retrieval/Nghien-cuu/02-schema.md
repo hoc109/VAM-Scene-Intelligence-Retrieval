@@ -55,6 +55,25 @@ Các mảng có thể rỗng khi chưa ghi nhận phần tử, ngoại trừ `ev
 
 [Chạy kiểm tra](../T4-02.md#chay) trước BG21/BG23. Schema kiểm kiểu và hình dạng. Chương trình kiểm thêm tham chiếu và phiên bản đầu vào cho A/B. Người rà chịu trách nhiệm xác nhận câu có thật sự được chứng minh.
 
+<a id="d1"></a>
+
+### D1 · Chuyển mẫu nghiên cứu 0.2 sang hợp đồng PoC 0.4
+
+[Kiến trúc chuẩn](../Team4_Research_and_Technical_Design.md#ch12) dùng D1 cho cả hai PoC. [Schema 0.4 trong Chương 9](../Team4_Research_and_Technical_Design.md#schema) là nguồn kiểm duy nhất của CLI. [Bộ chuyển](../../poc/ingest.py) đọc riêng từng ngôn ngữ của A/B. Chạy `python -B -X utf8 -m poc manifest --fixture worksheet --lang vi` từ gốc repo để xem bản ghi. Đổi `vi` thành `en` để kiểm bản tiếng Anh.
+
+| Nguồn 0.2 | D1 · 0.4 | Cách giữ đúng nghĩa |
+| --- | --- | --- |
+| `t4-worksheet/demo-day1` | `synthetic/demo-day1`, `is_synthetic=true` | Bảo toàn mã cảnh, camera, đoạn và khoảng µs. Ghi tham số fixture và ngôn ngữ cùng lượt. Hai bản dịch có cùng khóa, không nhân đôi tập cảnh. |
+| `evidence[]`, `source_ref` | `frames[].frame_idx`, `frame_id` và `timestamp_us` | Chỉ số theo thứ tự mốc từ 0, giữ nguyên mã khung kịch bản. Tra `representative_frame_id` để ra chỉ số đại diện. Sai khóa thì từ chối. |
+| `entities`, `controls` | `observation.objects`, `traffic_control` | P01/P02 là người. Z01 là điều khiển loại `crosswalk` có căn cứ. Không tạo đối tượng xe từ một lời khuyên. |
+| `events[].label`, `subject_id` | `event_intervals[].label`, `actor_id` | E01 → `standing_by_crosswalk`, E02 → `crossing_on_crosswalk`. Dùng ID sự kiện gốc và ID vệt cục bộ. Các nhãn ngoài phạm vi bị từ chối. |
+| Biên cắt và khoảng đã thấy | `start_us`, `end_us`, `observed_intervals` | Biên bị cắt thành `null`. Giữ phần đã thấy. A-2 bắt đầu 1 s, chưa biết kết thúc thật. B-1 có hai biên chưa biết nhưng phủ cả cửa sổ ba giây. |
+| `evidence_ids` | `evidence_status`, `provenance` | Nguồn gán theo kịch bản có loại `manual`. `ref` tra ID thực thể, điều khiển hoặc sự kiện trong bản 0.2. Chỉ số khung trỏ về mốc gốc. |
+| `caption` và `claims` | `observation.observation_text` | Kiểm câu khớp các nhận xét và mã mốc. Giữ bản gốc để rà. Khi tìm, dựng lại câu từ nhãn có bằng chứng. |
+| `ego_observed`, `ego_recommendation` | `observation.ego`, `recommended_ego_action` | A/B chưa có tốc độ nên `unknown` và nguồn `missing`. Lời khuyên tự do thiếu mã hành động được duyệt, giữ ở nguồn và để `null` trong D1. S-C có mã riêng, tách khỏi chỉ mục. |
+
+**Giới hạn chuyển đổi.** Mẫu A/B giả định liên tục theo kịch bản. Không suy liên tục từ ba ảnh rời. Mất dấu, nhãn ngoài E01/E02 và nguồn thật cần quy tắc riêng. Mật độ, thời tiết, tương tác chưa xác định giữ ở bản gốc. Mảng rỗng trong D1 không chứng minh sự vắng mặt. Cấu trúc 0.4 không chứa ngôn ngữ hay toàn văn mọi mệnh đề gốc nên không dùng bản chuyển để thay thế bản nguồn. [Bản kê và phép thử](../T4-03.md#cv11) chỉ ra cách quay lại đúng cảnh.
+
 ## 4. Từ ba nguồn về cùng cách biểu diễn
 
 - **BDD100K** · Thử ánh xạ `weather` vào `context`, đèn và màu đèn vào `entities` và `controls`. Tách gói ảnh tĩnh với gói có theo dõi. Không tự tạo nhãn E02 từ hộp người.
