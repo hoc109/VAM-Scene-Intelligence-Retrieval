@@ -59,6 +59,10 @@ Các giờ giao nhận, 12 câu thử, ký hiệu A/B/D, phiên bản 0.1–0.2 
 
 **Tình huống mở đầu.** A có người bước từ mép đường lên vạch. B có người đứng cạnh vạch suốt đoạn. D mất dấu người sau giây đầu. Cùng giải thích điều quan sát được rồi thử đổi yêu cầu từ “đang qua đường” (Q1) sang “đứng cạnh vạch suốt đoạn” (Q4). Dùng [phiếu mẫu hai chiều](Ngay-01/Phieu-bai-toan.md).
 
+**Tài liệu thực hành** · [Mẫu A/B giả lập và cách chạy](samples/day01/README.md) · [CV01 – Phác thảo A/B](T4-01/Day01/README.md) · [CV02 – Phân tích năm truy vấn](T4-02/Day01/README.md)
+
+Phiếu trên dùng ví dụ ba giây. Demo TF-IDF dùng bộ mẫu riêng có bốn khung trong bốn giây và câu hỏi Q01–Q05. Khi ghi kết quả, giữ nguyên phiên bản, mốc thời gian và câu chữ của từng bộ.
+
 | Mã | Người phụ trách | Việc cần làm | Đầu ra cần kiểm tra |
 | --- | --- | --- | --- |
 | CV01 | **T4-01** | Mô tả hai đoạn A/B. Tách vật thể, diễn biến, hành vi xe Ego quan sát được và hành động đề xuất. | Hai mô tả có mốc thời gian, dẫn chứng và mục chưa rõ. Không suy ra xe đã phanh từ một ảnh. |
