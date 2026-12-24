@@ -50,6 +50,7 @@ Duy trì bảng phân tích riêng theo `dataset_version + scene_id`, thêm mã 
 
 | Mã hoặc trục cần sửa | Bất đồng và bằng chứng | Giữ, tách hay gộp? | Tác động đến nhãn, schema, câu hỏi, phiếu chấm | Người phụ trách, phiên bản |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| Hiện diện, trạng thái và sự kiện | A và B giống nhau lúc 0 s. D bị che từ 1 s. | Tách vị trí, E01 và E02 theo người. | Không gán chuyển động từ một ảnh. D chưa đủ cho cả Q1 và Q4. | [T4-01 · CV05](../T4-01.md#cv05), đề xuất 0.2 |
+| Tương tác với xe | B có người và vạch nhưng thiếu căn cứ về xe. | Tách `unknown` khỏi `absent`. | Giữ `vehicle_interaction` riêng, không gán phản ứng Ego. | [T4-01 · CV17](../T4-01.md#cv17), đề xuất 0.2 |
 
 **Điều kiện để duyệt.** Bốn chủ đề của mentor đều có định nghĩa, dấu hiệu, phản ví dụ và cách ghi thiếu bằng chứng. Một thành viên khác giải thích được vì sao B có người cạnh vạch nhưng chưa có tương tác với xe. Mọi nhãn mới có liên kết tới câu cần trả lời hoặc lý do đánh giá. Giữ mã cũ khi đổi tên hiển thị, lưu bảng chuyển đổi và chấm lại mẫu chịu ảnh hưởng nếu đổi nghĩa.

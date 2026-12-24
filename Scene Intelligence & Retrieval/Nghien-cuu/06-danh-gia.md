@@ -22,10 +22,10 @@ Phân rã câu thành các nhận xét có thể bác bỏ, đối chiếu từn
 | --- | --- | --- |
 | Độ đúng của nhận xét | Số nhận xét đúng / (đúng + sai) trong phần có thể kiểm chứng. Tách một câu ghép thành nhiều nhận xét. | Số đúng, sai, chưa rõ, tổng và tỷ lệ chưa rõ. Ghi thêm đúng / tổng để thấy ảnh hưởng của các câu chưa kiểm chứng. |
 | Độ đầy đủ sự kiện | Số sự kiện tham chiếu được nhắc đúng chủ thể và hành động / tổng sự kiện tham chiếu cần mô tả. Ghép mỗi sự kiện tối đa một lần. | Danh sách bị bỏ sót, nhắc thừa, nhầm người. Lập danh sách chuẩn trước khi xem mô tả. |
-| Nhất quán thời gian | Số cặp đúng thứ tự / số cặp có thứ tự chuẩn xác định và cả hai sự kiện được nhắc với thứ tự suy ra được. | Báo số cặp bị đảo, không nói rõ thứ tự, thiếu ít nhất một sự kiện và tổng cặp cần xét. Tách diễn biến đồng thời khỏi trước–sau. |
+| Nhất quán thời gian | Theo [DL20](../Team4_Research_and_Technical_Design.md#metrics), số quan hệ bắt buộc đúng thứ tự / tổng quan hệ bắt buộc xác định được trong tham chiếu, kể cả quan hệ bị bỏ sót. | Báo số cặp bị đảo, không nói rõ thứ tự, thiếu ít nhất một sự kiện và tổng cặp cần xét. Tách diễn biến đồng thời khỏi trước–sau. |
 | Hành vi và khuyến nghị Ego | Chấm sự kiện Ego đã quan sát như các sự kiện khác. Xem riêng khuyến nghị theo các mục có căn cứ, tách khỏi quan sát, chờ người có trách nhiệm duyệt. | Thiếu chuẩn duyệt thì chỉ báo tình trạng và lỗi trộn hai loại thông tin. Không coi câu khuyên là bằng chứng xe đã hành động. |
 
-**Bài tính cho người duyệt.** Cảnh A có E01 rồi E02. Mô tả thử “P01 đang qua vạch, sau đó mới đứng ở mép xuất phát. Ego đã phanh.” Hai hành động đều có trong nguồn, quan hệ thứ tự sai và việc phanh chưa rõ. Nếu tách thành bốn nhận xét gồm hai hành động, một quan hệ thứ tự và một nhận xét Ego thì độ đúng trên phần kiểm chứng là 2/3, chưa rõ 1/4, đúng trên tổng là 2/4. Độ đầy đủ là 2/2, thứ tự đúng 0/1. Nếu chỉ mô tả E02 thì độ đầy đủ là 1/2 và không có cặp để chấm thứ tự.
+**Bài tính cho người duyệt.** Cảnh A có E01 rồi E02. Mô tả thử “P01 đang qua vạch, sau đó mới đứng ở mép xuất phát. Ego đã phanh.” Hai hành động đều có trong nguồn, quan hệ thứ tự sai và việc phanh chưa rõ. Nếu tách thành bốn nhận xét gồm hai hành động, một quan hệ thứ tự và một nhận xét Ego thì độ đúng trên phần kiểm chứng là 2/3, chưa rõ 1/4, đúng trên tổng là 2/4. Độ đầy đủ là 2/2, thứ tự đúng 0/1. Nếu chỉ mô tả E02 thì độ đầy đủ là 1/2, nhất quán thời gian 0/1 vì thiếu quan hệ bắt buộc. Nếu chỉ xét cặp đã nhắc đủ, chỉ số phụ `temporal_order_accuracy_mentioned_only` là N/A. [Bảng tính lại của T4-01](../T4-01.md#cv33).
 
 ## 3. Text-to-Scene và hiểu thời gian
 
@@ -47,9 +47,13 @@ Tham khảo [quy ước Precision, Recall, Success của ir-measures](https://ir
 
 **Ví dụ tách biệt với A/B.** Một tập đã chấm có bốn sự kiện đúng. Ba vị trí đầu lần lượt trỏ tới X, lặp lại X và Y. H = 2, Precision@3 = 2/3, Recall@3 = 2/4. Dù có ít nhất một kết quả đúng, vẫn bỏ sót một nửa. Với A/B chỉ thử K = 1 và 2.
 
-**Trường hợp ngoại lệ.** Câu mơ hồ như Q5 chuyển sang làm rõ. Với R = 0, báo riêng bài thử trả rỗng. Nếu có vị trí chưa chấm được trong top K, hoãn số đo bị ảnh hưởng. Nếu chưa rõ tổng đáp án nhưng đã chấm đủ top K, có thể báo Precision@K, giữ Recall@K ở trạng thái chưa tính. Mọi mẫu số bằng 0 ghi *không áp dụng*. Khi tổng hợp, báo trung bình theo câu hợp lệ, số câu loại và lý do. Để Q1–Q3 không lấn át các ý khác, báo thêm trung bình theo họ, tính trung bình từng họ trước. Báo riêng theo BDD100K, CoVLA và Waymo E2E, sau đó theo nhóm tình huống khi đủ mẫu. Ghi số cảnh thực tế đã chấm trên từng bộ. Nếu chưa có mẫu của bộ nào thì ghi “chưa đánh giá” cho bộ đó.
+**Trường hợp ngoại lệ.** Câu mơ hồ như Q5 chuyển sang làm rõ. Với R = 0, báo riêng bài thử trả rỗng. Nếu có vị trí chưa chấm được trong top K, hoãn số đo bị ảnh hưởng. Nếu chưa rõ tổng đáp án, chỉ dùng số đúng trong top K để chẩn đoán và hoãn công bố điểm câu đó theo [quy ước nhóm](../Team4_Research_and_Technical_Design.md#metrics). Mọi mẫu số bằng 0 ghi *không áp dụng*. Khi tổng hợp, báo trung bình theo câu hợp lệ, số câu loại và lý do. Để Q1–Q3 không lấn át các ý khác, báo thêm trung bình theo họ, tính trung bình từng họ trước. Báo riêng theo BDD100K, CoVLA và Waymo E2E, sau đó theo nhóm tình huống khi đủ mẫu. Ghi số cảnh thực tế đã chấm trên từng bộ. Nếu chưa có mẫu của bộ nào thì ghi “chưa đánh giá” cho bộ đó.
 
 ## 4. Kiểm tra đã chạy trên mô tả giả lập
+
+**Bản 0.2 · CV26 và CV30.** [Cấu hình](../T4-02/protocol.json) · [Điểm TF-IDF và MiniLM](../T4-02.md#cv30) · [Lệnh chạy lại](../T4-02.md#chay). Giữ riêng [phiếu thử](../T4-01/phieu-CV13.md) và [lần rà bản giao](../T4-01.md#cv29). Chưa có hai phiếu con người độc lập.
+
+### Đối chứng lịch sử 0.1
 
 **Dữ liệu phát triển, không có phép đo trên video thật.** Dùng [hai mô tả viết tay](mau/canh.json) theo kịch bản ba giây, lấy Q1 và Q4 tiếng Việt từ [bộ câu](mau/truy-van.json). Đây là ví dụ kiểm tra dữ liệu cho ngày 8. Hai câu gần với cách viết mô tả nên có lợi cho tìm từ khóa.
 
@@ -80,8 +84,8 @@ try {
 
 | Phép đo và phiên bản | Người đo, người kiểm | Tập, K hoặc đơn vị, số mẫu | Tử số, mẫu số, ca loại và lý do | Ngưỡng hoặc ngày đề xuất | Minh chứng |
 | --- | --- | --- | --- | --- | --- |
-| Đúng, đủ, thời gian | T4-01, T4-04 | | | | |
-| Precision@K, Recall@K, trả rỗng | T4-02, T4-04 | | | | |
+| Đúng, đủ, thời gian | T4-01, chờ T4-04 | A/B 0.2, kịch bản | 9/9 nhận xét, 3/3 sự kiện, 1/1 quan hệ. B không có cặp. | Chưa đặt ngưỡng, rà sau lượt tuần 3 | [Ca đảo và thiếu](../T4-01.md#cv33) |
+| Precision@K, Recall@K, trả rỗng | T4-02, chờ T4-04 | Hai đoạn, hai câu, K = 1 và 2 | Đầu bảng đúng 2/2 và 1/2 câu theo phiếu thử. Chưa đo trả rỗng. | Chưa đặt ngưỡng, rà sau lượt tuần 3 | [CV30](../T4-02.md#cv30) · [CV34](../T4-02.md#cv34) |
 | Mở đúng mã, đúng khoảng và gộp trùng | T4-03, T4-04 | | | | |
 
 **Báo cáo theo nguồn.** Khi bắt đầu đánh giá trên dữ liệu thật, dùng cùng bộ quy tắc tiếng Việt cho từng nguồn và ghi rõ câu nào đủ điều kiện chấm. Tách các ca giả lập khỏi số đo trên ba bộ.

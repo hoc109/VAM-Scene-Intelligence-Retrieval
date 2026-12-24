@@ -44,6 +44,19 @@ Câu chữ đầy đủ nằm trong [tệp truy vấn](mau/truy-van.json). Q1–
 
 | Mã, họ ý định | Chủ đề, kiểu hỏi và câu tiếng Việt nguyên văn | Điều kiện bắt buộc, quan hệ thời gian | Cặp dễ nhầm, dữ liệu còn thiếu | Tập áp dụng, phiên bản và người duyệt |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| V01 · crossing | “Lúc nào có người băng ngang đường trên phần vạch dành cho người đi bộ?” | Cùng E02 như Q1. | A khớp, B chỉ đứng. | A/B, vi-12-r2, chờ T4-04 |
+| V02 · curb | “Tìm người đứng bên vạch trọn đoạn, không bước xuống lần nào.” | Cùng E01 phủ toàn đoạn, không có khoảng che. | B khớp, A chỉ đứng lúc đầu, D chưa rõ. | A/B/D, vi-12-r2, chờ T4-04 |
+| V03 · reached_curb | “Ai đã đặt chân lên lề bên kia sau khi qua vạch?” | E02 rồi E03 cùng người. | A vẫn trên vạch. Đối chứng dương giả định bổ sung mốc lên lề. | Q12 rỗng trên A/B, vi-12-r2, chờ T4-04 |
+| V04 · fallen_load | “Tìm xe máy vòng qua đúng kiện hàng vừa rơi từ xe tải xuống làn.” | E09 rồi E10, cùng vật. | Đối chứng dưới đây. | Kịch bản giả định, vi-12-r2, chờ T4-04 |
+
+<a id="doi-chung"></a>
+
+### CV34 · Kiểm soát biến thể và đáp án rỗng
+
+[Đối chiếu đầy đủ 12 câu](../T4-02.md#cv10) và [cách tính khi trùng](../T4-02.md#cv34). Bốn thẻ trên bổ sung cho phát triển, chưa chạy trong lượt chính. Không tăng số câu gốc hay số họ độc lập.
+
+- **Q11/V04, ca ứng viên hiếm** · Trong cả hai kịch bản, kiện O1 rời xe tải tại 1 s và chạm làn tại 2 s. Xe máy đi vòng từ 3 đến 4 s. Nếu vật được vòng qua là O1 thì khớp. Nếu là O2 đã có trên đường thì loại. Nếu mất dấu khi hai vật chồng hình thì chưa rõ. Chỉ thay liên kết vật, giữ thời gian. Chưa có số liệu suy ra độ hiếm ngoài thực tế.
+- **Q9, ca thiếu bằng chứng** · A thiếu tốc độ nên chưa rõ. B không có bước lên vạch nên loại. Kiểm thêm cặp dương và đảo tại [CV10](../T4-02.md#cv10) để tránh hệ thống luôn trả rỗng.
+- **Q12, rỗng đã xét trên kịch bản** · Cả A và B không có mốc tới lề bên kia trước khi hết đoạn. Đối chứng dương giả định cho P01 qua và đặt chân lên lề lúc 2,5 s trong một cảnh mới. Không sửa A hay nhập cảnh mới vào lượt đã khóa.
 
 **Để duyệt BG10 và BG30**, một người đọc được câu, một người khác nêu được điều kiện khớp và phản ví dụ mà không nhìn đáp án. Mỗi câu phải truy về nhãn sự kiện hoặc thuộc tính có quy tắc. Nếu thiếu nguồn, ghi *chờ mẫu*. Nếu có nhiều cách hiểu, ghi *cần làm rõ*. Nếu đã chấm đủ và không có ca khớp, ghi *rỗng trên tập đã xét*.

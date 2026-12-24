@@ -40,6 +40,25 @@ Dùng [phiếu ba giây](../Ngay-01/Phieu-bai-toan.md#bang-chung). Đây là di�
 | D · P03 | Chỉ biết người ở mép lúc đầu. Ghi mất quan sát [1,3), chưa xác nhận E02. | Có căn cứ để kết luận người đứng cả đoạn không? |
 | Hai người · giả định bổ sung | Một người E01 suốt đoạn, người kia E02 ở một phần đoạn, tách mã người. | Hai câu hỏi tưởng đối lập có thể cùng khớp một cảnh nếu xét hai người khác nhau không? |
 
+<a id="ban-02"></a>
+
+## Bản làm việc 0.2 · CV05, CV17, CV21
+
+Giữ định nghĩa nền 0.1 ở trên, bổ sung giới hạn dưới đây. [Mốc và phản ví dụ](../T4-01.md#cv05) dựa trên kịch bản, chưa xác nhận trên dữ liệu thật.
+
+| Mã | Bổ sung khi xét biên và chủ thể | Tình trạng |
+| --- | --- | --- |
+| E01, E02 | Đứng suốt đoạn cần độ phủ liên tục của cùng người. Xác nhận tiến qua rồi mới gán E02 từ mốc bước đầu. Nếu bị che, kết thúc phần có chứng cứ và lưu khoảng trống. | Đã thử A/B và D bị che |
+| E03 | Ghi mốc đặt chân lên lề đích. Bị cắt khi còn trên vạch thì chưa thấy hoàn tất trong đoạn. | A/B chỉ có đối chứng âm, thiếu ca dương |
+| E04 | Lưu làn đi, làn đến, xe đích và kiểm việc Ego giữ làn. | [Đã thử trên giấy](../T4-01.md#cv17), thiếu chuỗi thật |
+| E05, E07, E08 | Kiểm trạng thái xe trước và sau chuyển tiếp. Không gán tốc độ Ego cho xe trước. | E07 có [dữ liệu tốc độ giả lập](../Team4_Research_and_Technical_Design.md#ch09), E05/E08 chờ chuỗi |
+| E06 | Cùng cụm, hướng áp dụng và mốc trước, sau. | Chờ mẫu có đổi pha |
+| E09, E10 | Ghép `subject_id` vật của E09 với mã vật được xe tránh trong E10. Tách xe nguồn và xe đi vòng. | Chờ mẫu Q11, chưa suy tần suất |
+
+**Quy tắc thử tín hiệu.** Với S-C giả lập, lấy kênh `sim-speed-01` lý tưởng, bước 1 s, không giả thiết nhiễu. Trong [2,4) s lấy cả mốc biên đo, tốc độ 8 → 6 → 4 m/s giảm từng bước, tổng giảm 4 m/s đạt ngưỡng thử 1 m/s của thiết kế. Tín hiệu bắt đầu giảm cùng lúc người bước nên chưa thỏa Q9. Mốc 4 s là biên đo, không phải khung phát lại.
+
+Để thử E05/E08 trên giấy, dùng riêng chuỗi lý tưởng 2 → 0 → 0 → 2 m/s ở giây 0, 1, 2, 3. Quy ước thử là 0 m/s đúng hai mốc liên tiếp cách nhau 1 s để xác nhận dừng từ giây 1. Bắt đầu đi lại nằm giữa mốc 2 và 3, chưa xác định chính xác hơn. Chuỗi 2 → 0,2 → 0,2 → 2 không đủ theo quy ước này. Chưa áp dụng các ngưỡng đó cho cảm biến. Với CoVLA lấy `vEgo`, với Waymo E2E đối chiếu trạng thái quá khứ. T4-03 kiểm đơn vị, lệch đồng hồ và nhiễu ở tuần 3. T4-01 cùng T4-04 chốt ngưỡng đứng, ngưỡng chạy và số mốc ổn định theo từng nguồn trên tập phát triển. Nếu thiếu tín hiệu hoặc không biết sai số thì ghi chưa rõ.
+
 ## Quy trình duyệt
 
 - **BG05–BG07** · T4-01 thử E01 và E02, T4-04 kiểm tra cách ghi mất dấu. T4-03 chỉ ra trường nguồn cho ít nhất một nhãn ngoài ví dụ đi bộ.

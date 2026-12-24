@@ -8,6 +8,15 @@
 
 **Đến ngày cần làm** · [1 · Phạm vi](#ngay-1) · [2 · Phân loại](#ngay-2) · [3 · Cấu trúc](#ngay-3) · [4 · Chấm thử](#ngay-4) · [5 · Độ phủ](#ngay-5) · [6 · Chọn cách thử](#ngay-6) · [7 · Quy tắc](#ngay-7) · [8 · Truy lỗi](#ngay-8) · [9 · Kiểm lại](#ngay-9) · [10 · Báo cáo](#ngay-10)
 
+## Minh chứng của T4-01 và T4-02
+
+| Hồ sơ 10 ngày | Mở nhanh khi rà | Còn cần xác nhận |
+| --- | --- | --- |
+| [T4-01 · CV01–CV37 theo vai trò](../T4-01.md) | [Phiếu thử 0.1](../T4-01/phieu-CV13.md) · [Hai bản ghi 0.2](mau/canh-0.2.json) · [Chấm lại](../T4-01.md#cv33) | Hai người chấm riêng, biên bản bất đồng nếu có và BG36 |
+| [T4-02 · CV02–CV38 theo vai trò](../T4-02.md) | [12 câu](../T4-02.md#cv10) · [Ma trận nguồn](../T4-02.md#cv22) · [Hạng TF-IDF và MiniLM](../T4-02.md#cv30) · [Tái hiện](../T4-02.md#chay) | Quyền từng nguồn, bản mô hình trong slide và BG37 |
+
+Hai hồ sơ dùng chung kịch bản giả lập ba giây. Chưa có kết quả trên clip thật. Phiếu thử và lịch BG không thay cho xác nhận của người nhận.
+
 ## Sáu đầu ra cần duyệt
 
 Các tệp bên dưới là **bản khởi đầu để nghiên cứu và chỉnh sửa**. Việc có tệp chưa đồng nghĩa thành viên đã hoàn thành công việc. Mở đúng tài liệu để bổ sung bằng chứng và quyết định. Giữ mã CV/BG và giờ trong [lịch nhóm](../task.md).

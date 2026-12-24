@@ -35,6 +35,8 @@ Một kỹ sư tìm “người đang qua đường trên vạch”. Để chọ
 
 ## 2. So sánh đúng chức năng
 
+**Phần viết của T4-01 và T4-02.** [So sánh ảnh, video, VLM và VLA](../T4-01.md#cv09) · [Mã hóa ảnh–chữ và lấy mẫu](../T4-02.md#cv06) · [Mô hình video và giới hạn máy](../T4-02.md#cv18) · [Ma trận ba nguồn](../T4-02.md#cv22). Chưa có clip thật được kiểm trên ba nguồn.
+
 **T4-02** tổng hợp bảng công cụ cho BG16 và BG37. **T4-01** chịu trách nhiệm giả thuyết về mô tả, **T4-03** chịu trách nhiệm phần lưu trữ. So sánh trong từng nhóm chức năng. Không xếp hạng chung một mô hình sinh văn bản với một bộ mã hóa ảnh.
 
 | Phương án khảo sát | Đầu vào → đầu ra và căn cứ | Câu hỏi cần thử trước khi chọn |
@@ -108,8 +110,8 @@ Dùng các mục trên làm phần khảo sát, đính kèm năm tài liệu chu
 
 | Mốc | Người trình bày | Nội dung cần điền trước ngày 10 | Minh chứng còn phải bổ sung |
 | --- | --- | --- | --- |
-| BG36 | T4-01 | Từ [taxonomy](01-taxonomy.md) và [nhãn](03-nhan-su-kien.md) tới [mô tả](02-schema.md). Điều gì buộc phải xem nhiều khung? | Mẫu đã rà, thay đổi từ 0.1 sang 0.2, lỗi phát hiện ở ngày 4. |
-| BG37 | T4-02 | Bảng mô hình và ba nguồn do T4-03 kiểm tra. Chọn một cách mô tả và hai cách tìm để đối chiếu. | Trạng thái quyền dùng, máy, phiên bản, lý do chọn và điều kiện đổi hướng. |
+| BG36 | T4-01 | Từ [taxonomy](01-taxonomy.md) và [nhãn](03-nhan-su-kien.md) tới [mô tả](02-schema.md). Điều gì buộc phải xem nhiều khung? | [Mẫu đã rà, nhật ký và lời trình bày](../T4-01.md#cv37). Còn cần đối chiếu độc lập. |
+| BG37 | T4-02 | Bảng mô hình và ba nguồn do T4-03 kiểm tra. Chọn một cách mô tả và hai cách tìm để đối chiếu. | [Ma trận, phiên bản, điều kiện đổi hướng và lời trình bày](../T4-02.md#cv38). Quyền tài khoản cần kiểm lại. |
 | BG38 | T4-03 | Đọc nguồn → tạo mô tả → lập chỉ mục → truy vấn → trả đoạn, thời gian, lý do. Chỉ rõ phần mới thiết kế. | Mở lại một kết quả. Ghi cách xử lý rỗng, sai mã và thay nguồn. |
 | BG39 | T4-04 | [Rủi ro](../T4-04.md#rui-ro), giới hạn mẫu và đề nghị mentor xác nhận. | Mỗi điểm mở có người xử lý, lịch thử lại và phương án dự phòng. |
 | BG40 | T4-04 | [Truy vấn](04-truy-van.md), [tiêu chí đánh giá](06-danh-gia.md) và quyết định cho tuần 3. | Phiếu độc lập, mẫu số, ca chưa chấm được, người đo và thời điểm đặt ngưỡng. |
@@ -118,8 +120,9 @@ Dùng các mục trên làm phần khảo sát, đính kèm năm tài liệu chu
 
 | Ngày · tác giả | Câu hỏi và kết luận tạm | Nguồn hoặc nhật ký, mức kiểm chứng | Hạn chế, cách thử lại | Người duyệt, hạn |
 | --- | --- | --- | --- | --- |
-| 5 · T4-01 | | | | |
-| 6 · T4-02 | | | | |
+| 5 · T4-01 | Giữ E02 tách E03, ghi căn cứ theo câu. | [Nhật ký 0.2](../T4-01.md#cv17), đã rà trên kịch bản. | Thiếu hai phiếu chấm độc lập. Kiểm lại A, B và mất dấu D. | T4-04, trước khi công bố đồng thuận |
+| 6 · T4-02 | Cùng caption, hai bộ mã hóa văn bản, K = 1 và 2. | [Cấu hình CV26](../T4-02/protocol.json), phát triển. | Ảnh–chữ thử riêng khi có quyền và máy. | T4-04, BG20 và BG25 |
+| 8 · T4-01 và T4-02 | Giữ TF-IDF làm mốc. MiniLM xếp A trên B cho Q4. | [Rà câu](../T4-01.md#cv29) · [điểm thô](../T4-02/ranks.json), đã chạy trên kịch bản. | Kiểm độ phủ E01, tìm cặp mới đầu tuần 3. | T4-04, BG31 |
 | 8 · T4-03 | | | | |
 | 9–10 · T4-04 | | | | |
 

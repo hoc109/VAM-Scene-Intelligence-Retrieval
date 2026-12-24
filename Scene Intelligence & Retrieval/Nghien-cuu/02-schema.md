@@ -1,6 +1,6 @@
 # 02 · Schema cho mô tả cảnh và bằng chứng
 
-[Điều phối](README.md) · [JSON Schema 0.1](scene.schema.json) · [Hai bản ghi giả lập](mau/canh.json) · [Đối chiếu ba nguồn](05-bao-cao.md#du-lieu)
+[Điều phối](README.md) · [JSON Schema 0.1 và 0.2](scene.schema.json) · [Bản gốc](mau/canh.json) · [Bản giao 0.2](mau/canh-0.2.json) · [Đối chiếu ba nguồn](05-bao-cao.md#du-lieu)
 
 **T4-01** thiết kế ý nghĩa trường và mô tả. **T4-03** kiểm tra ánh xạ, khóa và thời gian. **T4-02** xác nhận trường dùng tìm kiếm. **T4-04** duyệt việc tách đáp án và khuyến nghị ở BG09, BG18 và BG22.
 
@@ -37,6 +37,21 @@ Cách tách thông tin này lấy cảm hứng từ [cách tạo mô tả của 
 | `ego_observed`, `ego_recommendation` | Quan sát có trạng thái, danh sách mã sự kiện và lý do. Khuyến nghị có văn bản, trạng thái duyệt, chứng cứ hoặc cả trường bằng `null`. | Các mã sự kiện quan sát của Ego trỏ tới đúng xe. Khuyến nghị chưa duyệt không được tính thành phản ứng của xe. |
 
 Các mảng có thể rỗng khi chưa ghi nhận phần tử, ngoại trừ `evidence`. Dùng `extensions` tùy chọn để giữ thuộc tính theo nguồn, ví dụ thời gian tuyệt đối gốc, nhiều kênh, phương pháp đồng bộ, mã phiên bản mô hình hoặc liên kết từng nhận xét tới mốc chứng cứ. Khi đổi ý nghĩa, đơn vị hoặc trường bắt buộc, lập bản mới và bảng chuyển đổi. Giữ nguyên mẫu 0.1 để kiểm tra hồi quy.
+
+<a id="ban-02"></a>
+
+### Bản làm việc 0.2 · CV17, CV25 và CV26
+
+[Schema dùng chung](scene.schema.json) giữ nhánh 0.1 để đọc bản gốc. Bản 0.2 là mẫu nghiên cứu bằng tiếng Việt cho bài tập này. [Schema 0.4 của thiết kế PoC](../Team4_Research_and_Technical_Design.md#ch09) có cấu trúc khác. Không đưa thẳng bản ghi 0.2 vào bộ kiểm 0.4.
+
+| Thành phần | Cách chuyển từ 0.1 sang 0.2 | Kiểm tra |
+| --- | --- | --- |
+| Khóa và phiên bản | Giữ nguồn, camera, khoảng, mốc, thực thể và sự kiện. Đặt hai phiên bản thành `0.2` và `description_origin=ai_assisted_script` cho bản soạn lại này. | Dùng cùng sự kiện, chỉ cho phép [E01–E10](03-nhan-su-kien.md#ban-02). |
+| `extensions.claims[]` bắt buộc | Mỗi câu có `text` và `evidence_ids` không rỗng. Tách thêm mệnh đề khi chấm. | Mã chứng cứ tồn tại trong cùng bản ghi. Ghép các câu theo thứ tự với một dấu cách phải bằng `caption`. |
+| `extensions.vehicle_interaction` bắt buộc | Dùng kiểu thuộc tính gồm tên, khoảng, trạng thái, giá trị và căn cứ. Thiếu bằng chứng về tương tác người–xe của A/B thì `unknown`, `null` và danh sách chứng cứ rỗng. | Không suy “xe đã nhường” từ sự hiện diện của người. `extensions` bản 0.2 chỉ nhận hai khóa ở bảng này. |
+| Bản trích tìm kiếm | Từ bản đã rà, chỉ mã hóa `caption`. Giữ `segment_id` để tra nguồn. | [Các ca âm](../T4-02/test_week2.py) thử sai người, mã lạ, ngoài biên, thời gian boolean, trường đáp án và sửa riêng đề xuất. |
+
+[Chạy kiểm tra](../T4-02.md#chay) trước BG21/BG23. Schema kiểm kiểu và hình dạng. Chương trình kiểm thêm tham chiếu và phiên bản đầu vào cho A/B. Người rà chịu trách nhiệm xác nhận câu có thật sự được chứng minh.
 
 ## 4. Từ ba nguồn về cùng cách biểu diễn
 
