@@ -3,20 +3,43 @@ from pathlib import Path
 from shutil import copyfileobj
 from tempfile import TemporaryDirectory
 
-from .ingest import KEY, interval, require
+from .day01 import VERSION, paths
+from .ingest import KEY, TEAM, check_split, interval, key, require
+from .scenarios import classify
 
 
-def replay(rows, scene_id, sensor_id=None, segment_id=None):
+def select_segment(rows, scene_id, sensor_id=None, segment_id=None):
     matches = [r for r in rows if r["scene_id"] == scene_id
                and (sensor_id is None or r["sensor_id"] == sensor_id)
                and (segment_id is None or r["segment_id"] == segment_id)]
     require(len(matches) == 1, "Scene missing or ambiguous, check sensor and segment")
-    row = matches[0]
+    return matches[0]
+
+
+def replay(rows, scene_id, sensor_id=None, segment_id=None):
+    row = select_segment(rows, scene_id, sensor_id, segment_id)
     preview = next((f for f in row["frames"] if f["frame_idx"] == row["representative_frame_idx"]), None)
     require(preview is not None and row["start_us"] <= preview["timestamp_us"] < row["end_us"],
             "Invalid preview")
-    return {**{k: row[k] for k in KEY}, "playback_us": list(interval(row)), "preview": preview,
-            "media_status": "timeline_only", "is_synthetic": row["is_synthetic"]}
+    result = {**{k: row[k] for k in KEY}, "playback_us": list(interval(row)), "preview": preview,
+              "media_status": "timeline_only", "is_synthetic": row["is_synthetic"]}
+    if row["dataset_id"] == "synthetic" and row["dataset_version"] == VERSION:
+        image = paths(row)[preview["frame_idx"]]
+        result.update(media_status="local_frame", preview_path=image.relative_to(TEAM.parent).as_posix())
+    return result
+
+
+def split_manifest(partitions):
+    roots, seen, segments = {}, set(), []
+    for split, rows in partitions.items():
+        check_split(split, rows)
+        for row in rows:
+            root = row["dataset_id"], row["scene_id"]
+            require(roots.setdefault(root, split) == split, "Scene crosses splits")
+            require(key(row) not in seen, "Duplicate segment key")
+            seen.add(key(row))
+            segments.append(dict(metadata(row), split=split, scenario_groups=classify(row)))
+    return dict(manifest_version="1", root_count=len(roots), segments=segments)
 
 
 def metadata(row):

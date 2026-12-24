@@ -2,6 +2,22 @@
 
 **Câu hỏi mở đầu** · Hai video có cùng ảnh đầu tiên, đều thấy một người cạnh vạch. Khi kỹ sư tìm “người đang qua đường”, hệ thống cần trả đoạn nào, mở ở giây nào và dựa vào đâu để loại đoạn còn lại?
 
+## Tóm tắt cho mentor
+
+**Quyết định cần bảo vệ** · Một hệ thống tìm ca lỗi phải tìm đúng lần xảy ra và chỉ ra bằng chứng đủ để kỹ sư xem lại. Team 4 đo riêng khả năng đọc ảnh, kiểm chứng điều kiện truy vấn và phát hiện nhận xét thiếu căn cứ. Nhãn tay giúp kiểm từng bước. Khả năng tự xử lý đầu vào chưa gán nhãn cần được đo riêng.
+
+**Quan sát ban đầu** · Trên hai cảnh vẽ Ngày 1, cả điểm CLIP và TF-IDF đều ưu tiên A cho câu tiếng Anh Q4 hỏi người đứng chờ suốt đoạn. Giữ nguyên thứ hạng và bật kiểm chứng bằng nhãn thời gian đã có thì B lên đầu. Điều này cho thấy một lỗi cụ thể mà kiểm chứng sửa được. Hai cảnh cùng bối cảnh chưa đủ để kết luận về video thật.
+
+**Giới hạn đáng chú ý** · Với cùng yêu cầu mô tả trung tính, SmolVLM chỉ trả `A.` cho chuỗi A và mô tả mặt đường ở B. Kết quả tìm kiếm có hỗ trợ của nhãn tay không chứng minh mô hình tự hiểu hành động. Xem [đầu ra và giới hạn](Nghien-cuu/07-thuc-nghiem.md).
+
+| Người đọc | Phần cần đọc trước | Quyết định cần đưa ra |
+|---|---|---|
+| Mentor · 5 phút | [Ba câu hỏi](#rq) · [Thực nghiệm](#ablation) · [Đổi nguồn](#transfer) · [Mốc dừng](#limits) | Chốt mức đánh đổi giữa trả sai và bỏ sót, nguồn và máy có thể dùng |
+| Nhóm triển khai | [Hai đường chạy](#ai-path) · [Bằng chứng](#evidence-rules) · [Kiến trúc](#ch12) · [Lệnh và lịch](#ch13) | Tái hiện đối chứng, chạy ảnh chưa gán nhãn, lưu đầu ra trước khi chấm |
+| Người kiểm tra | [Hợp đồng D1](#ch09) · [Tập câu](#ch10) · [Cách chấm](#ch11) · [Biên bản thực nghiệm](Nghien-cuu/07-thuc-nghiem.md) | Kiểm rò rỉ, nguồn chứng cứ, mẫu số và giới hạn kết luận |
+
+Các chương 2–6 là phần tra cứu phương pháp. Chương 14 và các nhật ký giữ nguồn và lịch sử quyết định.
+
 [Tiến độ 14 chương](#tien-do) · [8 câu nghiệm thu](#nghiem-thu) · [Ba rủi ro P1](#p1) · [Bài toán](#ch01) · [Hiểu cảnh](#ch02) · [Detection & Tracking](#ch03) · [Thời gian](#ch04) · [Sinh mô tả](#ch05) · [Truy xuất](#ch06) · [Lựa chọn](#ch07) · [Nhãn](#ch08) · [Schema](#ch09) · [Câu hỏi](#ch10) · [Đánh giá](#ch11) · [Kiến trúc](#ch12) · [Triển khai](#ch13) · [Nguồn](#ch14) · [Quyết định](#quyet-dinh) · [Câu hỏi mở](#cau-hoi) · [Lịch sử](#lich-su)
 
 <a id="dieu-phoi" name="dieu-phoi"></a>
@@ -10,8 +26,8 @@
 
 | Thuộc tính | Nội dung |
 |---|---|
-| Phiên bản | v1.0-rc2 · 24/12/2026 · Bản ứng viên trình mentor, `schema_version="0.4"` |
-| Trạng thái | Có CLI chạy trên kịch bản giả lập theo [kiến trúc sáu tầng](#ch12). Chưa đo trên dữ liệu thật, chưa nghiệm thu với mentor. |
+| Phiên bản | v1.0-rc5 · 24/12/2026 · Bản ứng viên trình mentor, `schema_version="0.4"` |
+| Trạng thái | [Kiến trúc 6 + 1](#ch12). Đã thử CLIP và SmolVLM trên ảnh vẽ, kiểm quy tắc bằng nhãn có sẵn. Chưa có đường tự động hoàn chỉnh từ video thô, dữ liệu thật hoặc nghiệm thu với mentor. |
 | Ranh giới làm việc độc lập | Cả năm nhóm triển khai độc lập trong sáu tuần. Team 4 tự chốt [chuẩn dữ liệu nội bộ](#ch09), tự xây và kiểm tra hai PoC, tự hiển thị kết quả cục bộ theo [DL17](#dl17). |
 | Mốc Git | Bản thiết kế đầu tiên ở `5f10bc0`. Bản này kế thừa hồ sơ song ngữ ở `6d31ebe`. Rà lại [§13.1](#startup) trên commit bàn giao trước nghiệm thu. |
 | Chủ trì | T4-01 · hiểu cảnh và mô tả. T4-02 · truy vấn và embedding. T4-03 · dữ liệu, chỉ mục và phát lại. T4-04 · trưởng nhóm, taxonomy và đánh giá. |
@@ -32,20 +48,20 @@
 
 | Chương | Nội dung | Lịch đề xuất | Trạng thái | Phụ trách | Cập nhật gần nhất |
 |---|---|---|---|---|---|
-| [1](#ch01) | Problem Definition | Ngày 1 | Đã chuẩn hóa mã thành viên | T4-04 + T4-01/T4-02/T4-03 | 24/12/2026 · v1.0-rc2 |
+| [1](#ch01) | Problem Definition | Ngày 1 | Ba câu hỏi nghiên cứu và điều kiện bác bỏ | T4-04 + T4-01/T4-02/T4-03 | 24/12/2026 · v1.0-rc4 |
 | [2](#ch02) | Scene Understanding | Ngày 1–2 | Đã chuẩn hóa mã thành viên | T4-01 + T4-04 | 24/12/2026 · v1.0-rc1 |
 | [3](#ch03) | Object Detection & Tracking | Ngày 2–3 | Giữ nguyên nội dung | T4-01 | 24/12/2026 · v1.0-rc1 |
 | [4](#ch04) | Temporal Modeling | Ngày 3 | Đã nối quy tắc độ phủ với §9 | T4-01 + T4-02 | 24/12/2026 · v1.0-rc1 |
-| [5](#ch05) | VLM, VLA & Image/Video Captioning | Ngày 4 | Đã tách nghĩa của “khi” | T4-01 | 24/12/2026 · v1.0-rc1 |
+| [5](#ch05) | VLM, VLA & Image/Video Captioning | Ngày 4 | Phân biệt bản nháp từ ảnh với câu đã kiểm | T4-01 | 24/12/2026 · v1.0-rc4 |
 | [6](#ch06) | Multimodal Embeddings & Vector Database | Ngày 5 | Giữ nguyên nội dung | T4-02 + T4-03 | 24/12/2026 · v1.0-rc2 |
-| [7](#ch07) | Model Comparison & Dataset Analysis | Ngày 6 | Đã bổ sung cấu hình Qwen | T4-02 + T4-03, T4-01 rà mô tả | 24/12/2026 · v1.0-rc2 |
-| [8](#ch08) | Scene Taxonomy | Ngày 7 | Đã cập nhật truy vết nhãn | T4-04 + T4-01 | 24/12/2026 · v1.0-rc1 |
+| [7](#ch07) | Model Comparison & Dataset Analysis | Ngày 6 | Mức hỗ trợ của bốn bản mô tả | T4-02 + T4-03, T4-01 rà mô tả | 24/12/2026 · v1.0-rc5 |
+| [8](#ch08) | Scene Taxonomy | Ngày 7 | Đối chiếu kênh dữ liệu và bằng chứng từng điều kiện | T4-04 + T4-01 | 24/12/2026 · v1.0-rc5 |
 | [9](#ch09) | Event Labels & Description Schema | Ngày 8 | Schema 0.4 và năm khối JSON | T4-03 + T4-01 + T4-04 | 24/12/2026 · v1.0-rc2 |
 | [10](#ch10) | Query Types | Ngày 8 | 13 lượt dev, 36 lượt eval và REG-01 | T4-02 + T4-04 | 24/12/2026 · v1.0-rc2 |
-| [11](#ch11) | Evaluation Metrics | Ngày 9 | Đã tách hồi quy, chốt mẫu số nội bộ | T4-04 + T4-01/T4-02 | 24/12/2026 · v1.0-rc1 |
-| [12](#ch12) | Proposed Architecture | Ngày 10 | Kiến trúc sáu tầng, hai PoC và hai đích xuất | T4-03 + T4-01/T4-02 | 24/12/2026 · v1.0-rc2 |
-| [13](#ch13) | PoC Implementation Plan | Ngày 10 | Chờ chạy lại trên commit bàn giao | T4-04 + T4-03, cả nhóm rà | 24/12/2026 · v1.0-rc2 |
-| [14](#ch14) | References | Ngày 1–10 | Đã rà mã R1–R42, quyền dữ liệu còn mở | Tác giả từng mục, T4-04 rà | 24/12/2026 · v1.0-rc2 |
+| [11](#ch11) | Evaluation Metrics | Ngày 9 | Ma trận kiểm chứng, chỉ số bổ sung và phép thử đổi nguồn | T4-04 + T4-01/T4-02 | 24/12/2026 · v1.0-rc5 |
+| [12](#ch12) | Proposed Architecture | Ngày 10 | Hai PoC và mức hỗ trợ của từng đầu vào | T4-04 + cả nhóm | 24/12/2026 · v1.0-rc4 |
+| [13](#ch13) | PoC Implementation Plan | Ngày 10 | Mốc kiểm tra tự động hóa, dùng nguồn và mở rộng | T4-04 + T4-03, cả nhóm rà | 24/12/2026 · v1.0-rc5 |
+| [14](#ch14) | References | Ngày 1–10 | R1–R48, quyền ba nguồn còn mở | Tác giả từng mục, T4-04 rà | 24/12/2026 · v1.0-rc5 |
 
 Cột cuối ghi lần rà bản ứng viên. Chương 3 và 6 giữ nguyên nội dung. Trạng thái nghiệm thu dưới đây áp dụng cho thiết kế Tuần 2, tách riêng khỏi nghiệm thu PoC và các mốc BG.
 
@@ -57,7 +73,7 @@ Cột cuối ghi lần rà bản ứng viên. Chương 3 và 6 giữ nguyên n�
 |---|---|---|---|---|
 | 1 | Team 4 giải quyết bài toán gì? | [1.2](#bai-toan), [1.6](#use-cases), [12.1](#ch12) | Từ một cảnh mở lại được cả mô tả có nguồn và kết quả tìm kiếm. | Đạt |
 | 2 | AI hiểu video giao thông bằng cách nào? | [2](#ch02), [3](#ch03), [4](#ch04), [5](#ch05), [6](#ch06) | Theo một người từ khung đến chuỗi hành động. Giải thích vì sao mất dấu ở mẫu D giới hạn kết luận. | Đạt |
-| 3 | Chọn mô hình nào và vì sao? | [7](#ch07), [12.3](#budget) | So đường CPU với nhánh tùy chọn, giới hạn quyền, số đã đo và giả định. | Đạt |
+| 3 | Chọn mô hình nào và vì sao? | [7.3](#ai-path), [12.3](#budget) | Phân biệt đối chứng có nhãn và thử nghiệm từ ảnh. Nêu giới hạn máy, quyền và mức hỗ trợ thủ công. | Đạt về thiết kế, chờ đo trên nguồn thật |
 | 4 | Một cảnh gồm những thông tin gì? | [2.2](#thanh-phan), [8](#ch08) | Chỉ ra nhãn, phản ví dụ và mẫu số hiếm của S-R. | Đạt |
 | 5 | Lưu cảnh theo cấu trúc nào? | [1.5](#vao-ra), [9](#ch09), [9.2](#schema) | Kiểm ba cảnh, telemetry và ca sai ở cả schema lẫn tầng đọc. So hai đoạn cùng đầu cuối có độ phủ khác nhau. | Chờ kiểm chứng lại trên commit bàn giao |
 | 6 | Người dùng tìm kiếm được gì? | [10](#ch10), [10.3](#gate) | Thử cặp đảo, D09/D10, D13, E19 và REG-01. Phân biệt hỏi lại, không khớp và thiếu bằng chứng. | Chờ kiểm chứng lại trên commit bàn giao |
@@ -119,6 +135,18 @@ Một kỹ sư muốn xem các lần người đi bộ **bắt đầu qua vạch
 | Đo độ tin cậy của hai chức năng | Chấm thủ công trước, sau đó đo trên cảnh và họ truy vấn độc lập, tách kết quả theo nguồn. | Điểm chung cao có thể che việc bỏ sót toàn bộ ca bị che khuất. |
 
 Mục tiêu Ngày 10 là giải thích được lựa chọn kỹ thuật, mở được ví dụ xuyên suốt và phân việc triển khai. Ngưỡng chất lượng cần căn cứ trên tập phát triển và quyết định của nhóm cùng mentor, xem [V08](#v08).
+
+<a id="rq" name="rq"></a>
+
+#### 1.3.1 Ba câu hỏi nghiên cứu
+
+| Câu hỏi | Giả thuyết có thể bác bỏ | Phép đo chính và điều kiện đối chiếu |
+|---|---|---|
+| RQ1 · Ảnh giúp tìm thêm lần xảy ra đúng khi cách hỏi thay đổi không? | Thêm điểm ảnh CLIP vào xếp hạng chữ làm tăng Recall@K ở các câu diễn đạt lại. | Cùng câu, bản mô tả máy, bộ lọc và kho. So chữ với chữ + ảnh, theo từng ngôn ngữ. Theo dõi Precision@K và thử tráo ảnh giữa các cảnh. |
+| RQ2 · Kiểm chứng bằng chứng giảm trả nhầm đến mức nào? | Bật kiểm chứng làm giảm tỷ lệ trả nhầm trên câu đảo thứ tự hoặc thiếu tín hiệu. | Cùng ứng viên và điểm trước khi lấy K. Báo đồng thời tỷ lệ từ chối nhầm và số lần tìm đúng ở ca dương. |
+| RQ3 · Rà từng mệnh đề giúp mô tả trung thực hơn không? | Rà cùng một bản nháp từ VLM làm giảm số khẳng định sai hoặc thiếu căn cứ trên mỗi cảnh. | Hai người đối chiếu độc lập với nguồn. Theo dõi độ đủ sự kiện, nhất quán thời gian, số câu trống và tỷ lệ nhận xét kiểm được. |
+
+Kết quả bằng nhau hoặc ngược chiều trên tập đã khóa không ủng hộ giả thuyết cải thiện. Thiếu đối chứng hoặc mẫu số bằng 0 thì ghi **chưa kết luận**. Chỉ đề xuất áp dụng khi chỉ số chính cải thiện và các chỉ số còn lại nằm trong giới hạn đã chốt ở [V08](#v08). Tách bằng chứng về tác dụng của từng thành phần khỏi chất lượng của cả hai PoC.
 
 <a id="pham-vi" name="pham-vi"></a>
 
@@ -713,7 +741,7 @@ Bộ mã hóa biến ảnh thành đặc trưng. Khi có nhiều khung, bước 
 
 ### 5.6 Methods/Models
 
-OpenVLA chỉ dùng để tham khảo, chưa chạy trên máy nhóm. Cả bốn hướng sinh mô tả dưới đây là **đề xuất khảo sát, chưa đo trên máy nhóm**. Cố định đoạn nguồn và yêu cầu đầu ra để phân biệt ảnh hưởng của cách lấy mẫu với ảnh hưởng của mô hình.
+OpenVLA chỉ dùng để tham khảo, chưa chạy trên máy nhóm. Phân biệt kết quả thử hẹp ở [§11.5](#ablation) với việc đối chiếu đủ bốn hướng trên video thật, hiện còn mở. Cố định đoạn nguồn và yêu cầu đầu ra để phân biệt ảnh hưởng của cách lấy mẫu với ảnh hưởng của mô hình.
 
 | Hướng | Cách làm | Điểm cần thử |
 |---|---|---|
@@ -892,7 +920,8 @@ Tách lựa chọn **cách mã hóa** khỏi lựa chọn **cách lưu và tìm 
 | Nhãn MOT 2020 [R6](#r6) so với SSDLite320 MobileNetV3 Large `COCO_V1` + SORT [R13](#r13)–[R15](#r15) | Hộp và ID nguồn hoặc ảnh → hộp → tracklet | Dùng mã lớp chung, nối theo camera. Không sinh câu. | Ưu tiên nhãn có quyền đọc. Chạy detector CPU riêng, so mất ID khi hai người cắt nhau ở cùng nhịp. Mới thử kiến trúc trên tensor trống. Không lấy nhãn đầu vào làm đáp án đánh giá detector. |
 | Quy tắc Ch 4 + mẫu câu 2.6 | Sự kiện đã duyệt → câu kèm mốc | Hai bộ mẫu Việt và Anh dùng chung ID. Thứ tự do biên sự kiện quyết định. | CPU, không cần tải trọng số. Thiếu dấu hiệu thì bỏ mệnh đề, lưu lý do. Khó bao phủ cách diễn đạt mới. |
 | TF-IDF unigram [R27](#r27) và `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` [R41](#r41) | Câu ↔ mô tả quan sát, thưa hoặc dense 384 chiều | Chuẩn hóa từ đồng nghĩa Anh–Việt ở nhánh từ khóa. Đo riêng từng ngôn ngữ và câu đảo. | [Lượt A/B](T4-02.md#cv30) chạy cả hai trên CPU. MiniLM xếp sai Q4. Chưa đủ mẫu kết luận trên video. |
-| CLIP, ứng viên ViT-B/32 [R3](#r3) [R29](#r29) | Khung ↔ câu | Dùng câu Anh đối chiếu, thử nguyên văn Việt. Một ảnh không quyết định trình tự. | Thử ngoại tuyến trên cùng ảnh. Ghi lỗi vật nhỏ, che khuất và chênh lệch hai ngôn ngữ. Chưa chọn bản phát hành. |
+| CLIP, ứng viên ViT-B/32 [R3](#r3) [R29](#r29) | Khung ↔ câu | Dùng câu Anh đối chiếu, thử nguyên văn Việt. Một ảnh không quyết định trình tự. | Dùng [R43](#r43) trên tám ảnh tự dựng. Chưa đủ dữ liệu để chọn cấu hình cho video thật. Đo riêng lỗi vật nhỏ, che khuất và chênh lệch hai ngôn ngữ. |
+| `HuggingFaceTB/SmolVLM-256M-Instruct` [R44](#r44) | Bốn ảnh → bản nháp tiếng Anh, chạy lần lượt trên CPU | Dùng khung thuận và đảo, không truyền nhãn, caption hoặc tín hiệu Ego. | [Thử từ ảnh](Nghien-cuu/07-thuc-nghiem.md) cho thấy lỗi bỏ sót diễn biến. Giữ làm mốc đo ban đầu. Chưa chọn để tự gán nhãn. |
 | `google/siglip2-base-patch16-224` [R4](#r4) [R32](#r32) và `google/siglip2-base-patch16-384` [R37](#r37) | Ảnh và câu → điểm từng mốc | Đo câu Việt song song với Anh [R31](#r31). Giữ mốc ngoài vector. | Đã xác nhận hai tên. Thử 224 trước, chỉ thử 384 nếu còn bỏ sót người ở xa và đủ bộ nhớ. Kiểm processor, tài nguyên và chất lượng bản 384 [TBD – cần verify]. |
 | `Qwen/Qwen4-35B-A3B` [R5](#r5) [R38](#r38) | Nhiều ảnh hoặc video → mô tả đề xuất | Thử cùng yêu cầu Việt/Anh, đảo chuỗi và ẩn Ego. Đối chiếu từng câu với mốc. | **Loại khỏi đường chạy CPU 15,9 GiB.** Model card [R5](#r5) ghi 35B tham số với 3B kích hoạt, cộng 20B n-gram embedding và 2B MTP, tổng hiển thị 57B. Tên `35B-A3B` không cho biết dung lượng toàn kho. Trang tệp [R38](#r38) ghi 114 GB, vượt chỗ trống ổ D nếu lấy trọn. RAM/VRAM suy luận còn phải đo. Chỉ khảo sát khi mentor xác nhận bản và có máy phù hợp. |
 | Video-LLaVA [R25](#r25) | Video → mô tả đề xuất | Lưu mốc thực sự vào mô hình, so trước/sau khi đảo và dịch câu. | Ứng viên GPU. Checkpoint cụ thể và revision [TBD – cần verify]. Kiểm riêng hành động ngắn bị bỏ qua giữa hai lần lấy mẫu, loại nhận xét không có căn cứ. |
@@ -911,17 +940,36 @@ Trước khi tải, ghi ID, revision bất biến, processor, quyền sử dụn
 
 Thiếu ánh xạ về cảnh gốc thì giữ từng bản ghi rời, không suy liên tục từ tên tệp. Tách kết quả theo nguồn, split, tín hiệu có mặt và dữ liệu giả lập. Báo số bản ghi mở được hoặc lỗi cho từng nguồn, không tính việc xem trang tài liệu là đọc được mẫu.
 
-### 7.3 Quyết định và đánh đổi
+<a id="ai-path" name="ai-path"></a>
 
-**DL13 · Primary stack cho CPU.** Python đọc JSON đã kiểm, dựng timeline từ quan sát thủ công hoặc nhãn được phép dùng, sinh câu theo mẫu rồi tra cứu bằng TF-IDF, bộ lọc và phép kiểm chứng ở [10.3](#gate). Quét hết tập nhỏ trong bộ nhớ. Hai PoC dùng chung bản ghi. Có thể kiểm tra truy xuất và diễn đạt ngay cả khi chưa có checkpoint. Báo riêng mức can thiệp của người gán nhãn.
+### 7.3 Đối chứng và thử nghiệm AI
 
-| Khối tại [12.1](#ch12) | Đối chứng và thay đổi duy nhất mỗi lượt | Điều kiện giữ thay đổi hoặc quay về phương án dự phòng |
+**DL25 · Cập nhật DL13.** Giữ đường CPU hiện tại làm đối chứng có nhãn. Kế hoạch nghiên cứu Tuần 3–4 cần thêm một lượt đi từ khung hình chưa gán nhãn cho mỗi PoC. Thư viện mô hình vẫn được cài riêng. Nếu chỉ chạy đối chứng, báo rõ phần hiểu cảnh tự động chưa được chứng minh.
+
+| Luồng | Đầu vào và cách chạy | Bằng chứng cần lưu |
 |---|---|---|
-| Đọc và theo dõi | Mẫu giả lập → nhãn nguồn → detector + SORT trên cùng mốc được phép dùng | Chỉ nối khi đúng camera, ID và thời gian. Nếu đổi ID hoặc nhịp thiếu, tách tracklet, chuyển người duyệt. |
-| Mô tả | Mẫu câu → thêm đề xuất VLM trên cùng chứng cứ | Chỉ giữ khi tăng độ đầy đủ trên tập phát triển mà không tăng nhận xét sai hay khẳng định Ego thiếu nguồn. Nếu không đủ máy, dùng mẫu câu và báo phần chưa đo. |
-| Tìm kiếm | Giữ TF-IDF thô làm đối chứng, thử từ điển rồi dense văn bản, cuối cùng mới thử ảnh | Chỉ thêm nhánh nếu cải thiện Recall@K trên cùng tập phát triển, không làm giảm Precision@K hoặc tăng trả nhầm ở ca âm, trong ngân sách [12.3](#budget). Khi hòa giữ cách đơn giản hơn. |
+| Đối chứng có nhãn · T4-03 + T4-01 | D1 hợp lệ → sự kiện đã rà → câu mẫu → TF-IDF → [kiểm chứng](#gate). Quét hết kho nhỏ. | Nhãn nào do người cung cấp, số phút sửa mỗi cảnh, kết quả P1-01–03. Dùng để xác định lỗi hợp đồng, thời gian và cách diễn đạt. |
+| PoC 1 từ ảnh · T4-01 | Chỉ cấp khung theo thứ tự và yêu cầu trung tính cho VLM nhỏ [R44](#r44). Lưu bản nháp, tách mệnh đề, đối chiếu tác nhân và thời gian với khung, tracklet hoặc tín hiệu độc lập. | Giữ nguyên bản thô, phiên bản sau kiểm và phần sửa tay. Ghi nguồn, ID khung, lý do giữ hoặc bỏ. Một câu do mô hình sinh chưa đủ để gán `supported`. |
+| PoC 2 từ ảnh · T4-02 | Câu người dùng → vector chữ CLIP [R43](#r43) ↔ vector từng khung. Thử riêng CLIP không caption, rồi đối chiếu TF-IDF, MiniLM [R41](#r41) và gộp hạng trên cùng mô tả máy. | Lưu điểm từng nhánh và hạng trước kiểm. Khi chỉ có ảnh, trả ứng viên để rà. Chỉ trả một lần xảy ra đã xác minh khi có đủ bằng chứng theo [§10.3](#gate). |
 
-Khóa cấu hình trước khi chấm độc lập. Nếu tất cả nguồn bị chặn, vẫn trình diễn kiểm tra hợp đồng, tìm kiếm trên đoạn tự dựng và mô tả có truy vết. Ghi rõ phần đánh giá trên dữ liệu thực còn thiếu.
+**Chống rò rỉ.** Trước suy luận, T4-03 chỉ đưa khóa kỹ thuật, timestamp và pixel cho bộ đọc ảnh. Giấu tên tệp mang nghĩa, nhãn nguồn, câu gốc, nhóm cảnh, đáp án và khuyến nghị. Khóa prompt trước khi xem kết quả. T4-04 giữ đáp án ngoài chỉ mục. Lưu bản ghi theo ba mức riêng gồm chỉ có ảnh, có thêm tín hiệu hoặc nhãn nguồn, có người sửa. Khi thay một thành phần, giữ cố định mức hỗ trợ của hai vế. Nếu kiểm bằng nhãn tay, gọi rõ đây là kết quả có hỗ trợ.
+
+**Ngoài phạm vi tối thiểu.** So nhiều kích thước SigLIP2, thay bộ theo dõi, mở rộng VLM video lớn và đo kho vector quy mô lớn chỉ thực hiện sau khi đã lưu các cặp đối chứng. [§13.3](#limits) quy định cách báo thiếu dữ liệu hoặc tài nguyên.
+
+<a id="tracks" name="tracks"></a>
+
+### 7.4 Phân biệt dữ liệu có nhãn và dữ liệu tự xử lý
+
+**Quy ước cho thí nghiệm.** Phân luồng theo nguồn bằng chứng. Cả hai luồng đều có thể chạy CPU. Luồng A dùng nhãn có sẵn hoặc sự kiện được người rà cung cấp. Luồng B chỉ nhận ảnh, khóa kỹ thuật, mốc thời gian và kênh cảm biến được phép dùng. Lưu riêng theo `run_id` và luồng. Bản được người sửa phải có bản gốc đi kèm và được báo riêng.
+
+| Bản mô tả | Cách tạo trên cùng cảnh | Mục đích |
+|---|---|---|
+| C0-A | Điền mẫu từ sự kiện có nhãn của A | Kiểm logic và cách diễn đạt khi đã biết sự kiện |
+| C0-B | Cùng mẫu, điền bằng sự kiện máy trích từ B | Nhận ra lỗi phát hiện hoặc theo dõi trước khi xét lỗi diễn đạt |
+| C1 | VLM sinh bản nháp từ ảnh của B | Giữ nguyên bản thô để chấm, kể cả câu rỗng hoặc sai |
+| C2 | Rà từng mệnh đề của đúng bản C1 bằng [chứng cứ của B](#evidence-rules) | Chỉ đưa mệnh đề được hỗ trợ vào chỉ mục quan sát. Lưu lý do loại riêng |
+
+**Mốc chứng minh tự động hóa.** Với một clip thật có quyền dùng, T4-03 lưu các khung đã giải mã và camera. T4-01 lưu kết quả phát hiện, chuỗi theo dõi và bản ghi D1 truy được về đúng khung. T4-02 tra lại đúng đoạn và đối chiếu đầu ra của hai PoC. Người rà chỉ chấm sau khi lưu đầu ra. Nếu phải nhập nhãn để hoàn thành bước nào, ghi rõ bước đó. Các lượt CLIP và SmolVLM trên ảnh Ngày 1 hiện mới kiểm từng thành phần.
 
 <a id="ch08" name="ch08"></a>
 
@@ -982,13 +1030,28 @@ Ví dụ giả lập ở 9.3 dùng 1/100 so với 0,02 để kiểm nhánh lọc
 
 Các mã D và E thuộc bộ phát triển và bộ đánh giá. REG-01 là ca hồi quy tách riêng. Cảnh vẫn ghi **mẫu A/B/D**, người phụ trách vẫn ghi **T4-01 đến T4-04**.
 
+<a id="evidence-rules" name="evidence-rules"></a>
+
+### 8.4 Bằng chứng cần cho từng điều kiện
+
+T4-03 ghi ngoài schema 0.4, theo **nguồn, phiên bản, gói và split**, kênh nào đã mở được (`available`), xác nhận thiếu (`unavailable`) hoặc chưa kiểm (`unverified`). Có kênh mới là bước đầu. Khi chấm một mệnh đề hoặc xét một điều kiện tìm kiếm, kiểm tiếp đúng tác nhân, phạm vi và độ phủ rồi mới kết luận.
+
+| Điều kiện | Bằng chứng cần đối chiếu | Ví dụ phải giữ `unknown` |
+|---|---|---|
+| Đối tượng hoặc qua vạch | Khung thấy đối tượng. Riêng qua vạch cần liên kết cùng người, vùng vạch và diễn biến | Detector không trả hộp khi vùng quan sát bị che |
+| Xuất hiện sau vật che, trước hoặc sau | Liên kết tác nhân qua các mốc, vùng che và các biên khả dĩ theo [§4.8](#time-rules) | Hai ID có thể thuộc hai người, hoặc thứ tự đổi khi chọn biên khác |
+| Tốc độ Ego | Mẫu thô đúng xe, đúng đơn vị, căn giờ và đủ độ phủ trong khoảng cần hỏi | Có tệp tốc độ nhưng thiếu mốc quyết định |
+| Đèn áp dụng cho một xe | Trạng thái đèn cùng thời điểm và quan hệ giữa đèn, hướng, làn và xe đích | Thấy đèn đỏ nhưng chưa biết đèn điều khiển hướng nào |
+
+Nếu đủ chứng cứ, ghi `supported` khi phù hợp hoặc `contradicted` khi có phản chứng. Không dùng lời mô hình tự lặp làm nguồn xác nhận. Nhật ký ngoài D1 liên kết khóa đoạn, ID mệnh đề hoặc sự kiện, vai, biên thời gian, nguồn và khung, phiên bản mô hình và quy tắc, kết luận và lý do. Dùng cùng tiêu chí cho [C2](#tracks) và [truy xuất](#gate), đánh giá riêng từng mệnh đề và từng điều kiện.
+
 <a id="ch09" name="ch09"></a>
 
 ## Chương 9 – Event Labels & Description Schema
 
 ### 9.1 Chuẩn dữ liệu nội bộ Team 4 (tự chốt để triển khai PoC)
 
-**Team 4 đã chốt chuẩn nội bộ theo DL14 và [DL17](#dl17).** Trong từng nguồn và phiên bản, khóa khung là `(scene_id, sensor_id, frame_idx)`. Các trường số nguyên trong bảng dưới phải thỏa `type(x) is int`, cấm `bool` và `float`. Nhóm dùng mét, m/s và thời gian nguyên theo µs tính từ một gốc đầu cảnh chung sau căn chỉnh. [V11](#v11) tiếp tục kiểm tra cách căn đồng hồ và sai số từng nguồn. Bản v1.0-rc2 dùng `schema_version` là `"0.4"` theo DL18. Không tự nâng số phiên bản của bản ghi cũ khi chưa bổ sung dữ liệu độ phủ.
+**Team 4 đã chốt chuẩn nội bộ theo DL14 và [DL17](#dl17).** Trong từng nguồn và phiên bản, khóa khung là `(scene_id, sensor_id, frame_idx)`. Các trường số nguyên trong bảng dưới phải thỏa `type(x) is int`, cấm `bool` và `float`. Nhóm dùng mét, m/s và thời gian nguyên theo µs tính từ một gốc đầu cảnh chung sau căn chỉnh. [V11](#v11) tiếp tục kiểm tra cách căn đồng hồ và sai số từng nguồn. Bản v1.0-rc4 dùng `schema_version` là `"0.4"` theo DL18. Không tự nâng số phiên bản của bản ghi cũ khi chưa bổ sung dữ liệu độ phủ.
 
 Mỗi dòng JSONL biểu diễn một đoạn xem của một camera. Ví dụ nhúng bên dưới trình bày mỗi dòng thành một khối JSON cho dễ đọc. T4-03 giữ bảng chuyển đổi riêng cho từng nguồn và từng phiên bản.
 
@@ -1894,6 +1957,8 @@ null
 
 **Dự toán cho 4 người.** E02–E16 và E19 có `16 × 12 = 192` cặp ý định–cảnh, E17 và E18 thêm 2 cặp trên phạm vi riêng. Tổng 194 cặp nếu hai ngôn ngữ tương đương, 388 phiếu chấm đôi. Giả sử 45 giây/phiếu sau khi đã có timeline thì cần 291 phút công. Thêm `13 × 2 × 3 = 78` phút lập hai timeline mỗi cảnh và 60 phút phân xử, tổng khoảng 429 phút công, trung bình 107 phút/người nếu chia đều. Chưa tính xin quyền, dựng biến thể, chấm mô tả máy, REG-01, câu dịch lệch nghĩa và sửa nhãn. Đo lại trên hai cảnh đầu, giảm số cảnh trước khi khóa nếu vượt lịch. Không ngoại suy từ tập nhỏ đã chọn cân bằng.
 
+**Công tăng thêm cho RQ3.** Dùng lại đáp án truy xuất cho mọi cấu hình chạy cùng kho và cùng đơn vị chấm. Với 13 cảnh, hai bản mô tả và hai người chấm cho một ngôn ngữ, có thêm tối đa `13 × 2 × 2 = 52` phiếu nếu mỗi cảnh có một cặp bản nháp và bản đã rà. Giả định 2 phút/phiếu thì thêm 104 phút công, tổng tạm tính 533 phút, khoảng 133 phút/người. Chấm cả hai ngôn ngữ theo cùng thiết kế sẽ cần 104 phiếu, tổng 637 phút, khoảng 159 phút/người. Đo lại trên hai cảnh đầu, tính riêng công phân xử mới, soát dịch và chuẩn bị dữ liệu. Nếu thiếu thời gian, thu hẹp số cảnh **trước** khi khóa, giữ đủ ca âm và dương.
+
 ### 11.2 Phase 2 · Manual inspection
 
 Dùng [phiếu chấm hiện có](T4-04.md#phieu) cho từng mô tả và kết quả D01–D13. Ghi phiên bản, câu hoặc mệnh đề nguyên văn, ID, khoảng, khung chứng minh, nguồn, người chấm, điều cần sửa. Chọn từng mức độc lập theo bảng dưới.
@@ -1930,7 +1995,7 @@ Dùng [phiếu chấm hiện có](T4-04.md#phieu) cho từng mô tả và kết 
 
 Trong 32 lượt E02–E16 và E19, chỉ tính điểm tìm kiếm tổng quát cho các lượt đủ điều kiện ở trên. Báo bốn lượt can thiệp E17/E18 riêng. REG-01 và toàn bộ dev nằm ngoài cả hai mẫu số. Báo trung bình theo câu trong từng ngôn ngữ, sau đó trung bình hai bản dịch theo ý định. Báo riêng nguồn, nhóm và số cảnh gốc. Một cảnh đa nhãn có thể xuất hiện trong hai lát cắt, chỉ tính một lần trong tổng chung. Với mô tả, cộng tử và mẫu theo từng chỉ số, kèm bảng theo cảnh. Lưu cả số đếm để tránh hiểu lầm trên tập nhỏ.
 
-**Đối chiếu gộp hạng.** Trên cùng kho và cổng chứng cứ, so TF-IDF, dense nếu có, `c=0` và `c=60` [R35](#r35). Một kết quả hạng 1 và 3 được `1 + 1/3` hoặc `1/61 + 1/63`. Ghi Recall@K, Precision@K, số ứng viên trước/sau lọc và thời gian. Không đưa truy vấn lọc thuần vào so sánh này. Chọn cấu hình trên dev theo 7.3 trước khi mở đáp án eval.
+**Đối chiếu gộp hạng.** Trên cùng kho và cổng chứng cứ, so TF-IDF, dense văn bản và RRF chữ + ảnh với `c=0` và `c=60` [R35](#r35). Một kết quả hạng 1 và 3 được `1 + 1/3` hoặc `1/61 + 1/63`. Ghi Recall@K, Precision@K, số ứng viên trước/sau lọc và thời gian. Loại truy vấn lọc thuần. Chọn cấu hình trên dev trước khi mở đáp án eval. Phép này chỉ đo bộ xếp hạng. [§11.5](#ablation) kiểm riêng từng bước còn lại.
 
 <a id="negative" name="negative"></a>
 
@@ -1946,11 +2011,77 @@ Trong 32 lượt E02–E16 và E19, chỉ tính điểm tìm kiếm tổng quát
 
 Đếm **trả nhầm** bằng số lượt âm trả ít nhất một kết quả sai / số lượt âm đã chấm. Với ma trận đảo, tính theo từng cặp câu–chuỗi âm. **Từ chối nhầm** là số lượt dương trả rỗng / số lượt dương đã chấm. Báo thêm số lượt dương tìm đúng, số trả sai dù không rỗng, số lý do sai và số ca chưa chấm. Hệ thống luôn trả rỗng trượt toàn bộ đối chứng dương. Các tỷ lệ mẫu số 0 đều là N/A. Chưa có kết quả đo trên bộ dữ liệu thật.
 
+<a id="ablation" name="ablation"></a>
+
+### 11.5 Thực nghiệm cô lập đóng góp · Ablation study
+
+**Đơn vị so sánh** · Mỗi cặp dùng cùng phiên bản cảnh, câu, ngôn ngữ, mức hỗ trợ, K và đáp án. Lưu đầu ra trước khi mở đáp án. Các nhánh bỏ kiểm chứng chỉ dùng để chấm ngoại tuyến. Mọi nhánh đều giữ P1-03, khóa đa camera và ranh giới khuyến nghị Ego.
+
+| Cặp thử | Thay đổi duy nhất | Giữ cố định và đo |
+|---|---|---|
+| RQ1 · Thêm ảnh | Chữ → cùng điểm chữ gộp thêm CLIP bằng RRF. Chạy riêng lượt tráo liên kết ảnh–cảnh để kiểm độ nhạy. | Cố định bản mô tả máy, ứng viên, bộ kiểm và cách xử lý hòa. Đo chênh lệch Recall@K, Precision@K, độ trễ. Tách CLIP chỉ dùng ảnh thành một mốc đối chiếu riêng. |
+| RQ2 · Evidence Gate | Giữ mọi ứng viên đủ điều kiện cấu trúc → chỉ giữ ứng viên có đủ chứng cứ. Thử riêng bỏ toán tử `before` và bỏ điều kiện kênh Ego. | Đóng băng danh sách lần xảy ra, ID vai, điểm và thứ tự **trước** kiểm. Mỗi nhánh gộp trùng rồi lấy K. Đếm trả nhầm, từ chối nhầm, đúng lượt dương, sai lý do và số bị loại do thiếu chứng cứ. |
+| RQ3 · Caption faithfulness | Bản nháp VLM → cùng bản nháp chỉ giữ mệnh đề có căn cứ. | Sinh đúng một lần, tách mệnh đề trước khi lọc. Không đổi prompt, lấy mẫu hoặc viết lại câu giữa hai vế. Người chấm không thấy tên nhánh. So số khẳng định sai và chưa đủ căn cứ trên mỗi cảnh, cùng độ đủ sự kiện và DL20. |
+
+**Cách chấm RQ3.** Với các mệnh đề đã gộp trùng, báo riêng số đúng, sai, chưa thể xác minh và chưa chấm. Mức bám sát bằng chứng bằng số đúng chia tổng ba nhóm đầu. Chỉ số này khác accuracy ở §11.3 vốn loại nhận xét chưa thể xác minh. Chưa chấm đủ thì hoãn điểm. Với hai đầu ra cùng cảnh, cả câu trống cũng vào mẫu số cảnh. Nếu câu trống, tỷ lệ trên mệnh đề là N/A, sự kiện và quan hệ bắt buộc bị bỏ sót vẫn tính vào mẫu số. Người rà mở lại nguồn độc lập, tuyệt đối không dùng phán quyết của bộ lọc làm đáp án.
+
+**Báo cáo cặp.** Ghi cả hai số đếm, chênh lệch bật trừ tắt, số ca sửa đúng và số ca làm hỏng. Tỷ lệ báo chênh lệch theo điểm phần trăm. Khóa tiêu chí trước eval, báo riêng trường hợp không thể chạy và số cặp thực chấm. Tính theo §11.3, gộp theo cảnh gốc và họ câu khi xét độ bất định. Không đếm hai bản dịch, cửa sổ hoặc biến thể cùng cảnh thành mẫu độc lập.
+
+**Điều kiện để trả lời từng câu.** Với RQ1, dùng Q1–Q3 để thử cách diễn đạt trên dev. Muốn kết luận trên câu mới, người giữ đáp án phải chuẩn bị trước các cách viết lại chưa dùng để chỉnh mô hình. Báo riêng phần bổ sung, giữ nguyên 36 lượt eval-0.4. Với RQ2, chỉ so khi có cùng danh sách ứng viên cấp sự kiện trước kiểm. Với RQ3, nếu hai nhánh chỉ có câu mẫu hoặc chưa đủ phiếu độc lập thì để mở. Mọi cặp dùng nhãn tay cần có cột ghi rõ mức hỗ trợ.
+
+**Kiểm thử đã chạy trên dữ liệu giả lập** · [Biên bản và cách chạy lại](Nghien-cuu/07-thuc-nghiem.md). Trên hai câu Q1/Q4 tiếng Anh, kết quả đúng ở hạng 1 tăng từ 1/2 lên 2/2 khi giữ cố định hạng và bật kiểm bằng nhãn tay. Bỏ riêng `before` làm lọt 2/2 cặp đảo, khôi phục điều kiện thì lọt 0/2, hai cặp đúng vẫn qua. Trong S-C, đối chiếu lại tốc độ loại đúng hai khẳng định giảm tốc đã cũ khi mất nguồn hoặc có phản chứng, vẫn giữ trường hợp đúng. Đây là ba kiểm thử cơ chế. Chưa có ước lượng độc lập về mức cải thiện của mô hình trên ba nguồn thật.
+
+<a id="paired-runs" name="paired-runs"></a>
+
+#### 11.5.1 Phân biệt tác dụng của caption và kiểm chứng truy vấn
+
+Đây là thiết kế cho lượt đo tiếp theo. Lưu riêng `experiment_id` và `query_id` để phân biệt cấu hình E0–E4 với câu E02–E19. [Các bản mô tả](#tracks) có cùng khóa cảnh.
+
+| Cấu hình | Đầu vào xếp hạng | Kiểm chứng truy vấn trước K |
+|---|---|---|
+| E0 · đối chứng có nhãn | C0-A, TF-IDF | Bật |
+| E1 / E2 · bản nháp | C1, chữ + ảnh | E1 tắt, E2 bật |
+| E3 / E4 · sau rà | C2, chữ + ảnh | E3 tắt, E4 bật |
+
+- **RQ2** so E1 với E2, rồi E3 với E4. Trong từng cặp, dùng lại toàn bộ danh sách ứng viên và điểm. Khi tắt kiểm chứng, trạng thái mệnh đề không được thay đổi thứ hạng hay lọc kết quả.
+- **RQ3** chấm trực tiếp C1 và C2. So thêm E1 với E3 và E2 với E4 để đo ảnh hưởng của việc rà mô tả lên truy xuất. Giữ nguyên sự kiện máy trích, ảnh, câu hỏi, cách gộp và K. Chỉ tính lại nhánh chữ và điểm kết hợp. Nếu có C0-B, chấm riêng với cùng đáp án và dự toán thêm công chấm trước khi khóa tập.
+- **RQ1** dùng thêm một lượt chỉ có điểm chữ, giữ C2 và bộ kiểm như E4. So E0 với E4 thay đổi cả nguồn nhãn lẫn cách xếp hạng nên không thể quy hiệu quả cho ảnh.
+
+Với cùng đầu vào, prompt và phiên bản VLM, tạo C1 một lần rồi dùng lại giữa E1–E4. Chỉ mục C1 cách ly, chỉ dùng đối chứng ngoại tuyến. Loại khuyến nghị Ego và đáp án khỏi mọi chỉ mục. Không dùng C1 làm chứng cứ cho chính nó. Khi ẩn kênh hay đổi nguồn, tạo lại mọi đầu ra phụ thuộc, kể cả prompt, bản mô tả, vector và chỉ mục.
+
+<a id="diagnostics" name="diagnostics"></a>
+
+#### 11.5.2 Đo trả nhầm, độ phủ quyết định và công rà
+
+Trước khi xem kết quả, người chấm khóa tập cặp **câu hỏi – lần xảy ra** theo [§10.2](#ch10). Với câu không xác định được lần xảy ra, dùng một cặp câu hỏi – cảnh và báo riêng. Khớp một–một, loại trùng. Phân biệt đáp án đã chấm là thiếu bằng chứng với cặp chưa chấm. Không lấy danh sách top K làm mẫu số.
+
+| Chỉ số bổ sung | Cách tính và diễn giải |
+|---|---|
+| Tỷ lệ trả kết quả thiếu căn cứ (UAR@K) | Số cặp có đáp án độc lập là `unknown` hoặc `contradicted` nhưng được trả trong top K, chia cho toàn bộ cặp có hai loại đáp án đó. Báo riêng từng loại. [§11.4](#negative) vẫn đếm theo lượt hỏi. |
+| Độ phủ quyết định (DC) | Số cặp hệ thống kết luận `supported` hoặc `contradicted` trước K chia tổng cặp đã chấm trong phạm vi cố định. Cặp chưa xét không được tính vào tử số. Nếu cấu hình không sinh phán quyết thì ghi N/A. |
+| Chi phí theo clip | Tách thời gian nạp mô hình, thời gian xử lý trung bình mỗi clip, RAM/VRAM đỉnh và phút người rà mỗi clip. Ghi số khung thực nhận ở từng bước, thiết bị và việc dùng lại kết quả. |
+
+Ví dụ minh họa với 10 cặp đã chấm, 4 cặp thiếu căn cứ hoặc bị bác bỏ và 1 trong 4 được trả. UAR@K = 1/4 = 25%. Nếu hệ thống kết luận được 7 trong 10 cặp, DC = 70%. Luôn từ chối có thể cho UAR@K bằng 0, nên đọc cùng Recall@K, DC và tỷ lệ từ chối nhầm. Mẫu số 0 ghi N/A. Các chỉ số này bổ sung cho năm chỉ số ở [§11.3](#metrics).
+
+<a id="transfer" name="transfer"></a>
+
+### 11.6 Kiểm tra khi đổi nguồn hoặc thiếu tín hiệu
+
+**Đổi nguồn.** Nếu cả ba nguồn có mẫu đủ điều kiện, chọn trước một nguồn để dành. Chỉ chỉnh mô hình, prompt, bộ phân tích câu và ngưỡng trên dữ liệu phát triển của hai nguồn kia. Được kiểm tra kỹ thuật bộ đọc của nguồn để dành trên mẫu khác tập chấm. Khóa cấu hình trước khi đo. Dùng lại tập 12 + 1 ở §11.1, báo số cảnh từng nguồn, tách câu có cùng loại bằng chứng ở cả ba nguồn khỏi câu phụ thuộc kênh riêng. Nếu một nguồn bị chặn hoặc đã dùng để điều chỉnh, ghi rõ giới hạn. Không coi nguồn thiếu dữ liệu là một lần đánh giá thành công.
+
+**Ẩn tín hiệu.** E18 có tốc độ ổn định đủ phủ khoảng xe máy dừng. E17 dùng cùng cảnh nhưng ẩn kênh và các trường dẫn xuất. Kỳ vọng lần lượt là `supported` và `unknown` khi không có nguồn thay thế. Phục hồi kênh phải tái hiện kết quả ban đầu. Thử thêm lệch đồng hồ và một ca tốc độ đủ nhưng trái điều kiện để phân biệt `unknown` với `contradicted`. Các lượt phục hồi, lệch giờ và phản chứng là chẩn đoán riêng, giữ nguyên 36 lượt eval-0.4.
+
+**Xác định nơi gây lỗi.** Chạy câu Việt hoặc Anh nguyên văn trước. Nếu sai, thử lại với điều kiện, vai và toán tử do người độc lập diễn giải. Để kiểm tra khâu nhận diện, giữ nguyên điều kiện đã diễn giải rồi thay riêng sự kiện máy trích bằng sự kiện đã rà. Lần lượt đối chiếu để khoanh vùng lỗi hiểu câu, nhận diện hoặc truy xuất. Báo các lượt có hỗ trợ riêng. Mã câu eval chỉ dùng để tra kết quả, không dùng để chọn cách trả lời.
+
 <a id="ch12" name="ch12"></a>
 
 ## Chương 12 – Proposed Architecture
 
 ### 12.1 Kiến trúc chuẩn của Team 4
+
+[Mở sơ đồ tóm tắt để trình bày với mentor](../docs/team4-architecture.svg) · [Phân công theo tầng](task.md)
+
+**Phạm vi sáu tuần kết thúc ở tầng 06.** Tầng 02 giữ từ điển và schema D1. Tầng 03 và 05 tạo hai PoC của D2. Tầng 06 nhận cả hai đầu ra, đối chiếu bằng chứng và lập báo cáo D3. Tầng 07 chỉ minh họa cách sử dụng về sau. [Lệnh tái hiện và kết quả phát triển](../poc/README.md) dùng CPU.
 
 **PoC 1 · Scene-to-Text** tạo mô tả có thể kiểm chứng. **PoC 2 · Text-to-Scene** tìm cảnh, kiểm bằng chứng rồi mới xếp hạng và mở đoạn. Cả hai dùng cùng bản ghi D1. Các hộp trong sơ đồ mô tả kiến trúc đích. [Bảng kiểm T4-03](T4-03.md#cv39) nêu phần đã chạy trên CPU và phần còn cần mẫu thật.
 
@@ -1963,8 +2094,10 @@ flowchart TB
     end
     subgraph S2["02 · Ingestion & Normalization"]
         A["Dataset-specific adapters<br/>Decode · synchronize · segment · validate"]
+        J["Taxonomy & event labels<br/>Registry · D1"]
         D["Canonical Scene Schema · D1<br/>Scene · time · modality · metadata · provenance"]
         A --> D
+        J --> D
     end
     B --> A
     C --> A
@@ -1972,28 +2105,34 @@ flowchart TB
     subgraph S3["03 · Offline Scene Intelligence"]
         V["Visual encoder<br/>CLIP / SigLIP 2"]
         P["Perception<br/>Detector / tracker"]
-        L["Video VLM<br/>Qwen-VL · bản cụ thể chờ xác nhận"]
-        R["Evidence-grounded Scene Representation<br/>Objects · conditions · controls · interactions<br/>Claims · Ego · verification status"]
-        T["PoC 1 · Scene-to-Text"]
-        I["Scene indexing · offline artifacts"]
+        L["Multi-frame VLM<br/>SmolVLM · bản nháp"]
+        H1["Temporal Event Extraction<br/>Actor · interval · gaps · order"]
+        R["Evidence-grounded Scene Representation<br/>Objects · conditions · controls · interactions<br/>Claims · observed Ego · verification status"]
+        S["Scenario Classification<br/>Normal · rare · challenging · interaction-heavy"]
+        T["PoC 1 · Scene-to-Text<br/>Observations + separate conditional advice"]
+        I["Scene indexing · observations only"]
         V --> R
-        P --> R
-        L --> R
-        R --> T
-        R --> I
+        P --> H1 --> R
+        L --> F1["Claim verification<br/>Actor · time · source"] --> R
+        H1 --> F1
+        R --> S
+        S --> T
+        S --> I
     end
     D --> V
     D --> P
     D --> L
-    D -.->|Nhãn hoặc kịch bản đã rà| R
+    D -->|Nhãn nguồn và tín hiệu Ego| H1
     subgraph S4["04 · Storage & Index"]
         F["FAISS / Qdrant · vectors"]
         M["DuckDB / Parquet · metadata"]
         E["Evidence Store · clip, frame, signal"]
+        B1["Dataset version & split manifest<br/>Source scene · camera · segment"]
     end
     I --> F
     I --> M
     I --> E
+    I --> B1
     subgraph S5["05 · Online Retrieval"]
         Q["User query · vi / en"] --> X["Query parsing & decomposition<br/>Predicates · filters · temporal constraints"]
         X --> H["Hybrid candidate retrieval<br/>Visual + text + metadata"]
@@ -2005,33 +2144,49 @@ flowchart TB
     F --> H
     M --> H
     E --> G
-    subgraph S6["06 · Downstream Consumers"]
-        U["Training pipeline · curated datasets"]
-        K["Testing & validation · scenario benchmarks"]
+    subgraph S6["06 · Evaluation & Validation · D3"]
+        K["Evaluation queries & independent ground truth"]
+        N["Manual inspection<br/>Accuracy · relevance · completeness"]
+        M1["Description quality<br/>Accuracy · event completeness · temporal consistency"]
+        M2["Retrieval<br/>Recall@K · Precision@K · controls"]
+        A1["Evaluation report · coverage & errors"]
+        K --> N
+        N --> M1 --> A1
+        N --> M2 --> A1
     end
-    T --> K
-    Y --> K
-    Z --> K
-    T -.->|Đã duyệt quyền và chất lượng| U
-    Y -.->|Tuyển chọn và rà lại| U
+    B1 --> K
+    E --> N
+    T --> N
+    Y --> N
+    Z --> N
+    O --> N
+    subgraph S7["07 · Future Downstream Consumers · optional"]
+        U["Training pipeline · curated datasets"]
+        K1["Scenario benchmarks"]
+    end
+    A1 -.->|Duyệt quyền và chất lượng| U
+    A1 -.-> K1
     classDef core fill:#382919,stroke:#ef9c44,color:#fff
     classDef output fill:#093b37,stroke:#34d1ba,color:#fff
-    class R,G core
+    classDef evaluation fill:#153b63,stroke:#78bcff,color:#fff
+    class R,G,F1 core
     class T,Y output
+    class J,H1,S,B1,K,N,M1,M2,A1 evaluation
 ```
 
 Hai khối màu cam là trọng tâm nghiên cứu. Khối thứ nhất lưu **điều đã quan sát, đối tượng, thời gian và nguồn**. Khối thứ hai phán xét **từng điều kiện của câu hỏi**. Một đoạn có thể chứng minh người đang qua vạch nhưng chưa đủ để xác nhận Ego đã giảm tốc. Lời khuyên không được lập chỉ mục. Xem [§9.1](#ch09), [§10.3](#gate) và [§12.2](#mapping).
 
 | Tầng | Người phụ trách | Đường chạy CPU hiện có | Đích cần kiểm tiếp |
 | --- | --- | --- | --- |
-| 01 | T4-03 | Hai bộ mẫu giả lập, tách riêng ba giây và bốn giây | [Quyền, phiên bản và khóa của từng bộ thật](T4-03.md#cv07) |
-| 02 | T4-03, T4-01 | [ingest](../poc/ingest.py) đọc Chương 9 và chuyển A/B 0.2 sang D1 0.4 | Ba adapter giải mã và căn giờ trên dữ liệu được cấp |
-| 03 | T4-01, T4-02 | [events](../poc/events.py) kiểm tốc độ. [describe](../poc/describe.py) tạo câu theo mẫu từ nhãn đã có | Detector, tracker, encoder ảnh, VLM và kiểm chứng từng mệnh đề sinh tự động |
-| 04 | T4-03 | [storage](../poc/storage.py) tra mốc JSON, xuất metadata Parquet tùy chọn | Đo lưu trữ, truy hồi và chi phí cập nhật trên kho lớn hơn |
-| 05 | T4-02, T4-01 | [search](../poc/search.py) quét TF-IDF, [gate](../poc/gate.py) xét mệnh đề rồi gộp trước K. D11 chỉ lọc metadata. | Đo riêng đóng góp của ảnh, dense và gộp hạng. Bộ phân tích hiện nhận câu đã đăng ký. |
-| 06 | T4-04, T4-03 | Xuất bản kê kiểm thử giả lập và tách danh sách huấn luyện | Kiểm quyền, split, chất lượng và khả năng tái hiện trước khi cấp dữ liệu cho bên sử dụng |
+| 01 | T4-03 | Ba bộ giả lập tách khóa riêng. Chỉ Day 1 có ảnh | [Quyền, phiên bản và khóa của từng bộ thật](T4-03.md#cv07) |
+| 02 | T4-03, T4-01 | [ingest](../poc/ingest.py) đọc D1 0.4, từ điển, A/B 0.2, [Day 1](../poc/day01.py) và gói D1 cục bộ | Giải mã từng nguồn và kiểm sai số căn giờ |
+| 03 | T4-01, T4-02 | [events](../poc/events.py) xét độ phủ, thứ tự cùng tác nhân và tốc độ. [scenarios](../poc/scenarios.py) phân nhóm trước khi tìm. [describe](../poc/describe.py) ghép câu và tách gợi ý | So [bản nháp VLM](Nghien-cuu/07-thuc-nghiem.md) với mệnh đề có nguồn, rà nhãn theo clip và đo độ phủ |
+| 04 | T4-03 | [storage](../poc/storage.py) tra mốc, ảnh Day 1, bản kê tách cảnh gốc. Parquet tùy chọn | Đối chiếu quyền và nguồn gốc qua các phiên bản thật, đo nhu cầu lưu vector |
+| 05 | T4-02, T4-01 | [search](../poc/search.py) dùng TF-IDF, tùy chọn [CLIP và RRF](../poc/visual.py) trên Day 1. [gate](../poc/gate.py) kiểm trước khi lấy K. D11 lọc thuần | Bộ phân tích còn giới hạn ở câu đăng ký và một số cách viết lại. Đo trên câu mới |
+| 06 | T4-04, T4-01 chấm độc lập | [review và evaluate](../poc/evaluation.py) tạo phiếu và báo cáo 13 lượt dev, 3 mô tả. Điểm tự động dùng đáp án kịch bản | Chấm tay, khóa dữ liệu và cấu hình, chạy 36 lượt eval riêng theo §11 |
+| 07 tùy chọn | T4-03, T4-04 | `handoff` minh họa cấu trúc bàn giao, `training=[]` | Chỉ xuất cho mục đích đã duyệt. Huấn luyện nằm ngoài sáu tuần |
 
-**Chọn mô hình.** Qwen-VL trong sơ đồ chỉ vai trò mô hình thị giác–ngôn ngữ. `Qwen/Qwen4-35B-A3B` là ứng viên đã khảo sát [R5](#r5), chưa được chọn thay cho một checkpoint Qwen-VL. T4-02 cần chốt mã kho, revision, bộ xử lý video, ngôn ngữ, quyền và máy trước khi bật nhánh này. T4-01 vẫn có thể kiểm tra chuỗi sự kiện bằng nhãn nguồn. [Lượt MiniLM Tuần 2](T4-02.md#cv30) chỉ so hai caption, chưa đo truy xuất kết hợp ảnh, chữ và metadata.
+**Chọn mô hình cho thí nghiệm.** [SmolVLM](#r44) nhận chuỗi ảnh để tạo bản nháp, [CLIP](#r43) đối chiếu trực tiếp ảnh và câu. [MiniLM](#r41) là đối chứng dense văn bản. Khảo sát Qwen4 và video–language theo [V05](#v05) vẫn mở. Lượt thử từ ảnh và mã CLI dùng nhãn có sẵn được báo riêng. Cần nối mệnh đề dự đoán với chứng cứ trước khi nhập chỉ mục quan sát.
 
 <a id="storage" name="storage"></a>
 
@@ -2047,7 +2202,13 @@ Dùng cùng bộ khóa `(dataset_id, dataset_version, scene_id, sensor_id, segme
 
 <a id="consumers" name="consumers"></a>
 
-#### 12.1.2 Đầu ra dùng tiếp
+#### 12.1.2 Tầng 06 · Đánh giá và xác nhận
+
+T4-03 khóa phiên bản và tách theo cảnh gốc. T4-02 lưu câu, tham số, ứng viên và kết quả thô trước khi mở đáp án. T4-01 và T4-04 chấm riêng theo [§11.2](#ch11). Ghi lỗi theo nguồn, nhóm và mức thiếu chứng cứ. T4-04 báo cả tử số, mẫu số, số chưa chấm, ca bị loại và giới hạn. Tách kết quả mô tả khỏi ý kiến về khuyến nghị Ego.
+
+Bản chạy phát triển dùng [đáp án riêng](../poc/dev_reference.json) để kiểm hồi quy các trường có cấu trúc. Phiếu thủ công hiện để trống. Bản này chưa đo chất lượng câu chữ, chưa có nhãn độc lập và chưa đủ điều kiện báo điểm trên tập eval.
+
+#### 12.1.3 Tầng 07 · Đầu ra dùng tiếp trong tương lai
 
 - **Tuyển dữ liệu huấn luyện** · T4-03 xuất danh sách khóa và mốc, phiên bản, nguồn, nhãn đã duyệt và trạng thái quyền theo đích dùng. T4-04 loại trùng cảnh gốc, kiểm rò rỉ split và xác nhận chất lượng. Không lấy hạng tìm kiếm làm nhãn đúng. Hai bộ thử chỉ dùng phát triển nên `training=[]` và `reason=synthetic_development_only`.
 - **Kiểm thử và đánh giá** · `testing` có khóa, cửa sổ, khung xem và nhóm kịch bản. Khi đo chính thức, giữ thêm phiên bản bộ câu, cấu hình, dấu vết kiểm tra, kết quả thô và số mẫu theo nguồn. Chỉ ghép phiếu độc lập sau khi khóa kết quả. Bản kê phát triển chưa phải benchmark độc lập.
@@ -2086,14 +2247,14 @@ Trong bảng, `obs` là `observation`. Schema 0.4 chưa có trường điểm ti
 | `tracklet_ids`, `observed_intervals`, `gap_intervals` của từng fact | `ingest` kiểm khóa và biên, `events` nối chuỗi, `gate` kiểm độ phủ | Từ chối dữ liệu chồng lấp trái quy tắc. Khoảng trống hợp lệ giao W khiến phép kiểm liên tục của REG-01/E11 là `unknown`. |
 | `obs.ego.event_id`, `ego_motion_available`, `ego_behavior`, `start_us`, `end_us` | `events` tra nguồn tốc độ, căn tín hiệu và tính lại hành vi. `gate` kiểm P1-02 | Chưa có kênh phù hợp thì cờ sai, hành vi và biên `null`. Không suy tốc độ từ lời đề xuất. |
 | `evidence_status`, `provenance.source_type`, `ref`, `frame_indices` | `ingest` và `events` ghi nguồn, `gate` truy ngược | `manual`, `source_annotation`, `model`, `rule` hay `telemetry` phải mở lại được. `missing` ghi lý do. Không khẳng định khi thiếu bằng chứng. |
-| `obs.observation_text` | `describe` ghép mẫu hoặc rà câu VLM. `index` dùng TF-IDF, tùy chọn MiniLM hoặc vector ảnh riêng | Dựng lại từ mệnh đề đã xác nhận. Không có câu thì dùng lọc có cấu trúc, chặn đề xuất và đáp án. |
+| `obs.observation_text` | `describe` ghép mẫu hoặc rà câu VLM. `index` dùng TF-IDF, so với MiniLM và vector ảnh riêng | Dựng lại từ mệnh đề đã xác nhận. Không có câu thì dùng lọc có cấu trúc, chặn đề xuất và đáp án. |
 | `recommended_ego_action.action`, `condition`, `reason_event_ids`, `review_status` | `describe` tạo đề xuất riêng, người duyệt đối chiếu | Thiếu ID căn cứ thì `null`. Đủ căn cứ thì `pending` cho đến khi được duyệt. Không cấp cho `index` hay `gate`. |
 
 <a id="budget" name="budget"></a>
 
 ### 12.3 Ước lượng tài nguyên
 
-**Đã ghi nhận tại [V05a](#v05a).** Một máy i5-8250U, RAM 15,9 GiB, ổ D trống khoảng 76,1 GiB tại lần kiểm tra, PyTorch CPU. Tại mốc đó có đối chứng TF-IDF Ngày 1 và một lượt kiến trúc detector với đầu vào trống. Sau đó đã chạy MiniLM trên hai mô tả giả lập. Chưa đo thông lượng hai PoC. Chưa có thông tin GPU nhóm.
+**Đã ghi nhận tại [V05a](#v05a).** Một máy i5-8250U, RAM 15,9 GiB, ổ D trống khoảng 76,1 GiB tại lần kiểm tra, PyTorch CPU. Tại mốc đó có đối chứng TF-IDF Ngày 1 và một lượt kiến trúc detector với đầu vào trống. Sau đó đã chạy MiniLM trên hai mô tả giả lập, CLIP và SmolVLM trên ảnh Day 1. Chưa đo thông lượng hai PoC. Chưa có thông tin GPU nhóm.
 
 **Dự toán để chọn kích thước lô.** Giả sử mỗi đoạn 4 s, một camera, video nén 4 Mbit/s, lấy 4 khung mỗi đoạn để xem nhanh. Nếu cần kiểm chuyển tiếp, phải đọc thêm khung gốc. Giả sử chỉ mục có một vector văn bản float32 mỗi đoạn khi bật MiniLM [R41](#r41).
 
@@ -2106,7 +2267,7 @@ Trong bảng, `obs` là `observation`. Schema 0.4 chưa có trường điểm ti
 | Bộ nhớ đỉnh | Không cần VRAM rời cho đường cơ sở. Đo RAM tiến trình gồm giải mã, Python, chỉ mục và trọng số nếu có. | Cần đủ VRAM cho trọng số sử dụng, bộ nhớ trung gian, cache sinh và runtime. Ghi dtype, lô, số khung, token, RAM và VRAM đỉnh. Tất cả còn [TBD – cần verify]. |
 | Thời gian xử lý | Ước lượng `T_load + 12 × T_segment + Q × T_query`. Tách thời gian người gán nhãn. | Ước lượng `T_load + 60 × T_segment + Q × T_query` khi chạy tuần tự. Tính thêm thời gian xếp lịch và chuyển dữ liệu. |
 
-`Q` là số lượt hỏi. Đo riêng nạp lần đầu, sau đó lặp ba lượt trên cùng đoạn để lấy trung vị và biên dao động. Với GPU, đợi thiết bị hoàn tất trước khi dừng đồng hồ. Kiểm lại ổ trống, kích thước tải lẫn bản giải nén và dung lượng được cấp trước khi tải. Nếu vượt ngân sách, giảm số đoạn rồi bỏ nhánh mô hình tùy chọn. Giữ các mốc cần cho chứng cứ. Không lấy kích thước ảnh hay vector làm dự báo tổng RAM hoặc VRAM.
+`Q` là số lượt hỏi. Đo riêng nạp lần đầu, sau đó lặp ba lượt trên cùng đoạn để lấy trung vị và biên dao động. Với GPU, đợi thiết bị hoàn tất trước khi dừng đồng hồ. Kiểm lại ổ trống, kích thước tải lẫn bản giải nén và dung lượng được cấp trước khi tải. Nếu vượt ngân sách, thu hẹp số đoạn theo [mốc tài nguyên](#limits) và hoãn so sánh mô hình lớn. Giữ các mốc cần cho chứng cứ. Không lấy kích thước ảnh hay vector làm dự báo tổng RAM hoặc VRAM.
 
 <a id="ch13" name="ch13"></a>
 
@@ -2130,7 +2291,7 @@ python -B -c "import sys, importlib.metadata as m; print(sys.version, m.version(
 
 Nếu `git ls-files` không in đường dẫn thì Git chưa theo dõi tệp. Dùng Python 3.10 và `jsonschema==4.26.0` cho lệnh kiểm dưới đây. Nếu môi trường ảo chưa có thư viện, cài bằng `python -m pip install jsonschema==4.26.0` trong môi trường đó. Cấu hình đối chiếu Ngày 1 có thêm `numpy==2.2.6` và `scikit-learn==1.7.2`, dùng Python 3.10.0.
 
-**Kiểm mẫu nhúng tại chỗ.** Lệnh chỉ đọc năm khối JSON của [Chương 9](#ch09), gồm bốn khối đầu (schema `0.4` và ba cảnh) cùng khối telemetry `sim-speed-01`. Phép thử D10 dùng riêng S-C và tính lại từ tốc độ thô. Đây là phép kiểm mẫu trước khi viết CLI.
+**Kiểm mẫu nhúng tại chỗ.** Lệnh chỉ đọc năm khối JSON của [Chương 9](#ch09), gồm bốn khối đầu (schema `0.4` và ba cảnh) cùng khối telemetry `sim-speed-01`. Phép thử D10 dùng riêng S-C và tính lại từ tốc độ thô. Có thể chạy phép kiểm riêng này để đối chiếu CLI.
 
 ```powershell
 @'
@@ -2231,17 +2392,23 @@ Ba ca D10 và kiểm schema không thay thế kiểm hồi quy P1, xác nhận n
     __main__.py            # CLI
     ingest.py              # manifest, schema, khóa, thời gian
     events.py              # ID, khoảng, tín hiệu
+    scenarios.py           # bốn nhóm cảnh, đề xuất có điều kiện
+    day01.py               # tám ảnh giả lập có khóa riêng
+    visual.py              # CLIP ONNX tùy chọn và RRF
     describe.py            # mô tả và đề xuất
     storage.py             # mở lại mốc, metadata DuckDB/Parquet tùy chọn
     search.py              # nhận dạng câu, TF-IDF, gộp và xếp hạng
     gate.py                # chứng cứ và lý do từ chối
+    development.py         # phạm vi 13 lượt và phiếu trống
+    dev_reference.json     # đáp án kịch bản dùng sau truy xuất
+    evaluation.py          # kiểm phiếu, tính năm chỉ số
   Scene Intelligence & Retrieval/T4-04/check_integrity_and_metrics.py
   tests/
     test_architecture.py   # ánh xạ D1, tín hiệu, truy xuất, phát lại, xuất dữ liệu
-    test_metrics.py
+    test_pipeline.py       # nhóm cảnh, gộp hạng, tách tập và đánh giá
 ```
 
-**Lệnh đã có cho mẫu giả lập.** `--fixture chapter9` đọc đúng năm khối ở Chương 9. `--fixture worksheet` chuyển mẫu nghiên cứu A/B 0.2. Dùng `--lang vi` hoặc `--lang en`. Chạy tìm kiếm cần scikit-learn theo phiên bản ở đầu mục. Dùng `--hide-speed` để thử thiếu nguồn trên S-C. Giá trị quan sát được tính lại từ tín hiệu khi tạo câu và khi kiểm chứng.
+**Lệnh cho mẫu giả lập.** [Hướng dẫn chạy và đọc D3](../poc/README.md) có thêm cách nạp gói D1, chạy CLIP [R43](#r43) và ghi phiếu thủ công. `--fixture chapter9` đọc đúng năm khối ở Chương 9. `--fixture worksheet` chuyển mẫu nghiên cứu A/B 0.2. Dùng `--lang vi` hoặc `--lang en`. Chạy tìm kiếm cần scikit-learn theo phiên bản ở đầu mục. Dùng `--hide-speed` để thử thiếu nguồn trên S-C. Giá trị quan sát được tính lại từ tín hiệu khi tạo câu và khi kiểm chứng.
 
 ```powershell
 python -B -m unittest discover -s tests
@@ -2251,6 +2418,9 @@ python -B -m poc search --fixture chapter9 --query "Chỉ lấy cảnh hiếm c�
 python -B -m poc search --fixture worksheet --query Q4
 python -B -m poc search --fixture chapter9 --query D10 --hide-speed
 python -B -m poc replay --scene S-R
+python -B -m poc registry
+python -B -m poc splits
+python -B -m poc evaluate --top-k 3
 python -B -m poc handoff --fixture chapter9
 ```
 
@@ -2265,7 +2435,17 @@ Cuối ngày đầu, kiểm ba bản ghi, nguồn tín hiệu và ca âm P1-03. 
 - [ ] **P1-02 · T4-02 + T4-03** kiểm `gate` trước khi lấy top K, T4-01 rà. Câu đầy đủ trong [T4-04.md](T4-04.md) (bảng ví dụ phía trên mục `#phieu`, dòng 274) trên mẫu A/B phải trả `[]` với lý do thiếu tín hiệu. Đổi riêng đề xuất không đổi điểm hay kết quả. Thêm S-C thì tìm đúng khi có chứng cứ. Kiểm riêng ba lượt D10 của §9.3 và từng lý do trong `candidate_checks`.
 - [ ] **Hồi quy · T4-04** đối chiếu Q01–Q05 và hai lượt ở [bảng gốc](T4-02/Day01/research_notes.md), đối chiếu riêng Q1–Q5 trên mẫu A/B/D. T4-02 kiểm hòa điểm, lọc thuần, gộp cửa sổ và trả thiếu K. Ghi phiên bản, khác biệt, lý do và người rà.
 
+<a id="limits" name="limits"></a>
+
 ### 13.3 Roadmap Tuần 3–6 và rủi ro
+
+**Ba quyết định trước khi mở rộng thử nghiệm**
+
+| Mốc | Chủ trì và quyết định | Khi chưa đủ điều kiện |
+|---|---|---|
+| Tuần 3 ngày 1–2 · [V03](#v03) | T4-03 ghi từng gói BDD100K, CoVLA, Waymo E2E, phạm vi quyền, phiên bản, split, một mẫu mở lại và sai số thời gian. | Tách nguồn chưa có quyền. Thử cơ chế bằng ảnh tự dựng và ghi thiếu độ phủ từng nguồn. Rà lại cuối Tuần 3. Chỉ đóng V03 khi cả ba nguồn có quyền, mẫu mở được và bộ chuyển đã chạy. |
+| Ngày 3 và cuối Tuần 3 · [V05a](#v05a) | Ngày 3, T4-02 cùng T4-03 thử một clip để chọn cấu hình vừa máy. Cuối tuần, đo lần đầu và ba lượt lặp trên một cảnh với CLIP và VLM nhỏ, ghi RAM đỉnh, thời gian và khung thực nhận. T4-01 kiểm đầu ra. | Không chờ GPU. Giảm số cảnh, chạy mô hình lần lượt, giữ mốc quyết định. Ghi rõ thí nghiệm chưa chạy được và lý do. |
+| Trước khi khóa Tuần 5 · [V08](#v08) | T4-04 và mentor chốt K chính, tIoU, mức bỏ sót hoặc từ chối nhầm chấp nhận được, số cảnh và ngân sách chấm sau hai cảnh thử. | Nếu chưa chốt, báo số đếm thăm dò. Không chọn ngưỡng bằng kết quả eval hoặc tuyên bố đạt nghiệm thu. |
 
 **Kế hoạch sáu tuần [R1](#r1) [R2](#r2).** Từ Tuần 3 đến Tuần 6, Team 4 tự chuẩn bị đầu vào, tích hợp hai luồng, hiển thị và kiểm tra kết quả theo [DL17](#dl17). Mỗi mốc có một thành viên khác trong nhóm mở lại đầu ra. Mentor rà tiêu chí nghiệm thu.
 
@@ -2273,8 +2453,8 @@ Cuối ngày đầu, kiểm ba bản ghi, nguồn tín hiệu và ca âm P1-03. 
 |---|---|---|---|
 | Tuần 3, ngày 1–2 | T4-03 `ingest`, T4-01 `events/describe`, T4-02 `search/gate` | Năm khối JSON ở §9.2–9.3 → lệnh kiểm, mô tả S-C, kết quả S-R trên CLI và JSON, mốc xem lại, biên bản P1 | T4-04 |
 | Cuối Tuần 3 | T4-03 + T4-04 kiểm nguồn, T4-01 rà thời gian | BDD100K, CoVLA, Waymo E2E → mỗi nguồn có một bản ghi được phép dùng hoặc nhật ký vướng mắc và lịch thử lại. Dùng mẫu Team 4 tự dựng cho nguồn chưa truy cập được | T4-02 |
-| Tuần 4, giữa tuần | T4-01 + T4-02 nối hai luồng, T4-03 lập chỉ mục | Đoạn hợp lệ, nhãn, dev-0.4 → hai đầu ra CLI và JSON, kiểm mở lại ảnh hoặc mốc cục bộ, lý do rỗng và chi phí CPU | T4-04 |
-| Cuối Tuần 4 | T4-04 tổ chức chấm đôi, T4-01 + T4-02 sửa lỗi trên dev | 13 lượt dev và mô tả → phiếu 11.2, sai khác với đối chứng, quyết định nhánh tùy chọn | T4-03 |
+| Tuần 4, giữa tuần | T4-01 + T4-02 chạy từ ảnh, T4-03 lập chỉ mục | Một cảnh chưa đưa nhãn vào mô hình → bản nháp VLM, điểm CLIP, mệnh đề bị loại, bản mô tả có nguồn và mức can thiệp tay. Đo thời gian mỗi bước | T4-04 |
+| Cuối Tuần 4 | T4-04 tổ chức chấm đôi, T4-01 + T4-02 đối chiếu dev | 13 lượt dev và mô tả → phiếu 11.2, bảng bật/tắt từng bước ở §11.5, lỗi còn lại và dự toán chấm | T4-03 |
 | Tuần 5, trước khi chạy eval | T4-03 đóng gói, T4-04 quản lý đáp án, T4-02 khóa cấu hình | Manifest, họ câu và phiếu → hai luồng tích hợp nội bộ, tập tách không trùng, test P1 và tính tay metric | T4-01 |
 | Cuối Tuần 5 | T4-01 + T4-02 chạy hai PoC, T4-03 ghi tài nguyên | Tập đã khóa → kết quả 36 lượt eval (32 thông thường, 4 can thiệp), REG-01 báo riêng, mô tả, số đo và danh sách chưa chấm | T4-04 |
 | Tuần 6 | T4-02 demo tìm ca hiếm, T4-01 demo CoVLA-style, T4-03 tái chạy, T4-04 tổng hợp | Lần chạy đã lưu → hai demo trên máy Team 4, JSON và bằng chứng xem lại cục bộ, bộ câu, báo cáo retrieval và chất lượng mô tả kèm ví dụ lỗi, giới hạn nguồn | Cả nhóm rà, trình mentor |
@@ -2284,17 +2464,20 @@ Cuối ngày đầu, kiểm ba bản ghi, nguồn tín hiệu và ca âm P1-03. 
 | Truy cập bị từ chối hoặc chưa rõ quyền chia sẻ | T4-03 | Không lấy hoặc phát tán mẫu, chạy dữ liệu tự dựng và ghi nguồn bị thiếu. | Cuối Tuần 3, rà lại Tuần 4 |
 | Không mở được tệp cục bộ hoặc mốc phát lại sai | T4-03 | Kiểm lại đường dẫn, phiên bản, camera và mốc trong manifest. Nếu chưa khôi phục được, ghi phần chưa kiểm chứng và trình diễn riêng dòng thời gian giả lập. | Giữa Tuần 4 và trước demo Tuần 6 |
 | Tải chậm, shard quá lớn, thiếu chỗ giải nén | T4-03 | Đo tốc độ, xin gói nhỏ được phép, đọc lần lượt, ưu tiên metadata. | Ngày 2 Tuần 3 và trước mỗi lần tải |
-| Hết RAM/VRAM, không có máy GPU | T4-02 | Bỏ nhánh tùy chọn, dùng CPU, TF-IDF và mẫu câu. | Giữa Tuần 4 |
+| Hết RAM/VRAM, không có máy GPU | T4-02 | Dừng thử mô hình lớn. Chạy tuần tự trên CPU theo V05a. Nếu chỉ còn mẫu câu và TF-IDF, đánh dấu thiếu phần thử từ ảnh. | Giữa Tuần 4 |
 | Đổi ID, camera lệch hoặc mất dấu | T4-01 | Tách tracklet, lấy thêm khung nếu có quyền, giữ phần không đủ bằng chứng ở `unknown`. | Trước chấm tay Tuần 4 |
 | Mô tả bịa hành vi Ego hoặc gán hiếm thiếu mẫu số | T4-01 + T4-04 | Chuyển mẫu câu, kiểm lý do và cohort, chạy lại cặp âm/dương. | Cuối Tuần 4 |
 | Lộ đáp án qua caption, metadata hoặc cảnh trùng tập | T4-04 + T4-03 | Cách ly đáp án, hủy hiệu lực điểm, khóa lại chỉ mục và thay tập độc lập. | Trước đo Tuần 5 và khi phát hiện |
 | Thiếu người chấm hoặc không có ca dương xác minh được | T4-04 | Giảm quy mô trước khi khóa, báo N/A, tách minh họa giả lập và xin mentor xác nhận phần còn thiếu. | Trước khi mở tập Tuần 5 |
+
+**Ưu tiên đến cuối Tuần 5.** Chỉ cân nhắc mở rộng số cảnh, mô hình hoặc công cụ tìm kiếm khi đã lưu và tái hiện hai PoC, các ca P1, phiếu độc lập và kết quả so sánh trên tập chính. Nếu thiếu, dành Tuần 6 để hoàn thiện phần cốt lõi và nêu rõ giới hạn. Một giả thuyết bị bác bỏ vẫn là kết quả nghiên cứu hợp lệ.
 
 **Definition of Done đề xuất.** Đánh dấu riêng từng mục, kèm người rà và lần chạy. Mentor xác nhận tiêu chí chất lượng cuối cùng ở [V08](#v08).
 
 - [ ] Một thành viên khác trong Team 4 kiểm commit từ clone sạch, chạy lại môi trường, schema 0.4, ba cảnh và nguồn tốc độ, các ca âm và hồi quy P1. Từng nguồn có bằng chứng truy cập hoặc trạng thái bị chặn.
 - [ ] Trên máy Team 4, người rà dùng CLI và JSON của cả hai PoC để tra đúng nguồn, cảnh, camera và mốc. Mở được ảnh hoặc đoạn cục bộ khi có quyền và tệp tương ứng. Phân biệt rõ mốc giả lập, tệp thiếu và truy vấn trả rỗng.
 - [ ] PoC 1 chỉ ra đối tượng, tương tác, tín hiệu Ego hoặc phần thiếu và đề xuất tách riêng. PoC 2 trả đúng ca hiếm có mẫu số và mốc mở lại, loại câu đảo, giải thích rỗng và vượt đối chứng dương.
+- [ ] Đánh dấu riêng mức tự động hóa [§7.4](#tracks). Lưu kết quả từng cặp thử [§11.5](#paired-runs), số ca chưa chấm và phần còn thiếu. Khi có đủ nguồn, báo riêng [§11.6](#transfer).
 - [ ] Bộ nhãn, schema, phiên bản câu, manifest, chia tập và phiếu chấm truy ngược được. Chạy lại ví dụ tính tay, ghi K, mẫu số, số chưa chấm, chi phí và lỗi cho cả hai PoC.
 - [ ] Trình mentor hai demo cùng báo cáo, nêu rõ nhánh đã đo và nhánh chưa thử. Nếu chỉ có dữ liệu tự dựng, chỉ kết luận về logic PoC. Phần kiểm chứng trên dữ liệu thật vẫn mở.
 
@@ -2302,7 +2485,7 @@ Cuối ngày đầu, kiểm ba bản ghi, nguồn tín hiệu và ca âm P1-03. 
 
 ## Chương 14 – References
 
-Nguồn sử dụng trong Chương 1–13 của v1.0-rc2, đối chiếu ngày 24/12/2026. Hai ảnh chương trình do người giao đề cung cấp nằm ngoài repo. “Đã mở trực tiếp” ghi nhận nội dung đã đọc trên ảnh hoặc trang nguồn. Quyền tải, sử dụng và chia sẻ dữ liệu của nhóm được theo dõi riêng ở [V03](#v03). Các mã [R13](#r13)–[R17](#r17) giữ nguyên từ lần soạn Chương 3. Các nguồn tiếp theo bổ sung căn cứ lý thuyết, chưa xác nhận kết quả chạy mô hình của nhóm.
+Nguồn sử dụng trong Chương 1–13 của v1.0-rc5, đối chiếu ngày 24/12/2026. Hai ảnh chương trình do người giao đề cung cấp nằm ngoài repo. “Đã mở trực tiếp” ghi nhận nội dung đã đọc trên ảnh hoặc trang nguồn. Quyền tải, sử dụng và chia sẻ dữ liệu của nhóm được theo dõi riêng ở [V03](#v03). Các mã [R13](#r13)–[R17](#r17) giữ nguyên từ lần soạn Chương 3. Các lượt chạy cục bộ được ghi riêng ở từng dòng có minh chứng.
 
 | Mã | Nguồn | Nội dung sử dụng | Trạng thái kiểm tra |
 |---|---|---|---|
@@ -2348,6 +2531,14 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc2, đối chiếu ngày 2
 | <a id="r40" name="r40"></a>[R40] | [Turing Motors · CoVLA-Dataset, Files and versions](https://huggingface.co/datasets/turing-motors/CoVLA-Dataset/tree/main) | 7.2 · Danh sách gói và kích thước tệp trạng thái. | Đã mở trực tiếp tên tệp và dung lượng hiển thị. Còn chờ quyền tải và chia sẻ ở [V03](#v03). |
 | <a id="r41" name="r41"></a>[R41] | [Sentence Transformers · paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | 7.1, 12.3 · Ứng viên mã hóa câu và 384 chiều dùng để tính kích thước vector. | Đã mở trực tiếp model card, phần mô tả và cách mã hóa câu. Đã thử trên hai câu phát triển giả lập, xem [CV30](T4-02.md#cv30). |
 | <a id="r42" name="r42"></a>[R42] | [DuckDB · Parquet](https://duckdb.org/docs/current/data/parquet/overview) | 12.1.1 · Trích metadata cục bộ | Đã kiểm ghi và đọc lại bằng DuckDB 1.4.3 trên ba bản ghi giả lập. |
+| <a id="r43" name="r43"></a>[R43] | [Xenova/clip-vit-base-patch32 · revision đã chạy](https://huggingface.co/Xenova/clip-vit-base-patch32/tree/6b7c523703ae26e39be4b03774966f8571c7f523) | 12.1 · CLIP ONNX trên CPU | Đã tải, kiểm mã băm và chạy hai encoder lượng tử hóa với tám PNG giả lập, Q1/Q4 tiếng Anh. Chưa đo trên video thật. |
+| <a id="r44" name="r44"></a>[R44] | [HuggingFaceTB/SmolVLM-256M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct) · [bản đã chạy](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/tree/d039ab0d4b9311b617e8ffec1d06c8464364aeb3) | §7.3, §11.5 · mô tả nhiều ảnh | Đã đối chiếu model card, kiểm SHA-256 trọng số và chạy CPU trên tám ảnh Day 1. Kết quả cục bộ trong [biên bản](Nghien-cuu/07-thuc-nghiem.md). Chưa đo video thật hoặc khả năng sinh tiếng Việt. |
+| <a id="r45" name="r45"></a>[R45] | Arai và cộng sự · [CoVLA](https://arxiv.org/abs/2408.10845) | [§7.4](#tracks) · Đối chiếu cách liên kết mô tả với chuyển động của xe. | Đã đọc tóm tắt công trình. Quyền từng gói dữ liệu theo [V03](#v03). |
+| <a id="r46" name="r46"></a>[R46] | Ki và cộng sự · [CARIM, ICCV 2025](https://openaccess.thecvf.com/content/ICCV2025/papers/Ki_CARIM_Caption-Based_Autonomous_Driving_Scene_Retrieval_via_Inclusive_Text_Matching_ICCV_2025_paper.pdf) | [RQ2](#rq) · Truy xuất qua caption với nhiều điều kiện bắt buộc. | Đã đối chiếu tóm tắt và hình 1 trong bài báo. |
+| <a id="r47" name="r47"></a>[R47] | [RefAV · Towards Planning-Centric Scenario Mining](https://cainand.github.io/RefAV/) | [§8.4](#evidence-rules) · Định vị tương tác nhiều tác nhân trong không gian và thời gian. | Đã đọc phần giới thiệu và tóm tắt trên trang dự án. |
+| <a id="r48" name="r48"></a>[R48] | Yao và cộng sự · [STRIVE-D](https://arxiv.org/abs/2606.09109) | [§11.5](#ablation) · Hiệu chỉnh quy tắc theo dữ liệu và kết hợp điểm từ nhiều nguồn. | Đã đọc tóm tắt bản thảo arXiv. Chưa tái hiện phương pháp. |
+
+**Giới hạn của đối chiếu.** Các công trình [R45](#r45)–[R48](#r48) cho thấy đã có nghiên cứu về tạo mô tả, tìm cảnh theo nhiều điều kiện và kết hợp quy tắc với tín hiệu thị giác. Câu hỏi cụ thể của Team 4 là khi bằng chứng thiếu hoặc lệch thời gian, bước nào giảm trả nhầm và phải đánh đổi bao nhiêu ca tìm đúng. Chưa có so sánh trên cùng bộ dữ liệu để kết luận về tính mới hoặc ưu thế hiệu năng.
 
 <a id="quyet-dinh" name="quyet-dinh"></a>
 
@@ -2367,7 +2558,7 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc2, đối chiếu ngày 2
 | DL10 · 24/12/2026 | Đề xuất · T4-01 + T4-03 | Tách che khuất khỏi mất liên kết ID. Lưu mốc quan sát và biên bất định riêng. Thử [quy tắc thời gian](#time-rules) trước khi chốt V09–V11. | Tránh dùng khung thưa để khẳng định mốc chính xác. Một số câu sẽ cần thêm bằng chứng. |
 | DL11 · 24/12/2026 | Đề xuất · T4-01 + T4-04 | Áp dụng [bốn lớp mô tả](#caption-output). Đổi riêng khuyến nghị phải giữ nguyên nội dung tìm kiếm quan sát. | Cho phép truy nguyên lỗi suy diễn Ego. Cần thêm bước đối chiếu từng nhận xét. |
 | DL12 · 24/12/2026 | Đề xuất · T4-02 + T4-03 | Thử tìm từ khóa và dense, kiểm điều kiện bắt buộc, gộp theo lần xảy ra, sau đó gộp hạng theo [6.8](#search-apply). | Dễ đối chiếu với phép quét chính xác. Phải đo lại độ phủ sau lọc và chi phí lấy thêm ứng viên. |
-| DL13 · 24/12/2026 | Đề xuất · T4-02 + T4-03 | Dùng [đường CPU](#ch07) với mẫu câu, TF-IDF, nhãn hoặc quan sát đã duyệt, GPU tùy chọn. | Có thể thử ngay hợp đồng và quy tắc. Chưa chứng minh nhận diện tự động trên video thật. |
+| DL13 · 24/12/2026 | Đối chứng giữ lại theo [DL25](#dl25) · T4-02 + T4-03 | Dùng [đường CPU](#ch07) với mẫu câu, TF-IDF, nhãn hoặc quan sát đã duyệt, GPU tùy chọn. | Có thể thử ngay hợp đồng và quy tắc. Chưa chứng minh nhận diện tự động trên video thật. |
 | DL14 · 24/12/2026 | Chuẩn gốc theo [DL17](#dl17), DL18 cập nhật phiên bản · T4-03 + T4-01 | Dùng [chuẩn nội bộ 9.1](#ch09) và [schema 0.4](#schema) kèm kiểm kiểu và liên kết ở tầng đọc. Mỗi đoạn một camera, một pha Ego. | Giảm lỗi P1-03 và P1-02. Phải tách đoạn hoặc nâng phiên bản nếu có nhiều pha. |
 | DL15 · 24/12/2026 | Đề xuất · T4-02 + T4-04 | Theo DL19, tách 13 lượt dev, 36 lượt eval và REG-01. [Cổng chứng cứ](#gate) đi trước top K, lọc thuần có thứ tự ổn định. | Phân biệt tìm sai và thiếu tín hiệu. So hai cách gộp hạng, chưa chốt nhánh dense. |
 | DL16 · 24/12/2026 | Chờ mentor · T4-04 | [Chấm đôi](#ch11), khóa tập theo cảnh và họ câu, đo cả từ chối nhầm và sai khi đảo thứ tự. | Phải thu đủ đối chứng dương và nguồn độc lập. Mọi phép tính trong bản nháp là minh họa. |
@@ -2378,6 +2569,11 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc2, đối chiếu ngày 2
 | DL21 · 24/12/2026 | Chờ thực hiện · T4-03 + người tái hiện | Kiểm [§13.1](#startup) từ clone sạch sau commit bàn giao. | Tệp được theo dõi từ 5f10bc0. Chờ nghiệm thu câu 5–8 trên commit bàn giao mới. |
 | DL22 · 24/12/2026 | Chốt kiến trúc nội bộ | [Sáu tầng](#ch12), PoC 1 mô tả, PoC 2 truy xuất. Vai trò Qwen-VL để mở checkpoint. | Gọi theo tên chức năng trong mã. CPU dùng nhãn, mẫu câu và quét chính xác. |
 | DL23 · 24/12/2026 | T4-03 và T4-04 | D1 là schema 0.4. [Mẫu 0.2](Nghien-cuu/02-schema.md#d1) cần bộ chuyển. Đích huấn luyện và kiểm thử nhận bản kê riêng. | Cấm tự suy ra quyền huấn luyện hoặc coi điểm truy xuất là nhãn đúng. |
+| DL24 · 24/12/2026 | Cập nhật DL22 | Tầng 06 đánh giá hai PoC. Tầng 07 sử dụng kết quả trong tương lai. CLIP [R43](#r43) tùy chọn. | Giữ điểm trên kịch bản, phiếu thủ công và tập độc lập tách nhau. Chờ [V20](#v20). |
+| <a id="dl25" name="dl25"></a>DL25 · 24/12/2026 | Đề xuất cập nhật DL13 và DL24 · T4-01 + T4-02 | Duy trì CLI nhẹ. Thử VLM từ chuỗi ảnh và tìm kiếm ảnh–câu trong phạm vi nghiên cứu [§7.3](#ai-path). | Mỗi lượt ghi rõ mức hỗ trợ và phần chưa chạy. Chưa có xác nhận của mentor. |
+| DL26 · 24/12/2026 | Đề xuất · T4-04 cùng cả nhóm | Ba cặp thử [§11.5](#ablation) tách ảnh, kiểm chứng truy vấn và kiểm từng nhận xét. | Giữ DL17, DL20 và tập tách DL19. Chờ [V08](#v08) trước khi kết luận. |
+| DL27 · 24/12/2026 | Đề xuất bổ sung DL25–26 · T4-01 đến T4-04 | [Bốn bản mô tả](#tracks) và [ma trận E0–E4](#paired-runs) tách ảnh hưởng của nguồn nhãn, caption và kiểm chứng truy vấn. | Giữ số thứ tự PoC, RQ và năm chỉ số gốc. Báo riêng kết quả có người hỗ trợ. |
+| DL28 · 24/12/2026 | Đề xuất · T4-03 + T4-04 | [Đối chiếu kênh theo gói](#evidence-rules), thử đổi nguồn và ẩn tín hiệu khi đủ dữ liệu. | V03, V05a và V08 vẫn cần bằng chứng thực tế hoặc quyết định của mentor. |
 
 <a id="cau-hoi" name="cau-hoi"></a>
 
@@ -2427,7 +2623,7 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc2, đối chiếu ngày 2
 
 ### Trước Tuần 3 · Kiểm chứng lựa chọn ở Chương 7–13
 
-**Còn mở [TBD – cần verify]** ở V12–V15, V17 và V19 trong bảng dưới. Ghi rõ phiên bản, mẫu được phép dùng, kết quả hoặc nguyên nhân chưa chạy. V16 và V18 đã đóng theo [DL17](#dl17).
+**Còn mở [TBD – cần verify]** ở V12–V15, V17, V19 và V20 trong bảng dưới. Ghi rõ phiên bản, mẫu được phép dùng, kết quả hoặc nguyên nhân chưa chạy. V16 và V18 đã đóng theo [DL17](#dl17).
 
 | Mã | Phụ trách | Đối chiếu cần làm | Bằng chứng cần mang tới buổi rà |
 |---|---|---|---|
@@ -2439,7 +2635,7 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc2, đối chiếu ngày 2
 | <a id="v17" name="v17"></a>V17 | T4-04 + mentor | **Mở ·** Duyệt [8.2](#ch08), quần thể và ngưỡng hiếm, cách chấm khuyến nghị, K, tIoU, mẫu số `temporal_consistency` theo DL20, số cặp, ngưỡng đạt và phạm vi demo nếu thiếu dữ liệu. | Trước Tuần 3 xin ý kiến, khóa trước đánh giá · ghi quyết định, người duyệt và phần chưa thể kết luận. |
 | <a id="v18" name="v18"></a>V18 | T4-03 + T4-04 | **Đóng / ngoài đường găng — làm độc lập** | Không yêu cầu HDMap, cảnh sinh, UI hay pipeline chuẩn hóa từ nhóm khác. Team 4 tự kiểm vùng quan sát, tự dựng cặp đối chứng và xem lại bằng [CLI nội bộ](#ch12). |
 | <a id="v19" name="v19"></a>V19 | T4-03 + T4-04 | Điều kiện duyệt quyền, split và trường cần lưu cho từng đích dùng thật là gì? | Trước khi xuất dữ liệu ngoài tập phát triển. Giữ danh sách huấn luyện rỗng khi chưa được phép. |
-| <a id="v19" name="v19"></a>V19 | T4-01 + T4-02 + T4-04 | **Mở · Chấm độc lập nội bộ.** Hai thành viên Team 4 chấm độc lập trên cùng hai cảnh, rà [ánh xạ họ](#query-map), bản dịch và tách REG-01, kiểm ca âm/dương đủ bằng chứng, đo thời gian và rà rò rỉ đáp án. | Trước Tuần 3 chuẩn bị phiếu. Tuần 3 điều chỉnh công chấm dự kiến ở [11.1](#ch11) và lưu danh sách ca còn thiếu. |
+| <a id="v20" name="v20"></a>V20 | T4-01 + T4-02 + T4-04 | **Mở · Chấm độc lập nội bộ.** Hai thành viên Team 4 chấm độc lập trên cùng hai cảnh, rà [ánh xạ họ](#query-map), bản dịch và tách REG-01, kiểm ca âm/dương đủ bằng chứng, đo thời gian và rà rò rỉ đáp án. | Trước Tuần 3 chuẩn bị phiếu. Tuần 3 điều chỉnh công chấm dự kiến ở [11.1](#ch11) và lưu danh sách ca còn thiếu. |
 
 **Việc còn mở sau Technical Review 24/12/2026.** Các mã dưới đây trỏ tới câu hỏi đã có. Việc cập nhật thiết kế chưa xác nhận quyền, số đo hay phê duyệt.
 
@@ -2464,3 +2660,6 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc2, đối chiếu ngày 2
 | v0.3.1 | 24/12/2026 | Năm nhóm làm việc độc lập. Cập nhật điều phối và 1.4, chốt chuẩn nội bộ ở 9.1, bổ sung xem lại cục bộ qua CLI và JSON ở Ch 12–13. DL17 thay DL06 và chốt DL14. | Đóng V07, V16, V18. V17 và V19 vẫn mở. Giữ nguyên schema 0.3, bộ câu và logic P1. |
 | v1.0-rc1 | 24/12/2026 | Áp dụng AUD-P1-01 đến AUD-P1-05 và AUD-P2-01 đến AUD-P2-07 ở cấp thiết kế. Nâng `schema_version` lên `"0.4"` cho ba cảnh, thêm độ phủ, nguồn `sim-speed-01` và ca đối chứng. Chuẩn hóa mã người, liên kết, ghi chú Qwen, toán tử thời gian và vết kiểm. Dev có 13 lượt gồm D13. Eval có 36 lượt, 16 họ, E19/H17 thay E01/H01 đã chuyển sang REG-01. Chốt `temporal_consistency` nội bộ. | DL17 giữ nguyên. DL18–DL21 ghi quyết định và bước tái hiện. Chờ kiểm câu 5–8 trên clone sạch sau commit `<commit-v1.0>`. AUD-V01–V05 vẫn mở. Chưa xác nhận mentor duyệt. |
 | v1.0-rc2 | 24/12/2026 | Đồng bộ sơ đồ sáu tầng, đánh số hai PoC, quy định D1 và ba kho, thêm bản kê đầu ra. Ghi lệnh chạy CPU, giới hạn mẫu giả lập, DL22–DL23 và V19. Không thay đổi năm khối JSON 0.4. | Đã kiểm trên mẫu cục bộ. Chờ kiểm dữ liệu thật và duyệt của mentor. |
+| v1.0-rc3 | 24/12/2026 | Kiến trúc 6 + 1, bổ sung tầng 06, CLIP cục bộ, phân loại và đối chứng. Tách V19 về quyền và V20 về chấm độc lập. Giữ schema 0.4. | [Kết quả thử trên kịch bản và ảnh giả lập](../poc/README.md). Chờ nguồn thật, chấm độc lập và mentor. |
+| v1.0-rc4 | 24/12/2026 | Thêm tóm tắt mentor, RQ1–3, DL25–26, R44, phép thử cô lập và mốc V03/V05a/V08. Giữ nguyên schema 0.4, năm khối JSON và bộ câu. | [Biên bản thử](Nghien-cuu/07-thuc-nghiem.md) trên mẫu giả lập. Chưa có đánh giá độc lập trên video thật. |
+| v1.0-rc5 | 24/12/2026 | Chọn lọc từ đề xuất v1.1, bổ sung §7.4, §8.4, §11.5–11.6, mốc §13.3, R45–R48 và DL27–28. | Thiết kế thí nghiệm. Giữ kết quả rc4, schema 0.4, bộ câu, kiến trúc và CLI. |

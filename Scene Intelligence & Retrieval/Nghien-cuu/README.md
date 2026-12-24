@@ -10,7 +10,9 @@
 
 ## Kiến trúc áp dụng
 
-[Sơ đồ chuẩn](../Team4_Research_and_Technical_Design.md#ch12) nối ba nguồn → chuẩn hóa D1 → hiểu cảnh ngoại tuyến → lưu trữ → truy xuất → sử dụng đầu ra. PoC 1 **Scene-to-Text** tạo mô tả có nguồn. PoC 2 **Text-to-Scene** tìm và kiểm chứng từng ứng viên trước khi lấy K. [Bản chuyển D1](02-schema.md#d1) giải thích trường nào có thể chuyển từ bài tập 0.2. [CLI](../T4-03.md#cv39) chạy trên mẫu giả lập và giữ đánh giá tách khỏi chỉ mục.
+[Ba câu hỏi nghiên cứu](../Team4_Research_and_Technical_Design.md#rq) · [Thử CLIP, SmolVLM và bật/tắt kiểm chứng](07-thuc-nghiem.md) · [Giới hạn kết luận](../Team4_Research_and_Technical_Design.md#ablation)
+
+[Sơ đồ chuẩn](../Team4_Research_and_Technical_Design.md#ch12) nối ba nguồn → chuẩn hóa D1 → hiểu cảnh ngoại tuyến → lưu trữ → truy xuất → [đánh giá D3](../../poc/README.md). Tầng 07 dành cho sử dụng kết quả sau dự án. PoC 1 **Scene-to-Text** tạo mô tả có nguồn. PoC 2 **Text-to-Scene** tìm và kiểm chứng từng ứng viên trước khi lấy K. [Bản chuyển D1](02-schema.md#d1) giải thích trường nào có thể chuyển từ bài tập 0.2. [CLI](../T4-03.md#cv39) chạy trên mẫu giả lập và giữ đánh giá tách khỏi chỉ mục.
 
 ## Minh chứng của các thành viên
 

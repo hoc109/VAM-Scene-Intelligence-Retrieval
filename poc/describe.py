@@ -1,5 +1,6 @@
 """PoC 1. Build text exclusively from verified observations."""
-from .events import motion, supported
+from .events import motion, observable, ordered_pairs, supported
+from .scenarios import classify, recommendation
 from .ingest import FACTS, interval
 from .storage import replay
 
@@ -29,7 +30,7 @@ def claims(row, channel, lang):
     actors = {obj["agent_id"]: text.get(obj["label"], obj["label"]) + " " + obj["agent_id"]
               for obj in obs["objects"] if supported(obj)}
     actors["ego"] = "Ego"
-    facts = [item for group in FACTS for item in obs[group] if supported(item)]
+    facts = [item for group in FACTS for item in obs[group] if observable(item)]
     for item in sorted(facts, key=lambda f: f["start_us"] or 0):
         roles = [item["actor_id"], item["target_id"]]
         if any(k and k not in actors for k in roles):
@@ -37,7 +38,7 @@ def claims(row, channel, lang):
         phrase = " ".join(filter(None, [actors.get(roles[0]), text[item["label"]], actors.get(roles[1])]))
         yield {"event_id": item["event_id"], "text": phrase[:1].upper() + phrase[1:] + ".",
                "source": item["provenance"], "actor_id": roles[0], "label": item["label"],
-               "time_us": interval(item)}
+               "target_id": roles[1], "time_us": interval(item)}
     behavior = motion(row, channel)
     if behavior:
         yield {"event_id": obs["ego"]["event_id"], "text": "Ego " + text[behavior] + ".",
@@ -59,4 +60,6 @@ def describe(row, channel, lang="vi"):
     behavior = motion(row, channel)
     return {**replay([row], row["scene_id"]), "language": lang, "claims": facts,
             "observation_text": render(facts), "ego_status": "supported" if behavior else "unknown",
-            "ego_behavior": behavior, "recommended_ego_action": row["recommended_ego_action"]}
+            "before": [[a["event_id"], b["event_id"]] for a, b in ordered_pairs(row["observation"])],
+            "scenario_groups": classify(row), "ego_behavior": behavior,
+            "recommended_ego_action": recommendation(row, lang)}

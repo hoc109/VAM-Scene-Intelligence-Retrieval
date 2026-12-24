@@ -9,7 +9,9 @@ Nhóm 4 phát triển hai PoC dùng chung một kiến trúc để mô tả cả
 
 ## Kiến trúc và cách chạy
 
-[**Sơ đồ sáu tầng, hai PoC và ranh giới bằng chứng**](Scene%20Intelligence%20%26%20Retrieval/Team4_Research_and_Technical_Design.md#ch12) · [**T4-03 · Dữ liệu, lưu trữ và hướng dẫn đầy đủ**](Scene%20Intelligence%20%26%20Retrieval/T4-03.md#cv39)
+[**Sơ đồ 6 tầng chính + 1 tầng mở rộng**](Scene%20Intelligence%20%26%20Retrieval/Team4_Research_and_Technical_Design.md#ch12) · [**Chạy CPU, thử CLIP, chấm tay và báo cáo D3**](poc/README.md) · [**T4-03 · Dữ liệu và lưu trữ**](Scene%20Intelligence%20%26%20Retrieval/T4-03.md#cv39)
+
+Tầng 01–02 chuẩn hóa nguồn, taxonomy và schema D1. Tầng 03–05 kiểm thứ tự, phân nhóm cảnh, tạo hai PoC và lưu bằng chứng. Tầng 06 đánh giá cả hai đầu ra. Tầng 07 dành cho việc tuyển dữ liệu huấn luyện và xây benchmark sau dự án.
 
 Từ gốc repo, dùng Python 3.10 và các gói trong [requirements.txt](poc/requirements.txt). Lệnh đầu tạo mô tả từ các sự kiện có sẵn. Lệnh thứ hai tìm cảnh hiếm rồi kiểm chứng trước khi lấy K. Dữ liệu minh họa là kịch bản giả lập. Chưa có phép đo trên ba bộ video thật.
 
@@ -18,10 +20,15 @@ python -m pip install -r poc/requirements.txt
 python -B -X utf8 -m poc describe --scene S-C
 python -B -X utf8 -m poc search --query "Chỉ lấy cảnh hiếm có người lộ ra rồi qua vạch." --top-k 3
 python -B -X utf8 -m poc replay --scene S-R
+python -B -X utf8 -m poc evaluate --top-k 3
 python -B -X utf8 -m unittest discover -s tests
 ```
 
 Kết quả mong đợi là mô tả S-C có phần đề xuất riêng, một kết quả S-R với hai sự kiện r1 và r2, khung xem lại f02 ở giây 2. Dùng `--fixture worksheet --lang en` để đọc A/B tiếng Anh. DuckDB, FAISS, Qdrant và GPU đều tùy chọn.
+
+`evaluate` báo 11 lượt có đáp án và hai ca đối chứng. `review` xuất phiếu cho 3 mô tả và 13 lượt tìm kiếm. Điểm kiểm thử trên mẫu giả lập được tách khỏi kết quả chấm độc lập. Nhánh CLIP tùy chọn chạy trên tám ảnh `--fixture day01`.
+
+![Team 4 · Kiến trúc đích, hai PoC, đánh giá và phạm vi sau sáu tuần](docs/team4-architecture.svg)
 
 ## Trọng tâm hai tuần đầu
 

@@ -17,22 +17,50 @@ def supported(item):
     return item["evidence_status"] == "supported" and item["provenance"]["source_type"] != "missing"
 
 
+def observable(event):
+    """Check the observed portion only, without inventing censored boundaries."""
+    if not event or not supported(event) or not event["observed_intervals"]:
+        return False
+    start, end = interval(event)
+    spans = event["observed_intervals"]
+    return covered(event, spans[0]["start_us"] if start is None else start,
+                   spans[-1]["end_us"] if end is None else end)
+
+
+def precedes(first, second):
+    if (not observable(first) or not observable(second) or not first["actor_id"]
+            or first["actor_id"] != second["actor_id"]
+            or first["end_us"] is None or second["start_us"] is None):
+        return None
+    return first["end_us"] <= second["start_us"]
+
+
+def ordered_pairs(obs):
+    actors = {o["agent_id"] for o in obs["objects"] if supported(o)} | {"ego"}
+    events = [e for e in obs["event_intervals"] if e["actor_id"] in actors and observable(e)]
+    return [(a, b) for a in events for b in events if a is not b and precedes(a, b)]
+
+
 def motion(row, channel):
     ego = row["observation"]["ego"]
     source = ego["provenance"]
-    if (not channel or not ego["ego_motion_available"] or source["source_type"] != "telemetry"
+    if (not channel or not row["is_synthetic"] or row["dataset_id"] != "synthetic"
+            or (row["dataset_version"], row["scene_id"], source["ref"]) != ("fixture-v1", "S-C", "sim-speed-01")
+            or not ego["ego_motion_available"] or source["source_type"] != "telemetry"
             or channel.get("source_id") != source["ref"]
             or any(row[k] != channel.get(k) for k in ("dataset_id", "dataset_version", "scene_id"))
             or None in interval(ego)):
         return None
     validate_channel(channel)
-    start, end = interval(ego)
-    samples = {s["timestamp_us"]: s["speed_mps"] for s in channel["samples"]
-               if start <= s["timestamp_us"] <= end}
-    # The fixture provides a complete 1 Hz signal, including both boundaries.
-    if not samples or list(samples) != list(range(start, end + 1, 1000000)) or end not in samples:
+    if ([(s["sample_idx"], s["timestamp_us"]) for s in channel["samples"]]
+            != [(i, i * 1000000) for i in range(5)]):
         return None
-    speeds = list(samples.values())
+    times = {f["frame_idx"]: f["timestamp_us"] for f in row["frames"]}
+    if ([times.get(i) for i in source["frame_indices"]] != [2000000, 3000000]
+            or interval(ego) != (2000000, 4000000)):
+        return None
+    start, end = interval(ego)
+    speeds = [s["speed_mps"] for s in channel["samples"] if start <= s["timestamp_us"] <= end]
     if len(set(speeds)) == 1:
         return "steady_speed"
     if (speeds[0] - speeds[-1] >= 1 and

@@ -44,6 +44,20 @@ def schema_check(validator, row):
         raise ValueError(f"{error.json_path}: {error.message}")
 
 
+def registry():
+    """Read the closed label sets from D1 so the CLI tracks the schema revision."""
+    schema = chapter()[0].schema
+    defs = schema["$defs"]
+    fields = defs["observation"]["properties"]
+    labels = {g: fields[g]["items"]["allOf"][1]["properties"]["label"]["enum"] for g in FACTS}
+    labels["objects"] = defs["object"]["properties"]["label"]["enum"]
+    labels["ego_behavior"] = defs["ego"]["properties"]["ego_behavior"]["enum"]
+    return {"schema_version": schema["properties"]["schema_version"]["const"],
+            "scenario_groups": schema["properties"]["scenario_groups"]["items"]["enum"],
+            "labels": labels, "recommendations": defs["advice"]["properties"]["action"]["enum"],
+            "worksheet_mapping": LABELS}
+
+
 def unique(rows, field):
     ids = {r[field] for r in rows}
     require(len(ids) == len(rows), f"Duplicate {field}")
@@ -104,6 +118,8 @@ def validate(rows, cameras):
             require(frames.setdefault((*scope[:-1], idx), (fid, ts)) == (fid, ts), "Conflicting frame")
             require(names.setdefault((*scope[:-1], fid), idx) == idx, "Conflicting frame ID")
         obs = row["observation"]
+        if tag := row["rare_tag"]:
+            require(tag["positive"] / tag["eligible"] < tag["threshold"], "Invalid rarity threshold")
         times = {f["frame_idx"]: f["timestamp_us"] for f in row["frames"]}
         actors = unique(obs["objects"], "agent_id")
         require("ego" not in actors, "Reserved agent ID")
@@ -139,13 +155,43 @@ def validate(rows, cameras):
 
 
 def validate_channel(channel):
-    require(channel["unit"] == "m/s", "Unexpected speed unit")
+    require(isinstance(channel, dict) and isinstance(channel.get("samples"), list)
+            and channel["samples"] and channel.get("unit") == "m/s", "Missing speed samples or unit")
     index, time = -1, -1
     for sample in channel["samples"]:
+        require(isinstance(sample, dict) and {"sample_idx", "timestamp_us", "speed_mps"} <= sample.keys(),
+                "Incomplete speed sample")
         i, t, speed = sample["sample_idx"], sample["timestamp_us"], sample["speed_mps"]
         require(type(i) is int and type(t) is int and i > index and t > time, "Invalid telemetry key")
         require(type(speed) in (int, float) and math.isfinite(speed) and speed >= 0, "Invalid speed")
         index, time = i, t
+
+
+def check_split(split, rows):
+    require(split in ("dev", "regression", "eval"), "Unknown split")
+    require(split != "eval" or all(not row["is_synthetic"] for row in rows),
+            "Synthetic rows are for development or regression only")
+
+
+def load_bundle(path):
+    """Read a locally prepared D1 batch. Raw video decoding stays outside this adapter."""
+    bundle = read(path)
+    require(isinstance(bundle, dict) and set(bundle) == {
+        "rows", "channel", "cameras", "split", "approved_for_local_use"}, "Invalid D1 bundle")
+    require(bundle["approved_for_local_use"] is True, "Local use not confirmed")
+    rows, cameras, channel = bundle["rows"], bundle["cameras"], bundle["channel"]
+    require(isinstance(rows, list) and rows and isinstance(cameras, list)
+            and all(isinstance(c, str) and c for c in cameras), "Missing rows or cameras")
+    validate(rows, set(cameras))
+    check_split(bundle["split"], rows)
+    require(len({key(r)[:2] for r in rows}) == 1, "Use one source revision per bundle")
+    if channel is not None:
+        validate_channel(channel)
+        require(any(all(channel.get(k) == r[k] for k in KEY[:3])
+                    and channel.get("source_id") == r["observation"]["ego"]["provenance"]["ref"]
+                    and r["observation"]["ego"]["provenance"]["source_type"] == "telemetry"
+                    for r in rows), "Unbound speed channel")
+    return rows, channel, bundle["split"]
 
 
 def worksheet(lang):
@@ -216,6 +262,11 @@ def adapt(row):
 
 
 def load(fixture, lang="vi"):
+    if fixture == "day01":
+        from .day01 import adapt_day01
+        rows = adapt_day01()
+        validate(rows, {"SIM_FIXED"})
+        return rows, None
     if fixture == "chapter9":
         _, rows, channel = chapter()
         rows, channel = copy.deepcopy((rows, channel))

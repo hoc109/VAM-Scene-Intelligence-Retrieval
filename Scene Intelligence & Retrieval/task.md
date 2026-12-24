@@ -8,15 +8,16 @@ Google Sheets nội bộ **Nhóm 4 – Tiến độ 10 ngày đầu** · [Hồ s
 
 ## Một kiến trúc độc lập, hai PoC trình diễn riêng
 
-[Thiết kế chuẩn sáu tầng](Team4_Research_and_Technical_Design.md#ch12) · [Lệnh kiểm tra trên CPU](T4-03.md#cv39)
+[Thiết kế 6 + 1](Team4_Research_and_Technical_Design.md#ch12) · [Lệnh kiểm tra trên CPU và báo cáo D3](../poc/README.md)
 
 | Tầng | Phụ trách | Bằng chứng cần bàn giao |
 | --- | --- | --- |
 | 01–02 · Nguồn và chuẩn hóa | T4-03, T4-01 rà | Quyền, khóa, đồng hồ, ánh xạ D1, mốc truy ngược |
-| 03 · Hiểu cảnh ngoại tuyến | T4-01, T4-02 thử encoder | Nhãn có nguồn, mô tả PoC 1 và đề xuất riêng |
-| 04 · Lưu trữ | T4-03 | Tra được metadata, chứng cứ và khóa vector khi bật encoder |
+| 03 · Hiểu cảnh ngoại tuyến | T4-01, T4-02 thử encoder | Thứ tự sự kiện, bốn nhóm cảnh, mô tả PoC 1 và đề xuất riêng |
+| 04 · Lưu trữ | T4-03 | Bản kê phiên bản và tập tách theo cảnh gốc, metadata, chứng cứ và khóa vector khi bật encoder |
 | 05 · Truy xuất | T4-02, T4-01 kiểm diễn biến | PoC 2 trả đoạn, trạng thái từng điều kiện, điểm và lý do |
-| 06 · Sử dụng đầu ra | T4-04, T4-03 | Bản kê kiểm thử, giới hạn quyền huấn luyện và phiếu chấm riêng |
+| 06 · Đánh giá | T4-04 điều phối, T4-01 chấm độc lập, T4-02 lưu hạng, T4-03 khóa nguồn | D3 gồm bộ câu, phiếu riêng, kết quả thô, năm chỉ số, đối chứng và giới hạn |
+| 07 · Mở rộng sau dự án | T4-03, T4-04 | Mẫu bản kê, kiểm quyền và điều kiện tuyển dữ liệu. Huấn luyện và benchmark bên ngoài nằm ngoài phạm vi sáu tuần |
 
 Nhóm 4 tự chọn và đọc dữ liệu, mô tả cảnh, xây chỉ mục, tìm kiếm, xem lại kết quả và đánh giá. Mọi đầu vào, định dạng và mốc kiểm tra do bốn thành viên quản lý. Chỉ phần báo cáo cuối đợt hướng tới mentor.
 
@@ -287,7 +288,7 @@ Phiếu trên dùng ví dụ ba giây. Demo TF-IDF dùng bộ mẫu riêng có b
 | BG35 | Trước họp | T4-03 → T4-04 | Một người khác lần lại được ví dụ hai chiều bằng hướng dẫn, xác định bước đã chạy và bước mới thiết kế. |
 | BG36 | Khi báo cáo | T4-01 → Mentor | Tổng hợp nghiên cứu hiểu cảnh, nhãn sự kiện và mẫu mô tả kiểu CoVLA. Xác nhận đã nhận hồ sơ. |
 | BG37 | Khi báo cáo | T4-02 → Mentor | Kế hoạch dùng ba bộ dữ liệu, lựa chọn công cụ, lý do và giới hạn tài nguyên. Xác nhận đã nhận hồ sơ. |
-| BG38 | Khi báo cáo | T4-03 → Mentor | Kiến trúc sáu tầng với hai PoC, ví dụ đầu vào, đầu ra và lộ trình triển khai. Xác nhận đã nhận hồ sơ. |
+| BG38 | Khi báo cáo | T4-03 → Mentor | Kiến trúc 6 + 1 với hai PoC, ví dụ đầu vào, đầu ra, đánh giá D3 và lộ trình triển khai. Xác nhận đã nhận hồ sơ. |
 | BG39 | Khi báo cáo | T4-04 → Mentor | Sổ rủi ro, phương án dự phòng, quyết định cần hỗ trợ và phân công tuần 3. Xác nhận đã nhận hồ sơ. |
 | BG40 | Khi báo cáo | T4-04 → Mentor | Bộ phân loại, bộ truy vấn, tiêu chí mô tả và tìm kiếm kèm ví dụ chấm. Xác nhận đã nhận hồ sơ. |
 

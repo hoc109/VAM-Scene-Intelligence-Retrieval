@@ -1,8 +1,9 @@
 """Three-state verification over the small, explicitly supported query families."""
 from itertools import product
 
-from .events import covered, motion, supported
+from .events import covered, motion, observable, precedes, supported
 from .ingest import interval
+from .scenarios import rare_cohort
 
 YES, NO, MAYBE = "supported", "contradicted", "unknown"
 STAND, CROSS = "standing_by_crosswalk", "crossing_on_crosswalk"
@@ -21,18 +22,6 @@ def binding(actor, claims, *events):
     return {"actor_id": actor, "claims": claims, "verdict": verdict,
             "event_ids": [e["event_id"] for e in events if e],
             "event_us": [events[0]["start_us"], events[-1]["end_us"]] if events and all(events) else None}
-
-
-def observable(event):
-    if not event or not supported(event):
-        return False
-    start, end = interval(event)
-    # Censored bounds stay unknown. Test coverage over the known observed portion.
-    spans = event["observed_intervals"]
-    if not spans:
-        return False
-    return covered(event, spans[0]["start_us"] if start is None else start,
-                   spans[-1]["end_us"] if end is None else end)
 
 
 def required(event, label):
@@ -88,14 +77,13 @@ def bindings(row, channel, plan):
             for x, y in product(matches(first), matches(second)):
                 checks = facts + [required(x, first), required(y, second)]
                 if x and y and observable(x) and observable(y):
-                    end, start = x["end_us"], y["start_us"]
-                    state = MAYBE if None in (end, start) else YES if end <= start else NO
+                    order = precedes(x, y)
+                    state = MAYBE if order is None else YES if order else NO
                     checks.append(evidence(state, "before", x, y))
                 if plan == "D08":
-                    tag = row["rare_tag"]
-                    rare = (tag and tag["code"] == "occluded_entry" and "rare" in row["scenario_groups"]
-                            and tag["eligible"] > 0 and 0 < tag["positive"] / tag["eligible"] < tag["threshold"])
-                    checks.append(evidence(YES if rare else NO, "rare:occluded_entry"))
+                    rare = rare_cohort(row["rare_tag"])
+                    state = MAYBE if rare is None else YES if rare else NO
+                    checks.append(evidence(state, "rare:occluded_entry"))
                 yield binding(actor, checks, x, y)
         elif plan == "Q4":
             crossing = next((e for e in matches(CROSS) if observable(e)), None)

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1456" role="img" aria-labelledby="title desc">
+  <title id="title">Team 4 · Kiến trúc Scene Intelligence và Retrieval</title>
+  <desc id="desc">Sáu tầng từ ba nguồn dữ liệu đến hai PoC và báo cáo đánh giá. Tầng thứ bảy dành cho mở rộng sau dự án.</desc>
+  <style>
+    text { font-family: "Segoe UI",Arial,sans-serif; font-size:17px; fill:#c5d2e4 }
+    .title { font-weight:700; font-size:35px; fill:#f4f8ff }
+    .heading { font-size:21px; font-weight:600; fill:#f4f8ff }
+    .strong { font-weight:600; font-size:18px; fill:#f4f8ff }
+    .meta { font-weight:600; font-size:15px; letter-spacing:1.2px; fill:#92baff }
+    .tag { font-size:16px; font-weight:600; fill:#94c1ff }
+    .teal { font-weight:600; font-size:19px; fill:#69efcd }
+    .amber { font-weight:600; font-size:18px; fill:#ffcb80 }
+    .box { fill:#132337; stroke:#32475e }
+    .core { fill:#2c241d; stroke:#d19950 }
+    .output { fill:#0b302f; stroke:#36ba9c }
+    .eval { fill:#112946; stroke:#588edd }
+    .flow { stroke:#6e92b9; stroke-width:2; fill:none; marker-end:url(#tip) }
+  </style>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path fill="#6e92b9" d="M0 0 L6 3 L0 6 Z"/>
+    </marker>
+  </defs>
+  <rect width="960" height="1456" rx="18" fill="#091421"/>
+  <text x="38" y="42" class="meta">TEAM 4  /  KIẾN TRÚC ĐÍCH</text>
+  <text x="922" y="42" text-anchor="end" class="meta">6 TUẦN  ·  4 THÀNH VIÊN</text>
+  <text x="38" y="88" class="title">Scene Intelligence &amp; Retrieval</text>
+  <text x="38" y="120">Hai PoC dùng chung bằng chứng. Dữ liệu thật và quyền sử dụng đang chờ xác minh.</text>
+  <path stroke="#32475e" d="M38 144H922"/>
+  <path stroke="#36577b" stroke-width="2" d="M55 185V1102"/>
+  <path stroke="#36577b" stroke-width="2" stroke-dasharray="5 7" d="M55 1102V1333"/>
+  <g fill="#19375d" stroke="#4978ac">
+    <circle cx="55" cy="181" r="21"/><circle cx="55" cy="313" r="21"/>
+    <circle cx="55" cy="447" r="21"/><circle cx="55" cy="764" r="21"/>
+    <circle cx="55" cy="900" r="21"/><circle cx="55" cy="1102" r="21"/>
+    <circle cx="55" cy="1333" r="21" fill="#101e31" stroke-dasharray="4 3"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="55" y="187" class="strong">01</text><text x="55" y="319" class="strong">02</text>
+    <text x="55" y="453" class="strong">03</text><text x="55" y="770" class="strong">04</text>
+    <text x="55" y="906" class="strong">05</text><text x="55" y="1108" class="strong">06</text>
+    <text x="55" y="1339" class="strong">07</text>
+  </g>
+  <text x="98" y="188" class="heading">Nguồn dữ liệu mục tiêu</text>
+  <text x="922" y="187" class="tag" text-anchor="end">T4-03</text>
+  <g text-anchor="middle">
+    <rect x="98" y="207" width="264" height="70" rx="9" class="box"/>
+    <text x="230" y="235" class="strong">BDD100K</text>
+    <text x="230" y="260">Video · nhãn theo gói</text>
+    <rect x="378" y="207" width="264" height="70" rx="9" class="box"/>
+    <text x="510" y="235" class="strong">CoVLA</text>
+    <text x="510" y="260">Ảnh · trạng thái xe · mô tả</text>
+    <rect x="658" y="207" width="264" height="70" rx="9" class="box"/>
+    <text x="790" y="235" class="strong">Waymo E2E</text>
+    <text x="790" y="260">TFRecord · camera · Ego</text>
+  </g>
+  <path class="flow" d="M510 278V307"/>
+  <text x="98" y="320" class="heading">Nạp và chuẩn hóa</text>
+  <text x="922" y="319" class="tag" text-anchor="end">D1 · T4-03 + T4-01</text>
+  <rect x="98" y="339" width="824" height="72" rx="9" class="box"/>
+  <text x="117" y="368" class="strong">Bộ chuyển từng nguồn</text>
+  <text x="117" y="394">Giải mã · căn giờ · chia đoạn · kiểm tra</text>
+  <path class="flow" d="M443 375H481"/>
+  <text x="506" y="368" class="strong">Taxonomy · nhãn sự kiện · schema D1</text>
+  <text x="506" y="394">Khóa cảnh · camera · thời gian · nguồn</text>
+  <path class="flow" d="M510 412V441"/>
+  <text x="98" y="454" class="heading">Hiểu cảnh ngoại tuyến</text>
+  <text x="922" y="453" class="tag" text-anchor="end">D2 · T4-01 + T4-02</text>
+  <g text-anchor="middle">
+    <rect x="98" y="473" width="264" height="70" rx="9" class="box"/>
+    <text x="230" y="501" class="strong">Mã hóa hình ảnh</text>
+    <text x="230" y="526">CLIP · so với chữ</text>
+    <rect x="378" y="473" width="264" height="70" rx="9" class="box"/>
+    <text x="510" y="501" class="strong">Theo dõi và sự kiện</text>
+    <text x="510" y="526">ID · thứ tự · mất dấu</text>
+    <rect x="658" y="473" width="264" height="70" rx="9" class="box"/>
+    <text x="790" y="501" class="strong">VLM nhiều khung</text>
+    <text x="790" y="526">SmolVLM · bản nháp</text>
+    <path class="flow" d="M230 544V562"/><path class="flow" d="M510 544V562"/><path class="flow" d="M790 544V562"/>
+    <rect x="98" y="567" width="824" height="76" rx="9" class="core"/>
+    <text x="510" y="597" class="amber">Biểu diễn cảnh có bằng chứng và phân loại kịch bản</text>
+    <text x="510" y="624">Tác nhân · điều kiện · tương tác · Ego quan sát được · tín hiệu gốc · độ chắc chắn</text>
+    <path class="flow" d="M300 644V662"/><path class="flow" d="M720 644V662"/>
+    <rect x="98" y="667" width="404" height="66" rx="9" class="output"/>
+    <text x="300" y="694" class="teal">PoC 1 · Scene-to-Text</text>
+    <text x="300" y="718">Mô tả · khuyến nghị riêng → tầng 06</text>
+    <rect x="518" y="667" width="404" height="66" rx="9" class="box"/>
+    <text x="720" y="694" class="strong">Lập chỉ mục quan sát</text>
+    <text x="720" y="718">Thường · hiếm · khó · nhiều tương tác</text>
+  </g>
+  <path class="flow" d="M720 734V760"/>
+  <text x="98" y="771" class="heading">Lưu trữ và chỉ mục</text>
+  <text x="922" y="770" class="tag" text-anchor="end">T4-03</text>
+  <rect x="98" y="790" width="824" height="74" rx="9" class="box"/>
+  <text x="117" y="819" class="strong">Vector · metadata · bằng chứng</text>
+  <text x="117" y="845">Tra lại đoạn, khung và tín hiệu gốc</text>
+  <text x="506" y="819" class="strong">Bản kê phiên bản và tập dữ liệu</text>
+  <text x="506" y="845">Tách theo cảnh gốc → tầng 06</text>
+  <path class="flow" d="M510 865V896"/>
+  <text x="98" y="907" class="heading">Truy xuất theo câu hỏi</text>
+  <text x="922" y="906" class="tag" text-anchor="end">D2 · T4-02 + T4-01</text>
+  <rect x="98" y="926" width="371" height="73" rx="9" class="box"/>
+  <text x="117" y="955" class="strong">Phân tích câu và tìm ứng viên</text>
+  <text x="117" y="981">Ảnh · văn bản · bộ lọc · thời gian</text>
+  <path class="flow" d="M470 962H498"/>
+  <rect x="504" y="926" width="418" height="73" rx="9" class="core"/>
+  <text x="525" y="955" class="amber">Kiểm chứng từng điều kiện</text>
+  <text x="525" y="981">Có căn cứ · bị bác bỏ · chưa đủ dữ liệu</text>
+  <path class="flow" d="M720 1000V1016"/>
+  <rect x="98" y="1021" width="824" height="48" rx="9" class="output"/>
+  <text x="117" y="1052" class="teal">PoC 2 · Text-to-Scene</text>
+  <text x="370" y="1051">Xếp hạng kèm bằng chứng hoặc giải thích kết quả rỗng</text>
+  <path class="flow" d="M510 1070V1097"/>
+  <text x="98" y="1109" class="heading">Đánh giá hai PoC</text>
+  <text x="922" y="1108" class="tag" text-anchor="end">D3 · T4-04 + cả nhóm</text>
+  <rect x="98" y="1128" width="824" height="165" rx="9" class="eval"/>
+  <text x="117" y="1158" class="strong">Bộ câu đã khóa · đáp án độc lập · chấm tay · đối chứng</text>
+  <path stroke="#345778" d="M117 1175H903"/>
+  <text x="117" y="1202" class="tag">PoC 1</text>
+  <text x="205" y="1202">Độ chính xác · độ đầy đủ sự kiện · tính nhất quán thời gian</text>
+  <text x="117" y="1233" class="tag">PoC 2</text>
+  <text x="205" y="1233">Recall@K · Precision@K · lý do từ chối</text>
+  <text x="117" y="1270" class="strong">Báo cáo chất lượng, độ phủ và lỗi theo nguồn, nhóm cảnh</text>
+  <path class="flow" stroke-dasharray="4 4" d="M510 1294V1328"/>
+  <text x="98" y="1340" class="heading">Mở rộng sau dự án</text>
+  <text x="922" y="1339" class="tag" text-anchor="end">TÙY CHỌN</text>
+  <rect x="98" y="1359" width="824" height="63" rx="9" fill="none" stroke="#5d7793" stroke-dasharray="6 5"/>
+  <text x="117" y="1397">Tuyển dữ liệu huấn luyện và lập benchmark sau khi duyệt quyền, tập tách và chất lượng.</text>
+</svg>
