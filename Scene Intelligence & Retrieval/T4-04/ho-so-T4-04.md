@@ -1,8 +1,8 @@
 # T4-04 · Hồ sơ tổng hợp Phân loại, Đánh giá, Rủi ro & Điều phối · Tuần 1–2
 
-[Đối chiếu Phase 1](../Phase-1.md) · [Hồ sơ T4-03](../T4-03.md) · [Hồi quy bộ chấm](../T4-03/test_phase1.py). Đây là hồ sơ sản phẩm. Việc chốt ngày, xác nhận chấm riêng và xác nhận nhận bàn giao được ghi riêng.
+[Đối chiếu Phase 1](../Phase-1.md) · [Hồ sơ T4-03](../T4-03.md) · [Hồi quy bộ chấm](../T4-03/test_phase1.py). [Đánh giá RC5](../../poc/README.md) dùng các kịch bản phát triển. Việc chốt ngày, xác nhận chấm riêng và xác nhận nhận bàn giao được ghi riêng.
 
-[Lịch điều hành của Lead](../T4-04.md) · [Kế hoạch nhóm](../task.md) · [Hồ sơ T4-01](../T4-01.md) · [Hồ sơ T4-02](../T4-02.md) · [Thiết kế kỹ thuật v1.0-rc1](../Team4_Research_and_Technical_Design.md) · [Công cụ & Câu hỏi Mentor](README.md)
+[Lịch điều hành của Lead](../T4-04.md) · [Kế hoạch nhóm](../task.md) · [Hồ sơ T4-01](../T4-01.md) · [Hồ sơ T4-02](../T4-02.md) · [Thiết kế kỹ thuật](../Team4_Research_and_Technical_Design.md) · [Công cụ & Câu hỏi Mentor](README.md)
 
 **Trạng thái ngày 24/12/2026.** Tài liệu này tổng hợp đầy đủ 10 đầu ra `CV04` → `CV40` của Trưởng nhóm **T4-04**, nối liền mạch với sản phẩm đã nộp của `T4-01`, `T4-02`, bộ nghiên cứu song ngữ `vi`/`en` trong `Nghien-cuu/` và bản thiết kế kỹ thuật 14 chương. Các mốc `BG36`–`BG40` giữ trạng thái mở cho tới khi trình bày và nhận xác nhận từ Mentor.
 

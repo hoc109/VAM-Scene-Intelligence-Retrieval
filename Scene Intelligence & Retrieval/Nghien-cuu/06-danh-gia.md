@@ -18,6 +18,8 @@ Nếu có một phán xét unknown trong tập tham chiếu, ưu tiên hoãn c�
 
 **Đích ngày 10** là người khác áp dụng được cùng quy tắc, tính lại được ví dụ và chỉ ra lúc nào chưa thể báo điểm. Ngưỡng chất lượng PoC cần có dữ liệu phát triển và quyết định của nhóm cùng mentor. Không dùng kết quả trên hai mô tả tay làm mục tiêu chất lượng cho tuần 5–6.
 
+**Kiểm thứ tự trên đầu ra có cấu trúc.** [Bộ chấm RC5](../../poc/evaluation.py) chỉ nhận quan hệ bắt buộc khớp với hai sự kiện đúng. Một cặp có cả hai chiều hoặc nằm trong chu trình không được tính đúng. Cặp bị thiếu vẫn ở mẫu số DL20. Cặp trùng đúng chiều chỉ được tính một lần. Kết quả này tách khỏi điểm cho chất lượng câu tự nhiên.
+
 ## 1. Chuẩn bị đáp án và kiểm tra độ nhất quán
 
 1. **Ngày 3, BG12.** Khóa phiên bản nguồn, truy vấn và mô tả cùng trường `language` (`"vi"` hoặc `"en"`). Với cặp câu song ngữ tương đương ý nghĩa (`Q1` tiếng Việt và `Q1` tiếng Anh), đáp án tham chiếu ở mức sự kiện video (`qrels`) là bất biến theo ngôn ngữ. Khi đọc mô tả, kiểm kỹ chủ thể, từ phủ định và thứ tự hành động. Tạo hai [phiếu trống](../T4-04/phieu-cham/phieu-cham-trong-v0.1.md) cho T4-01 và T4-04. Mỗi người xem nguồn trước để ghi người, hành động, khoảng và mức chắc chắn. Sau đó mới đọc mô tả cần xét. Giữ riêng đáp án, cấu hình mô hình và bảng thứ hạng.

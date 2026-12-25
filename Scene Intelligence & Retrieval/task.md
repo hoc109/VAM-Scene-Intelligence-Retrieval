@@ -8,14 +8,25 @@ Google Sheets nội bộ **Nhóm 4 – Tiến độ 10 ngày đầu** · [Hồ s
 
 **Bắt đầu từ [kế hoạch nghiên cứu và sáu đầu ra](Nghien-cuu/README.md).** Mỗi người chọn ngày, mở [nguồn đọc theo vai trò](Nghien-cuu/05-bao-cao.md#ly-thuyet), bổ sung minh chứng vào tài liệu tương ứng rồi đối chiếu giờ bàn giao tại đây. Hai trang dùng chung mã CV và BG.
 
-## Một PoC độc lập, hai chức năng có thể trình diễn riêng
+## Một kiến trúc độc lập, hai PoC trình diễn riêng
+
+[Thiết kế 6 + 1](Team4_Research_and_Technical_Design.md#ch12) · [Lệnh kiểm tra trên CPU và báo cáo D3](../poc/README.md)
+
+| Tầng | Phụ trách | Bằng chứng cần bàn giao |
+| --- | --- | --- |
+| 01–02 · Nguồn và chuẩn hóa | T4-03, T4-01 rà | Quyền, khóa, đồng hồ, ánh xạ D1, mốc truy ngược |
+| 03 · Hiểu cảnh ngoại tuyến | T4-01, T4-02 thử encoder | Thứ tự sự kiện, bốn nhóm cảnh, mô tả PoC 1 và đề xuất riêng |
+| 04 · Lưu trữ | T4-03 | Bản kê phiên bản và tập tách theo cảnh gốc, metadata, chứng cứ và khóa vector khi bật encoder |
+| 05 · Truy xuất | T4-02, T4-01 kiểm diễn biến | PoC 2 trả đoạn, trạng thái từng điều kiện, điểm và lý do |
+| 06 · Đánh giá | T4-04 điều phối, T4-01 chấm độc lập, T4-02 lưu hạng, T4-03 khóa nguồn | D3 gồm bộ câu, phiếu riêng, kết quả thô, năm chỉ số, đối chứng và giới hạn |
+| 07 · Mở rộng sau dự án | T4-03, T4-04 | Mẫu bản kê, kiểm quyền và điều kiện tuyển dữ liệu. Huấn luyện và benchmark bên ngoài nằm ngoài phạm vi sáu tuần |
 
 Nhóm 4 tự chọn và đọc dữ liệu, mô tả cảnh, xây chỉ mục, tìm kiếm, xem lại kết quả và đánh giá. Mọi đầu vào, định dạng và mốc kiểm tra do bốn thành viên quản lý. Chỉ phần báo cáo cuối đợt hướng tới mentor.
 
 | Chức năng | Đầu vào và kết quả người dùng cần | Câu hỏi khi kiểm tra |
 | --- | --- | --- |
-| **Scene-to-Text** · Mô tả cảnh kiểu CoVLA | Từ video hoặc chuỗi ảnh, tạo mô tả tự nhiên và bản ghi có cấu trúc về bối cảnh, đối tượng, tương tác, diễn biến, hành vi xe Ego và khuyến nghị. | Mỗi nhận xét dựa vào đâu? Có bỏ sót sự kiện hay đảo thứ tự không? Có lẫn hành động quan sát được với khuyến nghị không? |
-| **Text-to-Scene** · Tìm cảnh bằng ngôn ngữ tự nhiên | Từ câu hỏi, trả về các đoạn phù hợp theo thứ hạng, có mã nguồn, khoảng thời gian, khung đại diện và lý do. Đưa cả tình huống hiếm, khó và nhiều tương tác vào bộ thử. | Có đúng hành động, đúng đối tượng và đúng lúc không? Có trả lặp một sự kiện hay bỏ sót cảnh phù hợp không? |
+| **PoC 1 · Scene-to-Text** · Mô tả cảnh kiểu CoVLA | Từ video hoặc chuỗi ảnh, tạo mô tả tự nhiên và bản ghi có cấu trúc về bối cảnh, đối tượng, tương tác, diễn biến, hành vi xe Ego và khuyến nghị. | Mỗi nhận xét dựa vào đâu? Có bỏ sót sự kiện hay đảo thứ tự không? Có lẫn hành động quan sát được với khuyến nghị không? |
+| **PoC 2 · Text-to-Scene** · Tìm cảnh bằng ngôn ngữ tự nhiên | Từ câu hỏi, trả về các đoạn phù hợp theo thứ hạng, có mã nguồn, khoảng thời gian, khung đại diện và lý do. Đưa cả tình huống hiếm, khó và nhiều tương tác vào bộ thử. | Có đúng hành động, đúng đối tượng và đúng lúc không? Có trả lặp một sự kiện hay bỏ sót cảnh phù hợp không? |
 
 **Mốc ngày 10** là bộ hồ sơ giúp nhóm bắt tay triển khai. Tuần 3–4 mới tập trung xây PoC chạy được và kiểm tra thủ công. Tuần 5–6 trình diễn tìm cảnh hiếm và mô tả kiểu CoVLA, đo hiệu quả trên tập đủ căn cứ. Trong 10 ngày đầu, một phép thử nhỏ giúp kiểm tra cách làm. Ghi rõ phần mới thiết kế, thử bằng tay hoặc đã chạy trên mô hình.
 
@@ -59,7 +70,7 @@ Các giờ giao nhận, 12 câu thử, ký hiệu A/B/D, phiên bản 0.1–0.2 
 
 <a id="ngay-1" name="ngay-1"></a>
 
-### Ngày 1 · Chốt đầu vào và đầu ra của một PoC độc lập
+### Ngày 1 · Chốt đầu vào và đầu ra của hai PoC trong Team 4
 
 **Tình huống mở đầu.** A có người bước từ mép đường lên vạch. B có người đứng cạnh vạch suốt đoạn. D mất dấu người sau giây đầu. Cùng giải thích điều quan sát được rồi thử đổi yêu cầu từ “đang qua đường” (Q1) sang “đứng cạnh vạch suốt đoạn” (Q4). Dùng [phiếu mẫu hai chiều](Ngay-01/Phieu-bai-toan.md).
 
@@ -279,7 +290,7 @@ Phiếu trên dùng ví dụ ba giây. Demo TF-IDF dùng bộ mẫu riêng có b
 | BG35 | Trước họp | T4-03 → T4-04 | Một người khác lần lại được ví dụ hai chiều bằng hướng dẫn, xác định bước đã chạy và bước mới thiết kế. |
 | BG36 | Khi báo cáo | T4-01 → Mentor | Tổng hợp nghiên cứu hiểu cảnh, nhãn sự kiện và mẫu mô tả kiểu CoVLA. Xác nhận đã nhận hồ sơ. |
 | BG37 | Khi báo cáo | T4-02 → Mentor | Kế hoạch dùng ba bộ dữ liệu, lựa chọn công cụ, lý do và giới hạn tài nguyên. Xác nhận đã nhận hồ sơ. |
-| BG38 | Khi báo cáo | T4-03 → Mentor | Kiến trúc một PoC với hai chức năng, ví dụ đầu vào, đầu ra và lộ trình triển khai. Xác nhận đã nhận hồ sơ. |
+| BG38 | Khi báo cáo | T4-03 → Mentor | Kiến trúc 6 + 1 với hai PoC, ví dụ đầu vào, đầu ra, đánh giá D3 và lộ trình triển khai. Xác nhận đã nhận hồ sơ. |
 | BG39 | Khi báo cáo | T4-04 → Mentor | Sổ rủi ro, phương án dự phòng, quyết định cần hỗ trợ và phân công tuần 3. Xác nhận đã nhận hồ sơ. |
 | BG40 | Khi báo cáo | T4-04 → Mentor | Bộ phân loại, bộ truy vấn, tiêu chí mô tả và tìm kiếm kèm ví dụ chấm. Xác nhận đã nhận hồ sơ. |
 

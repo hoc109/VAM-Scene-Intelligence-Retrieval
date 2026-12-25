@@ -1,7 +1,11 @@
 """Đọc bản ghi 0.4. Các kiểm tra liên kết ở đây bổ sung cho Draft 2020-12."""
 import json
+from functools import lru_cache
 from pathlib import Path
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, validators
+
+Strict = validators.extend(Draft202012Validator, type_checker=Draft202012Validator.TYPE_CHECKER.redefine(
+    "integer", lambda _, value: type(value) is int))
 
 TEAM = Path(__file__).resolve().parents[1]
 LAB = TEAM / "Nghien-cuu"
@@ -19,6 +23,13 @@ def read(path):
 
 def load(path):
     return json.loads(read(path))
+
+
+@lru_cache(maxsize=2)
+def validator_for(path=SCHEMA):
+    schema = load(path)
+    Draft202012Validator.check_schema(schema)
+    return Strict(schema)
 
 
 def dump(path, value):
@@ -69,17 +80,18 @@ def check_window(fact, lo, hi):
     require(first < last, "Biên đảo hoặc khoảng rỗng")
     spans = []
     for kind in ("observed_intervals", "gap_intervals"):
+        previous = lo
         for item in fact.get(kind, []):
             a, b = item["start_us"], item["end_us"]
-            require(lo <= a < b <= hi, "Khoảng con ngoài đoạn")
-            if kind == "observed_intervals":
-                require(first <= a < b <= last, "Quan sát ngoài sự kiện")
+            # Độ phủ theo dõi có thể dài hơn hành động (§9.1).
+            require(previous <= a < b <= hi, "Khoảng con đảo, chồng lấn hoặc ngoài đoạn")
+            previous = b
             spans.append((a, b))
     spans.sort()
     require(all(x[1] <= y[0] for x, y in zip(spans, spans[1:])), "Các khoảng chồng lấn")
 
 
-def check_scene(row):
+def check_scene(row, tracks=None):
     check_numbers(row)
     frames = row["frames"]
     idx = unique((f["frame_idx"] for f in frames), "Trùng chỉ số khung")
@@ -101,10 +113,11 @@ def check_scene(row):
     ids.add("ego")
     facts = [f for channel in CHANNELS for f in obs[channel]]
     ego = obs["ego"]
-    events = unique((f["event_id"] for f in facts + [ego]), "Trùng event_id")
+    unique((f["event_id"] for f in facts + [ego]), "Trùng event_id")
     kinds = {o["agent_id"]: o["label"] for o in objects if o["evidence_status"] == "supported"}
     vehicles = {"car", "truck", "bus", "motorcycle", "bicycle", "other_vehicle", "trailer"}
-    tracks = {}
+    tracks = {} if tracks is None else tracks
+    times = {f["frame_idx"]: f["timestamp_us"] for f in frames}
     for f in objects + facts + [ego]:
         require(set(f["provenance"]["frame_indices"]) <= idx, "Tham chiếu khung lạ")
         if f["evidence_status"] != "unknown":
@@ -123,11 +136,26 @@ def check_scene(row):
         for track in f["tracklet_ids"]:
             require(tracks.setdefault(track, actor) == actor, "Một tracklet có nhiều chủ thể")
         check_window(f, lo, hi)
-    if ego["ego_motion_available"]:
-        check_window(ego, lo, hi)
+        if f["evidence_status"] == "supported":
+            start = f["start_us"] if f["start_us"] is not None else lo
+            end = f["end_us"] if f["end_us"] is not None else hi
+            if "start_bounds_us" in f:
+                start = f["start_bounds_us"][0] + 1
+            if "end_bounds_us" in f:
+                end = f["end_bounds_us"][1]
+            require(any(max(start, obs["start_us"]) <= times[i] < min(end, obs["end_us"])
+                        for obs in f["observed_intervals"]
+                        for i in f["provenance"]["frame_indices"]),
+                    f"{f['event_id']}: thiếu khung chứng minh trong khoảng quan sát")
+    if ego["ego_motion_available"] and (ego["start_us"], ego["end_us"]) != (None, None):
+        a, b = ego["start_us"], ego["end_us"]
+        require(None not in (a, b) and lo <= a < b <= hi, "Khoảng Ego sai")
+        require(any(a <= times[i] < b for i in ego["provenance"]["frame_indices"]),
+                "Khung chứng minh Ego ngoài khoảng")
     advice = row["recommended_ego_action"]
     if advice:
-        require(set(advice["reason_event_ids"]) <= events, "Đề xuất sai mã sự kiện")
+        supported = {f["event_id"] for f in facts if f["evidence_status"] == "supported"}
+        require(set(advice["reason_event_ids"]) <= supported, "Đề xuất thiếu sự kiện đã xác nhận")
         require(advice["condition"] not in obs["observation_text"], "Lẫn đề xuất trong quan sát")
     tag = row["rare_tag"]
     if tag:
@@ -137,17 +165,19 @@ def check_scene(row):
 
 def validate(rows, schema=None):
     require(isinstance(rows, list) and rows, "Cần danh sách cảnh khác rỗng")
-    schema = load(SCHEMA) if schema is None else schema
-    Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(schema)
-    segments, frames, by_id = set(), {}, {}
+    if schema is None:
+        validator = validator_for()
+    else:
+        Draft202012Validator.check_schema(schema)
+        validator = Strict(schema)
+    segments, frames, by_id, tracks = set(), {}, {}, {}
     for i, row in enumerate(rows):
         err = next(validator.iter_errors(row), None)
         if err:
             raise ValueError(f"[{i}] {err.json_path}: {err.message[:180]}")
         try:
-            check_scene(row)
             stream = tuple(row[k] for k in ("dataset_id", "dataset_version", "scene_id", "sensor_id"))
+            check_scene(row, tracks.setdefault(stream, {}))
             key = stream + (row["segment_id"],)
             require(key not in segments, "Trùng khóa đoạn")
             segments.add(key)
@@ -178,13 +208,40 @@ def new_scene(dataset, version, scene, sensor, segment, frames, caption, end=Non
 
 def migrate_example(old):
     """Chiếu mẫu A/B cũ sang 0.4. Giữ phiếu gốc cho claims, quan hệ và đề xuất tự do."""
-    Draft202012Validator(load(LAB / "scene-legacy.schema.json")).validate(old)
+    error = next(validator_for(LAB / "scene-legacy.schema.json").iter_errors(old), None)
+    if error:
+        raise ValueError(f"{error.json_path}: {error.message}")
     require(old["dataset_id"] == "t4-worksheet" and old["is_synthetic"] and
             old["scene_id"] in ("SIM-A", "SIM-B") and not old["gaps"] and
             old["ego_observed"]["status"] == "unknown", "Chỉ hỗ trợ phiếu minh họa A/B")
+    if old["schema_version"] == "0.2":
+        require(old["dataset_version"] == "demo-day1" and old["sensor_id"] == "CAM_FRONT_DEMO"
+                and (old["start_us"], old["end_us"]) == (0, 3000000)
+                and old["scene_id"] == "SIM-" + old["segment_id"], "Sai phạm vi A/B")
+        entities = {e["entity_id"]: e["kind"] for e in old["entities"]}
+        people = [key for key, kind in entities.items() if kind == "pedestrian"]
+        require(len(entities) == len(old["entities"]) and len(people) == len(old["controls"]) == 1,
+                "Cần đúng một người và một vạch")
+        control = old["controls"][0]
+        z = control["entity_id"]
+        require(entities.get(z) == "crosswalk" and control["status"] == "observed",
+                "Thiếu bằng chứng vạch")
+        for e in old["events"]:
+            require(e["subject_id"] == people[0] and
+                    e["relations"] == [{"role": "crosswalk", "entity_id": z}], "Sai vai người hoặc vạch")
+        claims = old["extensions"]["claims"]
+        require(old["caption"] == " ".join(c["text"] for c in claims), "Mô tả lệch mệnh đề")
+    else:
+        claims = []
     frames = [dict(frame_idx=i, timestamp_us=e["timestamp_us"], frame_id=e["source_ref"])
               for i, e in enumerate(old["evidence"])]
     mapping = {e["evidence_id"]: i for i, e in enumerate(old["evidence"])}
+
+    require(len(mapping) == len(frames) and
+            old["representative_frame_id"] in {f["frame_id"] for f in frames}, "Sai khóa khung")
+    for item in old["entities"] + old["events"] + old["controls"] + claims:
+        require(item.get("evidence_ids") and set(item["evidence_ids"]) <= mapping.keys(),
+                "Thiếu mốc chứng minh")
 
     def proof(e):
         return dict(source_type="rule", ref=old["scene_id"] + "/" + old["schema_version"],

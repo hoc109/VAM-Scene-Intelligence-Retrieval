@@ -47,7 +47,7 @@ Một kỹ sư tìm “người đang qua đường trên vạch”. Để chọ
 
 ## 2. So sánh đúng chức năng
 
-**Phần viết của T4-01 và T4-02.** [So sánh ảnh, video, VLM và VLA](../T4-01.md#cv09) · [Mã hóa ảnh–chữ và lấy mẫu](../T4-02.md#cv06) · [Mô hình video và giới hạn máy](../T4-02.md#cv18) · [Ma trận ba nguồn](../T4-02.md#cv22). Chưa có clip thật được kiểm trên ba nguồn.
+**Phần viết của T4-01 và T4-02.** [So sánh ảnh, video, VLM và VLA](../T4-01.md#cv09) · [Mã hóa ảnh–chữ và lấy mẫu](../T4-02.md#cv06) · [Mô hình video và giới hạn máy](../T4-02.md#cv18) · [Ma trận ba nguồn](../T4-02.md#cv22). T4-03 đã kiểm tra [15 mẫu trên máy cá nhân](../T4-03.md#cv07). Chưa có điểm mô hình trên các mẫu này.
 
 **T4-02** tổng hợp bảng công cụ cho BG16 và BG37. **T4-01** chịu trách nhiệm giả thuyết về mô tả, **T4-03** chịu trách nhiệm phần lưu trữ. So sánh trong từng nhóm chức năng. Không xếp hạng chung một mô hình sinh văn bản với một bộ mã hóa ảnh.
 
@@ -124,7 +124,7 @@ Dùng các mục trên làm phần khảo sát, đính kèm năm tài liệu chu
 | --- | --- | --- | --- |
 | BG36 | T4-01 | Từ [taxonomy](01-taxonomy.md) và [nhãn](03-nhan-su-kien.md) tới [mô tả](02-schema.md). Điều gì buộc phải xem nhiều khung? | [Mẫu đã rà, nhật ký và lời trình bày](../T4-01.md#cv37). Còn cần đối chiếu độc lập. |
 | BG37 | T4-02 | Bảng mô hình và ba nguồn do T4-03 kiểm tra. Chọn một cách mô tả và hai cách tìm để đối chiếu. | [Ma trận, phiên bản, điều kiện đổi hướng và lời trình bày](../T4-02.md#cv38). Đã đọc mẫu trên máy cá nhân, cần xác nhận phạm vi dùng chung. |
-| BG38 | T4-03 | Đọc nguồn → tạo mô tả → lập chỉ mục → truy vấn → trả đoạn, thời gian, lý do. Chỉ rõ phần mới thiết kế. | [Kịch bản đã chạy cục bộ](../T4-03.md#cv39). Đã đối chiếu hợp lệ, rỗng, sai mã và đổi camera. |
+| BG38 | T4-03 | Đọc nguồn → tạo mô tả → lập chỉ mục → truy vấn → trả đoạn, thời gian, lý do. Chỉ rõ phần mới thiết kế. | [Kịch bản đã chạy cục bộ](../T4-03.md#cv39). Đã đối chiếu hợp lệ, rỗng, sai mã và đổi camera. Chờ xác nhận người chạy lại. |
 | BG39 | T4-04 | [Rủi ro](../T4-04.md#rui-ro), giới hạn mẫu và đề nghị mentor xác nhận. | [Sổ rủi ro P1-01..P1-03 & 6 câu hỏi Mentor](../T4-04/ho-so-T4-04.md#cv36). Chờ phản hồi tại buổi báo cáo. |
 | BG40 | T4-04 | [Truy vấn](04-truy-van.md), [tiêu chí đánh giá](06-danh-gia.md) và quyết định cho tuần 3. | [Phiếu CV16](../T4-04/phieu-CV16.md), [biên bản BG14/CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md), [script kiểm tra](../T4-04/check_integrity_and_metrics.py). |
 
@@ -136,6 +136,6 @@ Dùng các mục trên làm phần khảo sát, đính kèm năm tài liệu chu
 | 6 · T4-02 | Cùng caption, hai bộ mã hóa văn bản, K = 1 và 2. | [Cấu hình CV26](../T4-02/protocol.json), phát triển. | Ảnh–chữ và xuyên ngữ `vi ↔ en` thử riêng khi mở mẫu thật. | **T4-04 đã duyệt cấu hình `dev`** · [CV24](../T4-04/ho-so-T4-04.md#cv24) |
 | 8 · T4-01 và T4-02 | Giữ TF-IDF làm mốc. MiniLM xếp A trên B cho Q4. | [Rà câu](../T4-01.md#cv29) · [điểm thô](../T4-02/ranks.json), đã chạy trên kịch bản. | Lỗi `E-XepHang` do dense vector mù lượng từ *"suốt ba giây"*; cần cổng hậu kiểm độ phủ E01. | **T4-04 đã phân tích lỗi** · [CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md) |
 | 8 · T4-03 | Dùng bản kê và mở cục bộ, từ chối mã sai. | [BG26 và BG28](../T4-03.md#cv31), 3.398 khóa và 7 bộ lọc | Chưa chấm truy vấn ngữ nghĩa trên dữ liệu thật. | T4-04 rà BG35 trước khi trình mentor |
-| 9–10 · T4-04 | Khóa quy tắc `DL20`, mở song ngữ `vi`/`en`, tách `REG-01`/dev khỏi eval và lập cổng kiểm toàn vẹn tự động. | [Hồ sơ T4-04](../T4-04/ho-so-T4-04.md) · [Script tự kiểm](../T4-04/check_integrity_and_metrics.py), đã vượt test 0.1 & 0.2. | Chưa đặt ngưỡng nghiệm thu số học khi chưa có mẫu thật; hẹn sau lượt đối chứng đầu tuần 3. | Nhóm 4 & Mentor, BG39–BG40 |
+| 9–10 · T4-04 | Khóa quy tắc `DL20`, mở song ngữ `vi`/`en`, tách `REG-01`/dev khỏi eval và lập cổng kiểm toàn vẹn tự động. | [Hồ sơ T4-04](../T4-04/ho-so-T4-04.md) · [Script tự kiểm](../T4-04/check_integrity_and_metrics.py), đã vượt test 0.1 & 0.2. | Chưa đặt ngưỡng nghiệm thu số học khi chưa có đáp án độc lập. Hẹn sau lượt đối chứng đầu tuần 3. | Nhóm 4 & Mentor, BG39–BG40 |
 
 **Dàn ý tóm tắt một trang.** Nêu người dùng và hai chức năng. Chọn một cảnh đi từ bằng chứng đến kết quả. Viết ba kết luận có nguồn, một lựa chọn kèm lý do, lỗi quan trọng nhất, điều chưa đo được và quyết định cần mentor hỗ trợ. Chốt việc đầu tuần 3 bằng tên người, đầu vào, minh chứng và giờ xem lại.

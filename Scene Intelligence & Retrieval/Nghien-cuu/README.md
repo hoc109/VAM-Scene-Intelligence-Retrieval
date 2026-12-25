@@ -10,13 +10,19 @@
 
 **Đến ngày cần làm** · [1 · Phạm vi](#ngay-1) · [2 · Phân loại](#ngay-2) · [3 · Cấu trúc](#ngay-3) · [4 · Chấm thử](#ngay-4) · [5 · Độ phủ](#ngay-5) · [6 · Chọn cách thử](#ngay-6) · [7 · Quy tắc](#ngay-7) · [8 · Truy lỗi](#ngay-8) · [9 · Kiểm lại](#ngay-9) · [10 · Báo cáo](#ngay-10)
 
+## Kiến trúc áp dụng
+
+[Ba câu hỏi nghiên cứu](../Team4_Research_and_Technical_Design.md#rq) · [Thử CLIP, SmolVLM và bật/tắt kiểm chứng](07-thuc-nghiem.md) · [Giới hạn kết luận](../Team4_Research_and_Technical_Design.md#ablation)
+
+[Sơ đồ chuẩn](../Team4_Research_and_Technical_Design.md#ch12) nối ba nguồn → chuẩn hóa D1 → hiểu cảnh ngoại tuyến → lưu trữ → truy xuất → [đánh giá D3](../../poc/README.md). Tầng 07 dành cho sử dụng kết quả sau dự án. PoC 1 **Scene-to-Text** tạo mô tả có nguồn. PoC 2 **Text-to-Scene** tìm và kiểm chứng từng ứng viên trước khi lấy K. [Bản chuyển D1](02-schema.md#d1) giải thích trường nào có thể chuyển từ bài tập 0.2. [CLI](../T4-03.md#cv39) chạy trên mẫu giả lập và giữ đánh giá tách khỏi chỉ mục.
+
 ## Minh chứng của các thành viên
 
 | Hồ sơ 10 ngày | Mở nhanh khi rà | Còn cần xác nhận |
 | --- | --- | --- |
 | [T4-01 · CV01–CV37 theo vai trò](../T4-01.md) | [Phiếu thử 0.1](../T4-01/phieu-CV13.md) · [Hai bản ghi 0.2 (`vi`)](mau/canh-0.2.json) · [Chấm lại](../T4-01.md#cv33) | Chấm mù trên cảnh thật chưa công khai đáp án và xác nhận BG36 |
 | [T4-02 · CV02–CV38 theo vai trò](../T4-02.md) | [12 câu](../T4-02.md#cv10) · [Ma trận nguồn](../T4-02.md#cv22) · [Hạng TF-IDF và MiniLM](../T4-02.md#cv30) · [Tái hiện](../T4-02.md#chay) | Quyền từng nguồn, quỹ GPU cho `Qwen4` và xác nhận BG37 |
-| [T4-03 · CV03–CV39](../T4-03.md) | [15 mẫu](../T4-03.md#cv07) · [Ánh xạ](../T4-03.md#cv19) · [Phát lại](../T4-03.md#cv31) | Bàn giao bản tổng hợp, rà BG35 và trình BG38 |
+| [T4-03 · CV03–CV39](../T4-03.md) | [15 mẫu](../T4-03.md#cv07) · [Ánh xạ](../T4-03.md#cv19) · [Phát lại](../T4-03.md#cv31) · [Chạy PoC](../T4-03.md#cv39) | Bàn giao bản tổng hợp, rà BG35 và trình BG38 |
 | [T4-04 · CV04–CV40 theo vai trò](../T4-04/ho-so-T4-04.md) | [Phiếu số 2 · CV16](../T4-04/phieu-CV16.md) · [Biên bản BG14 & CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md) · [Phiếu trống](../T4-04/phieu-cham/phieu-cham-trong-v0.1.md) · [Script kiểm tra](../T4-04/check_integrity_and_metrics.py) | Rà hồ sơ T4-03, phản hồi 6 câu hỏi gửi Mentor và xác nhận BG39–BG40 |
 
 Các hồ sơ trên dùng chung kịch bản giả lập ba giây (hỗ trợ đối xứng cả `vi` và `en`). Đã kiểm cấu trúc và khả năng truy ngược trên 15 mẫu thật. Chưa chấm chất lượng mô hình trên lô này. Phiếu thử và lịch BG không thay cho xác nhận của người nhận.

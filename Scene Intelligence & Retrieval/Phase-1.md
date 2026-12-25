@@ -1,6 +1,6 @@
 # Phase 1 · Hồ sơ nghiên cứu và đối chiếu 10 ngày
 
-**Quyết định đề xuất** — Bắt đầu tuần 3 bằng một PoC chạy trên CPU. Tạo mô tả từ quan sát có nguồn, dùng TF-IDF làm đối chứng, so với MiniLM trên cùng văn bản. Kiểm điều kiện thời gian và nguồn tín hiệu trước khi trả kết quả. Chỉ thử mô hình video sau khi biết tài nguyên và phạm vi sử dụng.
+**Quyết định đề xuất** — Bắt đầu tuần 3 với [hai PoC dùng chung dữ liệu trên CPU](../poc/README.md). Tạo mô tả từ quan sát có nguồn, dùng TF-IDF làm đối chứng, so với MiniLM trên cùng văn bản. Kiểm điều kiện thời gian và nguồn tín hiệu trước khi trả kết quả. Chỉ thử mô hình video sau khi biết tài nguyên và phạm vi sử dụng.
 
 [40 công việc](#cv) · [40 mốc bàn giao](#bg) · [Trình mentor](#mentor) · [Hướng dẫn kiểm dữ liệu](T4-03.md) · [Lịch gốc](task.md)
 
@@ -26,7 +26,7 @@
 | 5. Lưu cấu trúc nào? | So trực tiếp 5 khối JSON Chương 9, 3 cảnh, 1 nguồn tốc độ, các ca sai kiểu và khóa đa camera | Đã kiểm schema và tầng đọc |
 | 6. Tìm được gì? | [Phép thử](T4-03/evidence.py) cho thứ tự D05/D06, D08, D09/D10, D12, D13, E19, Q11 và REG-01 | Đã chạy trên ý định có cấu trúc. Chưa đo hiểu câu tự do |
 | 7. Đánh giá thế nào? | Precision@3 = 2/3, Recall@3 = 2/4, đúng 4/5, đủ 2/3, nhất quán 2/4 trong ví dụ §11.3. Q9 khác Q12 | Kiểm công thức với dữ liệu minh họa |
-| 8. Bắt đầu tuần 3 ra sao? | Kiểm bản sao sạch main tại 6d31ebe bằng Python 3.10.22, jsonschema 4.26.0, D10 đạt 3/3. Lệnh cho bản làm việc ở dưới | Cần tái hiện lại khi có mã commit bàn giao mới |
+| 8. Bắt đầu tuần 3 ra sao? | Chạy [hai PoC và bộ kiểm tra tích hợp](#rc5) trên CPU. D10 dùng ba trường hợp tốc độ | Người thứ hai xác nhận môi trường và BG35/BG38 |
 
 **Ranh giới đánh giá.** Lần kiểm kỹ thuật không xác nhận thay người nhận. Kết quả trên 15 mẫu đến từ phép đọc, ghép khóa và lọc metadata. Chưa có điểm chất lượng mô hình hoặc độ đồng thuận mù trên cảnh thật.
 
@@ -148,9 +148,9 @@
 
 Ngày 11, T4-03 nạp ba cảnh công khai và kiểm khóa. T4-01 mô tả S-C kèm mốc. T4-02 trả về S-R cho D08 và lý do từ chối D09. T4-04 khóa phiếu và rà tách tập. Ngày 12, ghép hai luồng thành CLI, đổi kênh tốc độ để chạy lại D10, kiểm đường dẫn phát lại, ghi độ trễ, sai khác và giới hạn. Chỉ đưa nguồn thật vào môi trường đã được phép.
 
-## Biên bản chạy lại trên bản làm việc
+## Biên bản trước khi tích hợp RC5
 
-Đã tạo thư mục thử tạm từ các tệp Git theo dõi và tệp mới không bị bỏ qua. Không sao chép thư mục data. Từ bản sao này đã chạy lại các lệnh kiểm chứng bằng Python 3.12. Đây là phép kiểm việc đóng gói trước khi tạo commit mới.
+Đã tạo thư mục thử tạm từ các tệp Git theo dõi và tệp mới không bị bỏ qua. Không sao chép thư mục data. Từ bản sao này đã chạy lại các lệnh kiểm chứng bằng Python 3.12. Đây là phép kiểm đóng gói ở mốc `0b1b15a`.
 
 | Phép kiểm | Kết quả | Điều xác nhận được |
 |---|---|---|
@@ -163,17 +163,32 @@ Ngày 11, T4-03 nạp ba cảnh công khai và kiểm khóa. T4-01 mô tả S-C 
 
 Q11 trong [bộ kiểm](T4-03/test_phase1.py) dùng một cảnh giả lập. Khi E10 đổi sang một vật khác, hai khoảng chồng nhau hoặc thiếu mã vật, hệ thống không trả kết quả dương. Ca này kiểm quan hệ giữa các vai, chưa thay cho nhãn trên dữ liệu thật.
 
+<a id="rc5"></a>
+
+## Tích hợp với RC5 · 25/12/2026
+
+[Chạy hai PoC](../poc/README.md) · [10 phép thử tích hợp](../tests/test_phase1_integration.py) · [Thực nghiệm trên ảnh giả lập](Nghien-cuu/07-thuc-nghiem.md)
+
+| Phạm vi | Kết quả đối chiếu |
+|---|---|
+| Mã công khai | 40 ca RC5, 10 ca tích hợp, 9 ca T4-02 và 15 ca T4-03. Bật DuckDB để chạy cả ca Parquet. Kiểm riêng lệnh tự kiểm T4-04 và ba biến thể D10 ở §13.1. |
+| Quy tắc chấm | Q9 thiếu bằng chứng nên hoãn chấm. Q12 chỉ công nhận kết quả rỗng khi đã chấm đủ. Hai chiều đối lập của cùng quan hệ không thể đồng thời đúng. |
+| Tập giả lập | 11 câu có đáp án và 2 ca đối chứng. Recall@3 đạt 11/11, Precision@3 trung bình 0,394. Ẩn tốc độ làm Recall@3 giảm còn 10/11. Chưa có phiếu chấm độc lập. |
+| Lô riêng | 258 bản ghi qua cùng bộ kiểm, tra lại được 10 đoạn và 248 ảnh đơn. Phần văn bản hiển thị là tóm tắt bằng quy tắc, không dùng để tính điểm mô hình. D05, D09, D10 và Q4 đều thiếu bằng chứng trên lô này. |
+
 ## Chạy lại phần công khai
 
 Từ gốc repo, dùng PowerShell và uv. Các lệnh dưới đây không đòi quyền đọc dữ liệu gốc. Xem thêm [cách chạy kiểm 15 mẫu riêng](T4-03.md).
 
 ```powershell
 $team = 'Scene Intelligence & Retrieval'
-$deps = @('--isolated','--python','3.12','--with','scikit-learn==1.7.2','--with','numpy==2.2.6','--with','jsonschema==4.26.0')
+$deps = @('--isolated','--python','3.10','--with','scikit-learn==1.7.2','--with','numpy==2.2.6','--with','jsonschema==4.26.0','--with','duckdb==1.4.3')
+uv run @deps python -B -X utf8 -m unittest discover -s tests -v
+uv run @deps python -B -X utf8 -m poc evaluate --top-k 3
 uv run @deps python -B -X utf8 -m unittest discover -s "$team/T4-02" -v
 uv run @deps python -B -X utf8 "$team/T4-03/test_phase1.py" -v
 uv run @deps python -B -X utf8 "$team/T4-04/check_integrity_and_metrics.py" self-test
 uv run @deps python -B -X utf8 "$team/T4-04/check_integrity_and_metrics.py" validate-scenes "$team/Nghien-cuu/mau/canh-0.4.json"
 ```
 
-Kỳ vọng 9 bài kiểm tra xếp hạng và dữ liệu, 15 bài kiểm tra Phase 1, bộ tự kiểm tương thích cũ và 3 bản ghi 0.4 hợp lệ. Khi thay schema, sửa tệp chuẩn rồi đồng bộ Chương 9. Phép thử đầu tiên đối chiếu nội dung JSON thực tế giữa hai nơi.
+Kỳ vọng tổng cộng 74 bài kiểm tra tự động, bộ tự kiểm tương thích cũ và 3 bản ghi 0.4 hợp lệ. Khi thay schema, sửa tệp chuẩn rồi đồng bộ Chương 9. Phép thử đầu tiên đối chiếu nội dung JSON thực tế giữa hai nơi.

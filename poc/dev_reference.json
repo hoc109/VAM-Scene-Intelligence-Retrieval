@@ -1,0 +1,50 @@
+{
+  "version": "chapter9-dev-0.4.1",
+  "queries": {
+    "D01": [["S-N", "p1", ["z1"]], ["S-R", "p1", ["z1"]], ["S-C", "p1", ["z1"]]],
+    "D02": [["S-C", "c1", []]],
+    "D03": [["S-C", "m1", []]],
+    "D04": [["rain", null, ["rain1"]]],
+    "D05": [["S-N", "p1", ["n1", "n2"]]],
+    "D06": [["reverse", "p1", ["n1", "n2"]]],
+    "D07": [["S-C", "m1", ["i1"]]],
+    "D08": [["S-R", "p1", ["r1", "r2"]]],
+    "D10": [["S-C", "p1", ["c02"]]],
+    "D11": [["S-R", null, []]],
+    "D13": [["red-moto", "m1", ["light1"]]]
+  },
+  "controls": {"D09": "insufficient_evidence", "D12": "clarification_needed"},
+  "scenes": {
+    "S-N": {
+      "facts": {
+        "n1": ["standing_by_crosswalk", "p1", null, 0, 2000000],
+        "n2": ["crossing_on_crosswalk", "p1", null, 2000000, 4000000],
+        "z1": ["crosswalk", null, null, 0, 4000000]
+      },
+      "required": ["n1", "n2"],
+      "before": [["n1", "n2"]]
+    },
+    "S-R": {
+      "facts": {
+        "r1": ["emerge_from_occlusion", "p1", null, 1000000, 2000000],
+        "r2": ["crossing_on_crosswalk", "p1", null, 2000000, 4000000],
+        "z1": ["crosswalk", null, null, 0, 4000000]
+      },
+      "required": ["r1", "r2"],
+      "before": [["r1", "r2"]]
+    },
+    "S-C": {
+      "facts": {
+        "c01": ["cut_in", "m1", null, 0, 2000000],
+        "c02": ["crossing_on_crosswalk", "p1", null, 2000000, 4000000],
+        "c03": ["stop", "c1", null, 3000000, 4000000],
+        "i1": ["cuts_in_front_of", "m1", "ego", 0, 2000000],
+        "i2": ["stops_near_pedestrian", "c1", "p1", 3000000, 4000000],
+        "z1": ["crosswalk", null, null, 0, 4000000],
+        "g1": ["decelerating", "ego", null, 2000000, 4000000]
+      },
+      "required": ["c01", "c02", "c03", "i1", "i2"],
+      "before": []
+    }
+  }
+}
