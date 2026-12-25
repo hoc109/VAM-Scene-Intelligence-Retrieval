@@ -1,5 +1,9 @@
 # Scene Intelligence & Retrieval
 
+[**Hồ sơ Phase 1 và 40 CV / 40 BG**](Scene%20Intelligence%20%26%20Retrieval/Phase-1.md) · [Nghiên cứu 15 mẫu](Scene%20Intelligence%20%26%20Retrieval/T4-03.md) · [Schema 0.4](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/scene.schema.json)
+
+Đã kiểm 15 mẫu trên máy có quyền và đối chiếu 3.398 khóa ảnh hoặc mốc phát lại. Dữ liệu gốc cùng các tệp phân tích chi tiết chỉ nằm trong `data/` do Git bỏ qua. Trên máy có mẫu, mở `data/phase1/index.html`. Trên bản sao công khai, dùng ba cảnh giả lập và lệnh ở cuối hồ sơ Phase 1.
+
 Nhóm 4 phát triển một PoC giúp kỹ sư mô tả cảnh giao thông và tìm lại đúng đoạn video bằng câu hỏi tự nhiên. Hệ thống hỗ trợ cả **tiếng Việt (`vi`) và tiếng Anh (`en`)** cho mô tả cảnh và câu truy vấn trên **BDD100K, CoVLA và Waymo E2E**.
 
 - **Scene-to-Text** tạo mô tả kiểu CoVLA có đối tượng, tương tác, diễn biến và bằng chứng theo thời gian. Nhóm ghi riêng hành vi quan sát được của xe Ego và hành động đề xuất.
@@ -9,7 +13,7 @@ Nhóm 4 phát triển một PoC giúp kỹ sư mô tả cảnh giao thông và t
 
 ## Trọng tâm hai tuần đầu
 
-Tuần 1, nhóm [đối chiếu từng bộ dữ liệu với các truy vấn](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/README.md#ba-nguon), thống nhất cách mô tả cảnh và chấm thử độc lập. Tuần 2, nhóm so sánh phương pháp, kiểm tra tiêu chí và chuẩn bị phương án triển khai. Sáu tài liệu dưới đây là bản nháp để từng người bổ sung minh chứng.
+Tuần 1, nhóm [đối chiếu từng bộ dữ liệu với các truy vấn](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/README.md#ba-nguon), thống nhất cách mô tả cảnh và chấm thử độc lập. Tuần 2, nhóm so sánh phương pháp, kiểm tra tiêu chí và chuẩn bị phương án triển khai. Sáu tài liệu dưới đây đi kèm hồ sơ kiểm chứng và các quyết định còn mở.
 
 | Câu hỏi nghiên cứu | Tài liệu để làm việc |
 | --- | --- |
@@ -51,7 +55,7 @@ Nhóm thống nhất cách nhận diện đoạn video và cách kiểm chứng 
 | Thêm loại tình huống | Bổ sung định nghĩa nhãn, ví dụ đúng, phản ví dụ và câu hỏi vào bộ thử có phiên bản. Giữ các mẫu cũ để kiểm tra lại. |
 | Đổi mô hình mô tả, cách xếp hạng hoặc chỉ mục | Giữ cách truy về đoạn gốc và mốc bằng chứng. So sánh từng thay đổi trên cùng bộ thử, ghi phiên bản và cấu hình. Khi đổi mô hình embedding, mã hóa lại dữ liệu và truy vấn bằng bộ mã hóa tương thích. |
 
-TF-IDF là mốc so sánh ban đầu. Nhóm sẽ [chọn phương pháp](Scene%20Intelligence%20%26%20Retrieval/task.md#ngay-6) sau khi khảo sát và [kiểm tra thiết kế](Scene%20Intelligence%20%26%20Retrieval/task.md#ngay-7) trước khi triển khai.
+TF-IDF là mốc so sánh ban đầu. Đã so sánh với MiniLM trên hai mô tả giả lập. Dữ liệu thật mới được kiểm nguồn và truy ngược.
 
 ## Phân công
 
@@ -59,7 +63,7 @@ TF-IDF là mốc so sánh ban đầu. Nhóm sẽ [chọn phương pháp](Scene%2
 | --- | --- | --- |
 | T4-01 | Hiểu cảnh, theo dõi đối tượng và mô tả sự kiện | [Phác thảo A/B](Scene%20Intelligence%20%26%20Retrieval/T4-01/Day01/README.md) |
 | T4-02 | Truy vấn, biểu diễn đa phương thức và xếp hạng | [Phân tích truy vấn](Scene%20Intelligence%20%26%20Retrieval/T4-02/Day01/README.md) |
-| T4-03 | Dữ liệu, chỉ mục, bộ lọc và cách mở lại đoạn | [Bản kê mẫu](Scene%20Intelligence%20%26%20Retrieval/samples/day01/segments.json) |
+| T4-03 | Dữ liệu, chỉ mục, bộ lọc và cách mở lại đoạn | [Hồ sơ 15 mẫu](Scene%20Intelligence%20%26%20Retrieval/T4-03.md) |
 | T4-04 · Lead | Phân loại, đáp án tham chiếu, đánh giá và điều phối | [Lịch trưởng nhóm](Scene%20Intelligence%20%26%20Retrieval/T4-04.md#lich-lam-viec) |
 
 Nhóm cập nhật tiến độ trên Google Sheets nội bộ theo mã công việc **CV** và mốc bàn giao **BG**. Mẫu Excel trong repo dùng độc lập khi làm việc ngoại tuyến.

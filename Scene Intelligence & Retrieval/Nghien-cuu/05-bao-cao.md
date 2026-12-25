@@ -1,5 +1,17 @@
 # 05 · Báo cáo nghiên cứu và đề xuất thử nghiệm
 
+## Tóm tắt trình mentor
+
+**Câu hỏi quyết định** — Khi kỹ sư tìm một hành động, nhóm phải trả đúng chủ thể và mở lại được bằng chứng tại mốc đã nêu. Cặp A/B cho thấy một ảnh đầu giống nhau có thể dẫn đến kết luận khác nhau. Chỉ một từ trùng hoặc một mệnh đề phủ định cũng có thể đổi thứ hạng.
+
+1. **Ưu tiên bằng chứng theo thời gian.** 1.415 trong 1.996 hộp BDD100K mang cờ bị che. Dùng ID và khoảng quan sát, kiểm riêng khoảng mất dấu trước khi suy diễn “suốt đoạn”.
+2. **Phân biệt chú thích nguồn và tín hiệu đo.** Có 3.000 cặp khung và mô tả CoVLA. Một thay đổi trong lời mô tả chưa xác nhận đèn đổi pha hay Ego giảm tốc. Cần tín hiệu được căn đồng hồ cho Q9.
+3. **Tách ảnh đơn và đoạn liên tục.** 31 bản ghi Waymo có tám góc mỗi mốc nhưng timestamp đều bằng 0. Ghi snapshot và truy ngược đến camera, không suy thời lượng. [Sổ kiểm tra 15 mẫu](../T4-03.md).
+
+**Hướng tuần 3.** Tạo mô tả dựa vào quan sát đã kiểm, dùng TF-IDF làm đối chứng CPU, thử MiniLM trên cùng dữ liệu và kiểm tra điều kiện sự kiện sau truy xuất. Trên hai câu A/B, TF-IDF đúng hạng đầu 2/2, MiniLM đúng 1/2 theo bảng đã lưu. Mẫu nhỏ chưa cho phép so sánh chất lượng tổng quát. Nếu được cấp GPU và phạm vi sử dụng phù hợp, thử thêm mô hình video với cùng nguyên tắc kiểm chứng.
+
+**Đề nghị quyết định.** Xác nhận môi trường được phép dùng cho cả nhóm, nguồn tín hiệu bổ sung, nhóm cảnh ưu tiên và cách duyệt khuyến nghị Ego. Giữ số liệu minh họa tách khỏi báo cáo trên tập đánh giá. [Bảng đối chiếu và phần trình bày](../Phase-1.md#mentor).
+
 [Điều phối 10 ngày](README.md) · [Lý thuyết](#ly-thuyet) · [Mô hình](#mo-hinh) · [Dữ liệu](#du-lieu) · [So sánh](#so-sanh) · [Tổng hợp](#tong-hop)
 
 **Bản làm việc để bốn thành viên cùng hoàn thiện.** Các nhận định về công bố bên dưới dựa vào tài liệu của tác giả. Các phép thử và thứ tự triển khai là đề xuất. Chưa có nhận định về độ chính xác trên video thực tế của nhóm.
@@ -81,9 +93,9 @@ Một kỹ sư tìm “người đang qua đường trên vạch”. Để chọ
 
 | Nguồn | Phiên bản, gói, tập con và phạm vi được dùng | Mã cảnh, camera, gốc thời gian, tần số, đơn vị | Trường đã thấy, thiếu, suy ra, chưa xác minh | Người kiểm tra, minh chứng, ngày xem lại |
 | --- | --- | --- | --- | --- |
-| BDD100K | Chờ xác nhận | | | T4-03 · ngày 2 và 6 |
-| CoVLA | Chờ xác nhận | | | T4-03 · ngày 2 và 6 |
-| Waymo E2E | Chờ xác nhận | | | T4-03 · ngày 2 và 6 |
+| BDD100K | MOT val, bản sao 3ecc542, 5 đoạn cá nhân | videoName, front, frameIndex × 200.000 µs | 150 ảnh, 1.996 hộp. Còn thiếu ngữ nghĩa của làn và vạch. | [T4-03](../T4-03.md#cv07), rà quyền dùng chung trước tuần 3 |
+| CoVLA | 0a6d39e, 5 video cá nhân | video_id, front, khung i × 50.000 µs | 3.000 cặp khung và caption. Chưa có tín hiệu xe độc lập. | [T4-03](../T4-03.md#cv11), rà quyền và đồng hồ khi thêm nguồn |
+| Waymo E2E | camera v1.0.0 val, 5 chuỗi cá nhân | 31 bản ghi × 8 góc, thời gian chưa biết | 248 ảnh, lịch sử 4 Hz. Không ghép liên tục bằng hậu tố. | [T4-03](../T4-03.md#cv19), cần nguồn thời gian trước khi gán diễn biến |
 
 Nếu được phép mở một mẫu, lấy hai mốc liên tiếp, kiểm tra khóa, đổi về thời gian tương đối, mở lại đoạn và ghi một trường có thể dùng ngay cùng một trường còn thiếu. Nếu chưa được cấp mẫu, ghi cách kiểm tra dự kiến và dùng [A/B giả lập](mau/canh.json) để duyệt cấu trúc. Giữ dữ liệu, đường dẫn nội bộ và quyền truy cập trong nơi nhóm được phép sử dụng.
 
@@ -111,8 +123,8 @@ Dùng các mục trên làm phần khảo sát, đính kèm năm tài liệu chu
 | Mốc | Người trình bày | Nội dung cần điền trước ngày 10 | Minh chứng còn phải bổ sung |
 | --- | --- | --- | --- |
 | BG36 | T4-01 | Từ [taxonomy](01-taxonomy.md) và [nhãn](03-nhan-su-kien.md) tới [mô tả](02-schema.md). Điều gì buộc phải xem nhiều khung? | [Mẫu đã rà, nhật ký và lời trình bày](../T4-01.md#cv37). Còn cần đối chiếu độc lập. |
-| BG37 | T4-02 | Bảng mô hình và ba nguồn do T4-03 kiểm tra. Chọn một cách mô tả và hai cách tìm để đối chiếu. | [Ma trận, phiên bản, điều kiện đổi hướng và lời trình bày](../T4-02.md#cv38). Quyền tài khoản cần kiểm lại. |
-| BG38 | T4-03 | Đọc nguồn → tạo mô tả → lập chỉ mục → truy vấn → trả đoạn, thời gian, lý do. Chỉ rõ phần mới thiết kế. | Mở lại một kết quả. Ghi cách xử lý rỗng, sai mã và thay nguồn. |
+| BG37 | T4-02 | Bảng mô hình và ba nguồn do T4-03 kiểm tra. Chọn một cách mô tả và hai cách tìm để đối chiếu. | [Ma trận, phiên bản, điều kiện đổi hướng và lời trình bày](../T4-02.md#cv38). Đã đọc mẫu trên máy cá nhân, cần xác nhận phạm vi dùng chung. |
+| BG38 | T4-03 | Đọc nguồn → tạo mô tả → lập chỉ mục → truy vấn → trả đoạn, thời gian, lý do. Chỉ rõ phần mới thiết kế. | [Kịch bản đã chạy cục bộ](../T4-03.md#cv39). Đã đối chiếu hợp lệ, rỗng, sai mã và đổi camera. |
 | BG39 | T4-04 | [Rủi ro](../T4-04.md#rui-ro), giới hạn mẫu và đề nghị mentor xác nhận. | [Sổ rủi ro P1-01..P1-03 & 6 câu hỏi Mentor](../T4-04/ho-so-T4-04.md#cv36). Chờ phản hồi tại buổi báo cáo. |
 | BG40 | T4-04 | [Truy vấn](04-truy-van.md), [tiêu chí đánh giá](06-danh-gia.md) và quyết định cho tuần 3. | [Phiếu CV16](../T4-04/phieu-CV16.md), [biên bản BG14/CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md), [script kiểm tra](../T4-04/check_integrity_and_metrics.py). |
 
@@ -123,7 +135,7 @@ Dùng các mục trên làm phần khảo sát, đính kèm năm tài liệu chu
 | 5 · T4-01 | Giữ E02 tách E03, ghi căn cứ theo câu. | [Nhật ký 0.2](../T4-01.md#cv17), đã rà trên kịch bản. | Kịch bản A/B đã công khai kỳ vọng; cần chấm mù lại trên cảnh thật tuần 3. | **T4-04 đã rà kịch bản** · [CV16](../T4-04/phieu-CV16.md) |
 | 6 · T4-02 | Cùng caption, hai bộ mã hóa văn bản, K = 1 và 2. | [Cấu hình CV26](../T4-02/protocol.json), phát triển. | Ảnh–chữ và xuyên ngữ `vi ↔ en` thử riêng khi mở mẫu thật. | **T4-04 đã duyệt cấu hình `dev`** · [CV24](../T4-04/ho-so-T4-04.md#cv24) |
 | 8 · T4-01 và T4-02 | Giữ TF-IDF làm mốc. MiniLM xếp A trên B cho Q4. | [Rà câu](../T4-01.md#cv29) · [điểm thô](../T4-02/ranks.json), đã chạy trên kịch bản. | Lỗi `E-XepHang` do dense vector mù lượng từ *"suốt ba giây"*; cần cổng hậu kiểm độ phủ E01. | **T4-04 đã phân tích lỗi** · [CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md) |
-| 8 · T4-03 | | | | Chờ bàn giao T4-03 |
+| 8 · T4-03 | Dùng bản kê và mở cục bộ, từ chối mã sai. | [BG26 và BG28](../T4-03.md#cv31), 3.398 khóa và 7 bộ lọc | Chưa chấm truy vấn ngữ nghĩa trên dữ liệu thật. | T4-04 rà BG35 trước khi trình mentor |
 | 9–10 · T4-04 | Khóa quy tắc `DL20`, mở song ngữ `vi`/`en`, tách `REG-01`/dev khỏi eval và lập cổng kiểm toàn vẹn tự động. | [Hồ sơ T4-04](../T4-04/ho-so-T4-04.md) · [Script tự kiểm](../T4-04/check_integrity_and_metrics.py), đã vượt test 0.1 & 0.2. | Chưa đặt ngưỡng nghiệm thu số học khi chưa có mẫu thật; hẹn sau lượt đối chứng đầu tuần 3. | Nhóm 4 & Mentor, BG39–BG40 |
 
 **Dàn ý tóm tắt một trang.** Nêu người dùng và hai chức năng. Chọn một cảnh đi từ bằng chứng đến kết quả. Viết ba kết luận có nguồn, một lựa chọn kèm lý do, lỗi quan trọng nhất, điều chưa đo được và quyết định cần mentor hỗ trợ. Chốt việc đầu tuần 3 bằng tên người, đầu vào, minh chứng và giờ xem lại.

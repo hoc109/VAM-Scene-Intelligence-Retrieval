@@ -1,6 +1,27 @@
 # 02 · Schema cho mô tả cảnh và bằng chứng
 
-[Điều phối](README.md) · [JSON Schema 0.1 và 0.2](scene.schema.json) · [Bản gốc 0.1 `vi`](mau/canh.json) · [Bản gốc 0.1 `en`](mau/canh-en.json) · [Bản giao 0.2 `vi`](mau/canh-0.2.json) · [Bản giao 0.2 `en`](mau/canh-0.2-en.json) · [Đối chiếu ba nguồn](05-bao-cao.md#du-lieu)
+## Bản dùng cho dữ liệu mới · 0.4
+
+[Tệp chuẩn](scene.schema.json) · [Ba cảnh kiểm thử](mau/canh-0.4.json) · [Tín hiệu tốc độ](mau/sim-speed-01.json) · [A/B tiếng Việt](mau/ab-0.4.json) · [A/B tiếng Anh](mau/ab-0.4-en.json) · [Tầng kiểm tra](../T4-03/scene04.py)
+
+Tệp chuẩn kiểm từng bản ghi. Hàm validate kiểm toàn bộ danh sách, khóa, thời gian và quan hệ giữa các đối tượng. Khối JSON trong [Chương 9](../Team4_Research_and_Technical_Design.md#schema) phải giống tệp chuẩn. Bộ kiểm tra so cả năm khối nhúng, tránh để tài liệu và mã chạy lệch nhau.
+
+| Thành phần | Chuẩn 0.4 | Quy tắc chuyển |
+|---|---|---|
+| Nguồn | dataset_id, dataset_version, scene_id, sensor_id, segment_id | Giữ khóa theo luồng. Tách camera. Cảnh minh họa dùng synthetic và giữ mã phiên bản phiếu. |
+| Thời gian | time_basis, frames, representative_frame_idx | scene_relative dùng µs nguyên, khoảng [đầu, cuối). snapshot có đúng một khung, start_us, end_us và timestamp_us đều null. Cấm gán khoảng sự kiện hoặc hành vi Ego trên ảnh đơn. |
+| Hành động | observation.event_intervals, agent_interaction, traffic_conditions, traffic_control | Dùng mã từ [bảng nhãn](03-nhan-su-kien.md). Có nguồn, mã chủ thể, độ phủ và khoảng mất dấu. Biên thật bị cắt chuyển thành null, giữ phần quan sát được. |
+| Mô tả | observation.observation_text, language, description_origin | Mỗi bản xuất mới ghi ngôn ngữ. Hai bản dịch giữ cùng mã cảnh, tạo hai bộ riêng. Các thuộc tính bổ sung là tùy chọn để đọc được ba mẫu 0.4 gốc. |
+| Ego | observation.ego, recommended_ego_action | Chỉ ghi chuyển động khi có tín hiệu đồng bộ. Không đưa lời khuyên hoặc đáp án vào trường tìm kiếm. |
+| Phiếu cũ | [Bộ đọc 0.1/0.2](scene-legacy.schema.json) | migrate_example chỉ chiếu phiếu A/B đã biết, giữ nguyên bản gốc có claims, ghi chú, khuyến nghị tự do và quan hệ chi tiết. Không tự đoán mã hành động khuyến nghị. |
+
+Mọi lô phát hành chỉ chứa một hợp đồng. Bộ chấm chọn hợp đồng 0.4 hoặc bộ cũ khi không truyền --schema. Thí nghiệm T4-02 dùng riêng 0.2 theo cấu hình đã khóa. Khi thêm nguồn, thêm bộ chuyển, trường hợp thử đúng và sai, cập nhật từ điển và phiên bản nếu thay đổi ý nghĩa trường. Xem [ánh xạ cụ thể ba nguồn](../T4-03.md#cv19).
+
+## Lịch sử hình thành phiếu 0.1 và 0.2
+
+Các ví dụ và đường dẫn sau dùng để tái hiện thí nghiệm A/B cũ.
+
+[Điều phối](README.md) · [JSON Schema 0.1 và 0.2](scene-legacy.schema.json) · [Bản gốc 0.1 `vi`](mau/canh.json) · [Bản gốc 0.1 `en`](mau/canh-en.json) · [Bản giao 0.2 `vi`](mau/canh-0.2.json) · [Bản giao 0.2 `en`](mau/canh-0.2-en.json) · [Đối chiếu ba nguồn](05-bao-cao.md#du-lieu)
 
 **T4-01** thiết kế ý nghĩa trường và mô tả. **T4-03** kiểm tra ánh xạ, khóa và thời gian. **T4-02** xác nhận trường dùng tìm kiếm. **T4-04** duyệt việc tách đáp án và khuyến nghị ở BG09, BG18 và BG22.
 
@@ -14,7 +35,7 @@ Cách tách thông tin này lấy cảm hứng từ [cách tạo mô tả của 
 
 | Loại | Đầu vào và trường chính | Người giữ và người sử dụng |
 | --- | --- | --- |
-| Cảnh có mô tả | Đối tượng, bối cảnh, khoảng, sự kiện, nguồn, `caption`, quan sát và khuyến nghị riêng. [Schema](scene.schema.json) áp dụng cho từng phần tử của [mảng cảnh](mau/canh.json). | T4-01 và T4-03. T4-02 nhận bản trích dành cho tìm. |
+| Cảnh có mô tả | Đối tượng, bối cảnh, khoảng, sự kiện, nguồn, `caption`, quan sát và khuyến nghị riêng. [Schema](scene-legacy.schema.json) áp dụng cho từng phần tử của [mảng cảnh](mau/canh.json). | T4-01 và T4-03. T4-02 nhận bản trích dành cho tìm. |
 | Câu hỏi | Mảng truy vấn song ngữ ([tiếng Việt](mau/truy-van.json) · [tiếng Anh](mau/truy-van-en.json)) có `query_id`, họ, kiểu hỏi, `language` (`"vi"` hoặc `"en"`) và nội dung trong `query`. | T4-02. Dùng văn bản `query` làm câu tìm. Mã chỉ để đối chiếu. |
 | Đáp án tham chiếu | Phiên bản tập, mã câu, mã cảnh, đoạn hoặc sự kiện, khoảng chuẩn, phán xét, lý do, người chấm. | T4-04 giữ [phiếu độc lập](../T4-04.md#phieu) ngoài chỉ mục. Không cung cấp nhãn đúng sai hay mốc chuẩn cho bộ xếp hạng. |
 | Kết quả truy xuất | Mã lượt, phương pháp, phiên bản, câu, hạng, điểm, mã đoạn, khoảng dự đoán nếu có, khoảng phát, khung xem và lý do. | T4-02 và T4-03 xuất sau truy vấn. T4-04 đối chiếu với đáp án sau khi chốt lượt. |
@@ -44,7 +65,7 @@ Các mảng có thể rỗng khi chưa ghi nhận phần tử, ngoại trừ `ev
 
 ### Bản làm việc 0.2 · CV17, CV25 và CV26
 
-[Schema dùng chung](scene.schema.json) giữ nhánh 0.1 để đọc bản gốc và nhánh 0.2 (hỗ trợ `language` là `"vi"` hoặc `"en"`) cho bản có gắn chứng cứ từng câu ([0.2 `vi`](mau/canh-0.2.json) · [0.2 `en`](mau/canh-0.2-en.json)). [Schema 0.4 của thiết kế PoC](../Team4_Research_and_Technical_Design.md#ch09) có cấu trúc khác. Không đưa thẳng bản ghi 0.2 vào bộ kiểm 0.4.
+[Schema dùng chung](scene-legacy.schema.json) giữ nhánh 0.1 để đọc bản gốc và nhánh 0.2 (hỗ trợ `language` là `"vi"` hoặc `"en"`) cho bản có gắn chứng cứ từng câu ([0.2 `vi`](mau/canh-0.2.json) · [0.2 `en`](mau/canh-0.2-en.json)). [Schema 0.4 của thiết kế PoC](../Team4_Research_and_Technical_Design.md#ch09) có cấu trúc khác. Không đưa thẳng bản ghi 0.2 vào bộ kiểm 0.4.
 
 | Thành phần | Cách chuyển từ 0.1 sang 0.2 | Kiểm tra |
 | --- | --- | --- |

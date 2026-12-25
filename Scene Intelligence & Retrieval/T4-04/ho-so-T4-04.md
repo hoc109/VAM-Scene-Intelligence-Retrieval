@@ -1,5 +1,7 @@
 # T4-04 · Hồ sơ tổng hợp Phân loại, Đánh giá, Rủi ro & Điều phối · Tuần 1–2
 
+[Đối chiếu Phase 1](../Phase-1.md) · [Hồ sơ T4-03](../T4-03.md) · [Hồi quy bộ chấm](../T4-03/test_phase1.py). Đây là hồ sơ sản phẩm. Việc chốt ngày, xác nhận chấm riêng và xác nhận nhận bàn giao được ghi riêng.
+
 [Lịch điều hành của Lead](../T4-04.md) · [Kế hoạch nhóm](../task.md) · [Hồ sơ T4-01](../T4-01.md) · [Hồ sơ T4-02](../T4-02.md) · [Thiết kế kỹ thuật v1.0-rc1](../Team4_Research_and_Technical_Design.md) · [Công cụ & Câu hỏi Mentor](README.md)
 
 **Trạng thái ngày 24/12/2026.** Tài liệu này tổng hợp đầy đủ 10 đầu ra `CV04` → `CV40` của Trưởng nhóm **T4-04**, nối liền mạch với sản phẩm đã nộp của `T4-01`, `T4-02`, bộ nghiên cứu song ngữ `vi`/`en` trong `Nghien-cuu/` và bản thiết kế kỹ thuật 14 chương. Các mốc `BG36`–`BG40` giữ trạng thái mở cho tới khi trình bày và nhận xác nhận từ Mentor.
@@ -77,7 +79,7 @@ Chi tiết đầy đủ tại [01-taxonomy.md](../Nghien-cuu/01-taxonomy.md). Ba
 | Điều khiển giao thông | `Q8`, `Q10` | `signal_state`, `applies_to`, `E05`, `E06`, `E08` | Mới có quy tắc tốc độ lý tưởng trên giấy | Cần đoạn có đèn đỏ/đổi xanh đúng làn áp dụng kèm đối chứng đèn đỏ của hướng giao cắt. | **CoVLA & BDD100K** · `T4-03` & `T4-01` |
 | Hành vi Ego đồng bộ | `Q9`, `Q10` | `vEgo`, `E07`, `E05`, `E08`, `ego_observed` | Có khối telemetry giả lập `sim-speed-01` (`S-C`) | Cần clip thực ghép đồng hồ ảnh với `vEgo` (CoVLA) hoặc `past_states` (Waymo E2E), có cả cặp giảm tốc *trước* và *sau* mốc sự kiện. | **CoVLA & Waymo E2E** · `T4-03` & `T4-02` |
 
-> **Kết luận độ phủ (`CV20`)**: Hiện có **0 cảnh video thật** đã chấm trong repo; 100% số liệu hiện tại là kiểm thử quy trình trên kịch bản giả lập. Chưa được phép kết luận tỷ lệ hiếm thực tế từ `A/B`.
+> **CV20 cập nhật.** Đã kiểm 15 mẫu, sàng lọc [180 cặp](../Nghien-cuu/04-truy-van.md#sang-loc) và chọn 27 cặp ưu tiên rà. Chưa có cảnh thật được chấm mù. Không suy tần suất hiếm từ lô chọn trước.
 
 ---
 
@@ -119,7 +121,7 @@ Chi tiết đầy đủ tại [01-taxonomy.md](../Nghien-cuu/01-taxonomy.md). Ba
 
 | Mã rủi ro | Vấn đề & Tác động tới PoC | Phương án xử lý & Dự phòng | Người phụ trách | Mốc kiểm lại |
 | --- | --- | --- | --- | --- |
-| `RISK-01` (`AUD-V01`) | Chưa xác nhận mirror nội bộ / quyền tải clip thật của `BDD100K` (gói tracking), `CoVLA`, `Waymo E2E`. | Hỏi Mentor ngay bằng câu hỏi #1–#2; T4-03 dựng sẵn adapter đọc từ thư mục cục bộ ngay khi có mẫu; tách riêng số liệu giả lập. | `T4-03` & `T4-04` | Đầu Tuần 3 (Ngày 11) |
+| `RISK-01` (`AUD-V01`) | Có 15 mẫu cá nhân. Chưa xác nhận quyền sử dụng chung hoặc dịch vụ ngoài. | Giữ cục bộ. Chỉ trình ví dụ giả lập. Rà lại câu hỏi 1–2 với mentor. | T4-03 và T4-04 | Trước khi dùng chung |
 | `RISK-02` (`AUD-V02` / `V05a`) | `Qwen/Qwen4-35B-A3B` nặng ~113.7 GB (~57B tổng trọng số), vượt máy CPU cục bộ `15.9 GiB RAM`. | Xin xác nhận server GPU của đội E2E (câu hỏi #3); dự phòng VLM 7B–8B nhẹ hơn hoặc chạy batch offline trên server dùng chung, giữ đường tìm kiếm CPU (`TF-IDF` + `MiniLM` ONNX + `evidence gate`) luôn chạy được độc lập. | `T4-02` & `T4-01` | Đầu Tuần 3 |
 | `RISK-03` (`P1-01`) | Mù thứ tự thời gian & lượng từ *"suốt đoạn"* khi chỉ dùng `TF-IDF` unigram hoặc `MiniLM` mean-pooling (đã tái hiện ở `Q4`). | Bắt buộc đi qua cổng kiểm tra biên sự kiện, khoảng bất định và `gaps` theo từng chủ thể trước khi trả kết quả cuối. | `T4-02` & `T4-03` | Giữa Tuần 3 |
 | `RISK-04` (`P1-02`) | Trả nhầm kết quả cho câu hỏi hành vi Ego khi nguồn thiếu CAN bus / vận tốc, hoặc trộn lời khuyên Ego vào quan sát. | Khóa cứng `ego_observed` tách khỏi `ego_recommendation`; trả `[]` kèm `insufficient_evidence` khi thiếu kênh vận tốc đã đồng bộ. | `T4-01` & `T4-03` | Giữa Tuần 3 |

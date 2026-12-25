@@ -22,7 +22,7 @@ def read(path):
 
 
 PLAN = read(HERE / "protocol.json")
-SCHEMA = Draft202012Validator(read(LAB / "scene.schema.json"))
+SCHEMA = Draft202012Validator(read(LAB / "scene-legacy.schema.json"))
 
 
 def unique_ids(items, key):

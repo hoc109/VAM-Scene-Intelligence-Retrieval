@@ -20,10 +20,14 @@ def load_captions(manifest):
         name = segment["segment_id"]
         if name in captions or segment["is_synthetic"] is not True:
             raise ValueError(f"Expected a unique synthetic segment: {name}")
+        camera = segment.get("sensor_id")
+        if not isinstance(camera, str) or not camera.strip():
+            raise ValueError("Missing sensor_id")
         frames = segment["frames"]
         times = [frame["timestamp_us"] for frame in frames]
         if (
-            len(times) < 3
+            any(type(t) is not int or t < 0 for t in times + [segment["start_us"], segment["end_us"]])
+            or len(times) < 3
             or times != sorted(set(times))
             or not segment["start_us"] <= times[0] <= times[-1] < segment["end_us"]
         ):
@@ -32,7 +36,7 @@ def load_captions(manifest):
             raise ValueError(f"Missing representative frame: {name}")
 
         for frame in frames:
-            key = (segment["dataset_version"], segment["scene_id"], frame["frame_id"])
+            key = (segment["dataset_version"], segment["scene_id"], camera, frame["frame_id"])
             if key in frame_keys:
                 raise ValueError(f"Duplicate frame: {key}")
             frame_keys.add(key)

@@ -2,7 +2,7 @@
 1. Kiểm tra toàn vẹn logic sâu hơn JSON Schema cho bản ghi cảnh (02-schema.md Mục 5).
 2. Tính chỉ số đánh giá Scene-to-Text và Text-to-Scene (Precision@K, Recall@K, Hit@K,
    Trả rỗng đúng, tIoU và ghép 1-1 chống đếm trùng sự kiện theo 06-danh-gia.md).
-3. Chạy self-test kiểm chứng 5 ca lỗi giả định và các bài tính mẫu trong tài liệu nhóm.
+3. Chạy self-test kiểm chứng 7 ca lỗi giả định và các bài tính mẫu trong tài liệu nhóm.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 NGHIEN_CUU = HERE.parent / "Nghien-cuu"
 DEFAULT_SCHEMA = NGHIEN_CUU / "scene.schema.json"
+LEGACY_SCHEMA = NGHIEN_CUU / "scene-legacy.schema.json"
 DEFAULT_SCENES = NGHIEN_CUU / "mau" / "canh.json"
 DEFAULT_SCENES_EN = NGHIEN_CUU / "mau" / "canh-en.json"
 DEFAULT_SCENES_V02 = NGHIEN_CUU / "mau" / "canh-0.2.json"
@@ -73,19 +74,23 @@ def validate_scene_records(
     errors: list[str] = []
     warnings: list[str] = []
 
-    jsonschema_mod = None
-    if schema is not None:
-        try:
-            import jsonschema as _js  # type: ignore
-
-            jsonschema_mod = _js
-        except ImportError:
-            warnings.append(
-                "Chưa cài thư viện 'jsonschema' trong môi trường hiện tại; chỉ chạy bộ kiểm tra logic & kiểu cốt lõi."
-            )
+    import jsonschema as jsonschema_mod
 
     if not isinstance(records, list) or not records:
         return ["Tệp bản ghi cảnh phải là mảng JSON khác rỗng."], warnings
+
+    if any(isinstance(rec, dict) and rec.get("schema_version") == "0.4" for rec in records):
+        sys.path.insert(0, str(HERE.parent / "T4-03"))
+        try:
+            from scene04 import validate
+            validate(records, schema)
+        except (ValueError, ImportError) as exc:
+            errors.append(str(exc))
+        finally:
+            sys.path.pop(0)
+        return errors, warnings
+    if schema is None:
+        schema = json.loads(LEGACY_SCHEMA.read_text(encoding="utf-8"))
 
     seen_segment_ids: set[str] = set()
     scene_to_segments: dict[tuple[str, str], list[str]] = defaultdict(list)
@@ -399,6 +404,10 @@ def score_scene_to_text_claims(
     mentioned_pairs_checked: int | None = None,
 ) -> dict[str, Any]:
     """Tính 3 chỉ số Scene-to-Text theo đúng quy ước DL20 (06-danh-gia.md Mục 2 & T4-01.md#cv33)."""
+    for matched, total in ((matched_gt_events, gt_events_total),
+                           (mandatory_relations_correct, mandatory_relations_total)):
+        if type(matched) is not int or type(total) is not int or not 0 <= matched <= total:
+            raise ValueError("Tử số và mẫu số không hợp lệ")
     n_correct = sum(1 for v in claim_verdicts if v == "correct")
     n_wrong = sum(1 for v in claim_verdicts if v == "wrong")
     n_unknown = sum(1 for v in claim_verdicts if v == "unknown")
@@ -409,6 +418,9 @@ def score_scene_to_text_claims(
     verifiable = n_correct + n_wrong
     if mentioned_pairs_checked is None:
         mentioned_pairs_checked = mandatory_relations_total
+    if (type(mentioned_pairs_checked) is not int or
+            not mandatory_relations_correct <= mentioned_pairs_checked <= mandatory_relations_total):
+        raise ValueError("Số quan hệ đã kiểm không hợp lệ")
     return {
         "claim_accuracy_verifiable": (n_correct / verifiable) if verifiable > 0 else None,
         "claim_accuracy_total": (n_correct / n_total) if n_total > 0 else None,
@@ -438,9 +450,26 @@ def score_single_query_ranking(
       - segment_id: str
       - pred_action_start_us / pred_action_end_us (tùy chọn nếu chấm Mức 2 Temporal Grounding)
     """
-    if k <= 0:
+    if type(k) is not int or k <= 0:
         raise ValueError("K phải nguyên dương.")
 
+    if type(exhaustive_pool_judged) is not bool:
+        raise ValueError("Cờ chấm đủ phải là boolean")
+    if tiou_threshold is not None and (
+        type(tiou_threshold) not in (int, float) or not 0 < tiou_threshold <= 1
+    ):
+        raise ValueError("Ngưỡng tIoU phải trong (0, 1]")
+    if len({j.get("query_id") for j in judgments_for_query}) > 1:
+        raise ValueError("Chỉ chấm một truy vấn mỗi lần")
+    if any(j["relevance"] not in {"relevant", "not_relevant", "unknown"}
+           for j in judgments_for_query):
+        raise ValueError("Phán xét ngoài bộ mã")
+    # Mã đoạn chỉ có ý nghĩa trong cảnh. Nếu trùng, yêu cầu khóa trả về rõ ràng.
+    scenes_by_seg = defaultdict(set)
+    for j in judgments_for_query:
+        scenes_by_seg[j["segment_id"]].add(j["scene_id"])
+    if any(len(scenes) > 1 for scenes in scenes_by_seg.values()):
+        raise ValueError("Cần chuẩn hóa segment_id theo nguồn, cảnh và camera trước khi chấm")
     j_by_seg: dict[str, list[dict[str, Any]]] = defaultdict(list)
     all_relevant_uids: set[str] = set()
     for j in judgments_for_query:
@@ -452,7 +481,25 @@ def score_single_query_ranking(
     r_total = len(all_relevant_uids)
     top_k = ranked_predictions[:k]
 
-    if r_total == 0 and exhaustive_pool_judged:
+    # Q9: thiếu bằng chứng không xác lập R=0, kể cả khi top K trống.
+    # Kiểm tra toàn bộ tập tham chiếu trước nhánh trả rỗng của Q12.
+    unresolved = any(j["relevance"] == "unknown" for j in judgments_for_query)
+    unjudged = any(p["segment_id"] not in j_by_seg or
+                   ("scene_id" in p and p["scene_id"] not in scenes_by_seg[p["segment_id"]])
+                   for p in top_k)
+    if unresolved or not exhaustive_pool_judged or not judgments_for_query or unjudged:
+        if unresolved:
+            reason = "insufficient_evidence"
+        elif unjudged:
+            reason = "unjudged_prediction"
+        else:
+            reason = "incomplete_pool"
+        return dict(k=k, R=None, H=None, returned_count=len(top_k),
+                    empty_slots=k-len(top_k), empty_returned_correctly=None,
+                    precision_at_k=None, max_possible_precision_at_k=None,
+                    recall_at_k=None, hit_at_k=None, status=reason)
+
+    if r_total == 0:
         return {
             "k": k,
             "R": 0,
@@ -466,22 +513,14 @@ def score_single_query_ranking(
         }
 
     matched_uids: set[str] = set()
-    has_unknown_in_topk = False
 
     for pred in top_k:
         seg_id = pred["segment_id"]
-        candidates = j_by_seg.get(seg_id, [])
-        if not candidates:
-            has_unknown_in_topk = True
-            continue
-        if any(c["relevance"] == "unknown" for c in candidates):
-            has_unknown_in_topk = True
-            continue
-
+        candidates = j_by_seg[seg_id]
         rel_candidates = [c for c in candidates if c["relevance"] == "relevant"]
         best_uid: str | None = None
         best_iou = -1.0
-        for c in rel_candidates:
+        for c in sorted(rel_candidates, key=lambda item: item.get("gt_event_uid") or ""):
             uid = c.get("gt_event_uid") or f"{c['scene_id']}#{c['segment_id']}"
             if uid in matched_uids:
                 continue
@@ -492,7 +531,9 @@ def score_single_query_ranking(
                 g_e = c.get("gt_action_end_us")
                 if None in (p_s, p_e, g_s, g_e):
                     raise ValueError(f"Thiếu biên thời gian hành động để tính tIoU cho segment '{seg_id}'.")
-                iou = temporal_iou(int(p_s), int(p_e), int(g_s), int(g_e))
+                if any(type(x) is not int or x < 0 for x in (p_s, p_e, g_s, g_e)):
+                    raise ValueError("Biên tIoU phải là số nguyên không âm")
+                iou = temporal_iou(p_s, p_e, g_s, g_e)
                 if iou >= tiou_threshold and iou > best_iou:
                     best_iou = iou
                     best_uid = uid
@@ -502,19 +543,6 @@ def score_single_query_ranking(
 
         if best_uid is not None:
             matched_uids.add(best_uid)
-
-    if has_unknown_in_topk:
-        return {
-            "k": k,
-            "R": r_total if exhaustive_pool_judged else None,
-            "H": len(matched_uids),
-            "returned_count": len(top_k),
-            "empty_slots": max(0, k - len(top_k)),
-            "precision_at_k": None,
-            "recall_at_k": None,
-            "hit_at_k": None,
-            "status": "deferred_unknown_in_topk",
-        }
 
     h_hits = len(matched_uids)
     p_at_k = h_hits / k
@@ -536,9 +564,9 @@ def score_single_query_ranking(
 
 
 def run_self_test() -> int:
-    """Kiểm chứng tự động 5 ca lỗi ở 02-schema.md và các bài tính chuẩn ở 06-danh-gia.md."""
+    """Kiểm chứng tự động 7 ca lỗi ở 02-schema.md và các bài tính chuẩn ở 06-danh-gia.md."""
     print("=== [1/3] Kiểm tra cả 4 tệp bản ghi mẫu 0.1 & 0.2 (vi & en) ===")
-    schema = json.loads(DEFAULT_SCHEMA.read_text(encoding="utf-8"))
+    schema = json.loads(LEGACY_SCHEMA.read_text(encoding="utf-8"))
     scenes = json.loads(DEFAULT_SCENES.read_text(encoding="utf-8"))
     scenes_en = json.loads(DEFAULT_SCENES_EN.read_text(encoding="utf-8"))
     scenes_v02 = json.loads(DEFAULT_SCENES_V02.read_text(encoding="utf-8"))
@@ -555,7 +583,7 @@ def run_self_test() -> int:
             return 1
         print(f"OK ({label_lang}): {len(dataset_records)} bản ghi mẫu hợp lệ (số cảnh báo: {len(warnings)}).")
 
-    print("\n=== [2/3] Kiểm chứng 5 ca 'thử làm sai' trong 02-schema.md Mục 5 ===")
+    print("\n=== [2/3] Kiểm chứng 7 ca 'thử làm sai' trong 02-schema.md Mục 5 ===")
     negative_cases: list[tuple[str, Any]] = []
 
     # Ca 1: Lộ query_id + ego_observed=unknown nhưng có event_ids
@@ -664,9 +692,9 @@ def main() -> int:
 
     p_val = sub.add_parser("validate-scenes", help="Kiểm tra toàn vẹn logic mảng bản ghi cảnh JSON")
     p_val.add_argument("scenes", type=Path, nargs="?", default=DEFAULT_SCENES, help="Đường dẫn tệp mảng cảnh JSON")
-    p_val.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA, help="Đường dẫn scene.schema.json")
+    p_val.add_argument("--schema", type=Path, help="Tự chọn 0.4 hoặc schema cũ nếu không truyền đường dẫn")
 
-    sub.add_parser("self-test", help="Chạy bộ tự kiểm chứng 5 ca lỗi schema và công thức chấm điểm")
+    sub.add_parser("self-test", help="Chạy bộ tự kiểm chứng 7 ca lỗi schema và công thức chấm điểm")
 
     args = parser.parse_args()
     if args.command == "self-test":
@@ -674,7 +702,7 @@ def main() -> int:
 
     if args.command == "validate-scenes":
         scenes = json.loads(args.scenes.read_text(encoding="utf-8-sig"))
-        schema = json.loads(args.schema.read_text(encoding="utf-8-sig")) if args.schema.is_file() else None
+        schema = json.loads(args.schema.read_text(encoding="utf-8-sig")) if args.schema else None
         errors, warnings = validate_scene_records(scenes, schema)
         for w in warnings:
             print(f"[WARN] {w}")

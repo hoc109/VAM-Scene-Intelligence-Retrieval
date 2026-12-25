@@ -1,5 +1,23 @@
 # 04 · Loại truy vấn và cách thiết kế bộ thử
 
+<a id="sang-loc"></a>
+
+## Sàng lọc 12 truy vấn tiếng Việt trên 15 mẫu
+
+Đã tạo 180 dòng trong screening.csv ở kho riêng. Điểm ưu tiên dựa vào metadata và từ trùng trong caption nguồn. Không dùng bảng này làm đáp án tham chiếu. review.csv là mẫu phiếu riêng chưa có phán xét.
+
+| Phân loại khi sàng lọc | Cặp | Cách xử lý |
+|---|---:|---|
+| Có tín hiệu gợi ý | 27 | Rà trước. Kiểm tra chủ thể, hướng, thời điểm, kể cả câu phủ định. |
+| Cần xem trực tiếp | 68 | Thiếu từ khóa không chứng minh một hành động vắng mặt. |
+| Chuỗi rời | 40 | Cần khung liên tục trước khi xác nhận diễn biến. |
+| Thiếu tín hiệu Ego đồng bộ | 30 | Q9, Q10 trên 15 mẫu. Kiểm phản chứng khác trước khi quyết định chưa rõ. |
+| Cần làm rõ | 15 | Q5 hỏi lại mục đích tìm. |
+
+**Ưu tiên đọc.** Q1–Q4 và Q12 bắt đầu từ B01, B03–B05, W01. Q6 kiểm B01 và W02. Q7 cần đối chứng đường ướt với mưa và mật độ cùng thời điểm. Q8 mở C02 và C03. Với Q9 và Q10, bổ sung tín hiệu đồng bộ. Q11 kiểm W04 cùng các mẫu có xe tải, cần chứng minh vật rơi và thao tác tránh là cùng một sự kiện liên kết. Q2/Q3 chỉ là biến thể Q1. Số cặp sàng lọc không phải số ý định độc lập.
+
+Phép lọc metadata trong [T4-03](../T4-03.md#cv31) khác với bài xếp hạng Q1/Q4 trên A/B và các phép thử có cấu trúc D, E, REG. Tách riêng ba loại kết quả khi báo cáo.
+
 [Điều phối](README.md) · [12 câu `vi`](mau/truy-van.json) · [12 câu `en`](mau/truy-van-en.json) · [Bộ nhãn](03-nhan-su-kien.md) · [Chấm kết quả](06-danh-gia.md)
 
 **T4-02** soạn câu, **T4-04** duyệt ý định và giữ đáp án riêng. T4-01 kiểm tra bằng chứng, T4-03 kiểm tra khả năng lấy đoạn. Dùng cho CV02, CV10, CV20, CV24 và CV34.

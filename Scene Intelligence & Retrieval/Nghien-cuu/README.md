@@ -1,5 +1,7 @@
 # Kế hoạch nghiên cứu 10 ngày · Scene Intelligence & Retrieval
 
+[Hồ sơ kiểm chứng Phase 1](../Phase-1.md) · [Kết quả đọc ba nguồn](../T4-03.md) · [Schema chuẩn 0.4](scene.schema.json). Các mốc dưới đây là kế hoạch. Trạng thái từng việc nằm trong bảng đối chiếu.
+
 [Phân công và giờ bàn giao](../task.md#lich) · [Lịch của lead](../T4-04.md#lich-lam-viec) · [Tuần 1](#ngay-1) · [Tuần 2](#ngay-6) · [Duyệt hồ sơ](#duyet)
 
 **Đích ngày 10.** Một thành viên nhận một đoạn chưa từng xem, biết phải mô tả gì, dựa vào đâu để gán nhãn, lưu thế nào, câu nào sẽ tìm thấy đoạn đó và ai có thể kiểm chứng kết quả. Nhóm cũng phải giải thích được vì sao chọn hướng thử ở tuần 3, phần nào chưa đủ dữ liệu để kết luận.
@@ -14,9 +16,10 @@
 | --- | --- | --- |
 | [T4-01 · CV01–CV37 theo vai trò](../T4-01.md) | [Phiếu thử 0.1](../T4-01/phieu-CV13.md) · [Hai bản ghi 0.2 (`vi`)](mau/canh-0.2.json) · [Chấm lại](../T4-01.md#cv33) | Chấm mù trên cảnh thật chưa công khai đáp án và xác nhận BG36 |
 | [T4-02 · CV02–CV38 theo vai trò](../T4-02.md) | [12 câu](../T4-02.md#cv10) · [Ma trận nguồn](../T4-02.md#cv22) · [Hạng TF-IDF và MiniLM](../T4-02.md#cv30) · [Tái hiện](../T4-02.md#chay) | Quyền từng nguồn, quỹ GPU cho `Qwen4` và xác nhận BG37 |
-| [T4-04 · CV04–CV40 theo vai trò](../T4-04/ho-so-T4-04.md) | [Phiếu số 2 · CV16](../T4-04/phieu-CV16.md) · [Biên bản BG14 & CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md) · [Phiếu trống](../T4-04/phieu-cham/phieu-cham-trong-v0.1.md) · [Script kiểm tra](../T4-04/check_integrity_and_metrics.py) | Phần bàn giao `T4-03`, phản hồi 6 câu hỏi gửi Mentor và xác nhận BG39–BG40 |
+| [T4-03 · CV03–CV39](../T4-03.md) | [15 mẫu](../T4-03.md#cv07) · [Ánh xạ](../T4-03.md#cv19) · [Phát lại](../T4-03.md#cv31) | Bàn giao bản tổng hợp, rà BG35 và trình BG38 |
+| [T4-04 · CV04–CV40 theo vai trò](../T4-04/ho-so-T4-04.md) | [Phiếu số 2 · CV16](../T4-04/phieu-CV16.md) · [Biên bản BG14 & CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md) · [Phiếu trống](../T4-04/phieu-cham/phieu-cham-trong-v0.1.md) · [Script kiểm tra](../T4-04/check_integrity_and_metrics.py) | Rà hồ sơ T4-03, phản hồi 6 câu hỏi gửi Mentor và xác nhận BG39–BG40 |
 
-Các hồ sơ trên dùng chung kịch bản giả lập ba giây (hỗ trợ đối xứng cả `vi` và `en`). Chưa có kết quả trên clip thật. Phiếu thử và lịch BG không thay cho xác nhận của người nhận.
+Các hồ sơ trên dùng chung kịch bản giả lập ba giây (hỗ trợ đối xứng cả `vi` và `en`). Đã kiểm cấu trúc và khả năng truy ngược trên 15 mẫu thật. Chưa chấm chất lượng mô hình trên lô này. Phiếu thử và lịch BG không thay cho xác nhận của người nhận.
 
 ## Sáu đầu ra cần duyệt
 

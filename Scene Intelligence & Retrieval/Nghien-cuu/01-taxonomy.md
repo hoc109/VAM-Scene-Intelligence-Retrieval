@@ -1,5 +1,9 @@
 # 01 · Taxonomy · Phân loại cảnh theo nhiều thuộc tính
 
+**Đối chiếu với 0.4.** Các trục phân loại giữ nguyên. Bản ghi mới dùng observation.objects cho tác nhân, event_intervals và agent_interaction cho hành động, traffic_conditions cho điều kiện, traffic_control cho đèn hoặc vạch, ego cho chuyển động. Trạng thái của một nhận định là supported, contradicted hoặc unknown. Danh sách rỗng biểu thị chưa ghi nhận, không chứng minh đối tượng vắng mặt. [Quy tắc và phiên bản](02-schema.md).
+
+Trong 15 mẫu chỉ có nhãn nguồn, cờ hoặc nhóm tình huống ứng viên. Không tự gán normal vì thiếu nhãn, rare vì mẫu chỉ xuất hiện một lần, hay interaction-heavy vì có nhiều hộp. S-R là đối chứng hiếm giả lập. B04 có thể dùng rà che khuất, W04 để tìm vật thể trên đường và C03 để rà pha đèn. Mỗi trường hợp cần bằng chứng bổ sung trước khi gán sự kiện.
+
 [Điều phối](README.md) · [Quy tắc sự kiện](03-nhan-su-kien.md) · [Cách lưu](02-schema.md) · [Bộ câu hỏi](04-truy-van.md)
 
 **T4-04 phụ trách.** T4-01 kiểm tra dấu hiệu, T4-03 đối chiếu trường dữ liệu, T4-02 dùng câu hỏi để tìm chỗ thiếu. Bản đề xuất 0.1 cho CV08, chỉnh sau CV16 và CV20, rà cuối ở BG40.
@@ -26,9 +30,9 @@ Một cảnh chứa nhiều đoạn. Mỗi đoạn có thể có nhiều thực 
 | Hành vi Ego · sự kiện | `ego_observed` liên kết các sự kiện của Ego, ví dụ giảm tốc, dừng, đi tiếp | Tín hiệu đã đồng bộ hoặc bằng chứng chuyển động được duyệt. Ghi nguồn và đơn vị. | Câu “nên giảm tốc”, lệnh rẽ hoặc quỹ đạo dự đoán không chứng minh hành vi đã xảy ra. |
 | Quan sát và thời gian · từng kết luận | `evidence`, `gaps`, biên sự kiện và cờ bị cắt | Mốc đầu/cuối nhìn thấy và nguyên nhân thiếu quan sát. | Mất dấu người sau giây 1 chỉ cho biết khoảng đó chưa kiểm chứng được. |
 
-**Quy ước giá trị thiếu và tương thích với `scene.schema.json`.** Phân biệt 4 trạng thái trong `context`, `controls` và `extensions.vehicle_interaction`:
+**Quy ước giá trị thiếu và tương thích với `scene-legacy.schema.json`.** Phân biệt 4 trạng thái trong `context`, `controls` và `extensions.vehicle_interaction`:
 - `observed` (*thấy có*): Quan sát đủ căn cứ xác nhận thuộc tính mang giá trị `value` (bắt buộc `value != null` và `evidence_ids` có ít nhất 1 mốc).
-- `absent` (*quan sát đủ và thấy không có*): Đã quan sát rõ vùng/khoảng cần xét và đủ bằng chứng **bác bỏ** một giả thuyết cụ thể. Lưu ý trong [scene.schema.json](scene.schema.json), `status = "absent"` vẫn **bắt buộc `value` là chuỗi khác `null`** và có `evidence_ids` — dùng `value` để ghi chính điều kiện đã kiểm tra và bác bỏ (ví dụ: `name = "precipitation"`, `value = "rain"`, `status = "absent"` khi thấy rõ bầu trời/kính chắn gió không mưa dù mặt đường ướt).
+- `absent` (*quan sát đủ và thấy không có*): Đã quan sát rõ vùng/khoảng cần xét và đủ bằng chứng **bác bỏ** một giả thuyết cụ thể. Lưu ý trong [scene-legacy.schema.json](scene-legacy.schema.json), `status = "absent"` vẫn **bắt buộc `value` là chuỗi khác `null`** và có `evidence_ids` — dùng `value` để ghi chính điều kiện đã kiểm tra và bác bỏ (ví dụ: `name = "precipitation"`, `value = "rain"`, `status = "absent"` khi thấy rõ bầu trời/kính chắn gió không mưa dù mặt đường ướt).
 - `unknown` (*chưa đủ bằng chứng*): Bị khuất, góc quay không thấy, thiếu cảm biến hoặc độ phân giải không đủ (`value = null`).
 - `not_applicable` (*không áp dụng*): Thuộc tính không tồn tại cho bối cảnh/thực thể đang xét (`value = null`).
 

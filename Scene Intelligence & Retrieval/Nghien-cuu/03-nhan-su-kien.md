@@ -1,5 +1,26 @@
 # 03 · Bộ nhãn sự kiện và quy tắc gán thử
 
+## Đối chiếu nhãn với schema 0.4 và lô 15 mẫu
+
+Mã E trong bảng chỉ sự kiện, khác mã câu E trong bộ đánh giá Chương 10. Cột cuối mô tả giới hạn nguồn, chưa phải kết quả xác nhận nhãn thật.
+
+| Mã | Giá trị 0.4 | Căn cứ hiện có và điều còn thiếu |
+|---|---|---|
+| E01 | standing_by_crosswalk | A/B đã thử. Cần vị trí vạch và độ phủ liên tục của cùng người. |
+| E02 | crossing_on_crosswalk | A và S-N đã thử. BDD có ID, còn phải kiểm hướng bước và vạch. |
+| E03 | reached_opposite_curb | A kết thúc khi người vẫn trên vạch. Cần thấy lề đích. |
+| E04 | cut_in | S-C đã thử. Kiểm đúng xe máy và quan hệ cuts_in_front_of với Ego trên ứng viên W02. |
+| E05 | stop | S-C minh họa ô tô dừng. Cần thấy chuyển từ chạy sang dừng. |
+| E06 | turns_green | Đặt trong traffic_control, gắn đúng hướng đích. C03 chỉ có dấu hiệu đổi từ trong caption. |
+| E07 | decelerating | S-C có tín hiệu tốc độ giả lập. Lô thật thiếu cặp thời gian cần thiết cho Q9. |
+| E08 | resume_motion | Cần vận tốc sau dừng và đúng tín hiệu áp dụng. |
+| E09 | fall_from_vehicle | W04 chỉ gợi ý vật thể. Cần xác định xe nguồn, vật và mốc tách. |
+| E10 | avoid_object | Cần xác minh cùng vật E09 và quỹ đạo tránh. Chưa chứng minh từ ảnh rời. |
+
+**Q11 cần nối hai vai khác nhau.** Với E09, actor_id là mã vật, target_id là xe nguồn. Với E10, actor_id là xe tránh và target_id là vật. Chỉ giữ Q11 khi đúng xe tải, xe máy, cùng mã vật và lần rơi kết thúc trước hoặc đúng lúc thao tác tránh bắt đầu. Thử với hai vật khác nhau và khoảng chồng lấn đều không trả kết quả. Minh chứng là ví dụ tự dựng, chưa gán Q11 cho W04.
+
+Khi hành động thuộc Ego, ghi tại observation.ego cho các trạng thái được hỗ trợ. Chủ thể khác ghi tại event_intervals. Trường hợp thiếu vai hoặc không nối được ID, giữ phán xét unknown. [Phép thử theo mốc](../T4-03/evidence.py).
+
 [Điều phối](README.md) · [Phân loại cảnh](01-taxonomy.md) · [Schema](02-schema.md) · [Truy vấn](04-truy-van.md)
 
 **T4-01** viết quy tắc từ bằng chứng. **T4-04** quản lý mã, giải quyết bất đồng và duyệt thay đổi. **T4-03** xác nhận tín hiệu có sẵn. Mười nhãn dưới đây là bản khởi đầu cho ngày 2–5. Nhóm chỉ cần gán thử những nhãn có bằng chứng, các nhãn khác giữ ở trạng thái cần tìm mẫu.

@@ -1,0 +1,34 @@
+{
+  "source_id": "sim-speed-01",
+  "dataset_id": "synthetic",
+  "dataset_version": "fixture-v1",
+  "scene_id": "S-C",
+  "unit": "m/s",
+  "samples": [
+    {
+      "sample_idx": 0,
+      "timestamp_us": 0,
+      "speed_mps": 8
+    },
+    {
+      "sample_idx": 1,
+      "timestamp_us": 1000000,
+      "speed_mps": 8
+    },
+    {
+      "sample_idx": 2,
+      "timestamp_us": 2000000,
+      "speed_mps": 8
+    },
+    {
+      "sample_idx": 3,
+      "timestamp_us": 3000000,
+      "speed_mps": 6
+    },
+    {
+      "sample_idx": 4,
+      "timestamp_us": 4000000,
+      "speed_mps": 4
+    }
+  ]
+}

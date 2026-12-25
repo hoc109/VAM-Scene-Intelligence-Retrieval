@@ -1,5 +1,17 @@
 # 06 · Tiêu chí đánh giá và cách thử chấm
 
+## Quy tắc đã kiểm trên bộ chấm
+
+| Đầu vào | Kết quả cần trả | Cách đưa vào báo cáo |
+|---|---|---|
+| Q9, A chưa rõ, B bị bác bỏ, hệ thống trả rỗng | insufficient_evidence dù người gọi đặt cờ đã chấm đủ | Chưa biết R, để trống điểm và tiêu chí rỗng đúng. |
+| Q12, A và B đều bị bác bỏ, đã chấm đủ | empty_ground_truth | R = 0, chỉ tính đúng khi kết quả rỗng. |
+| Không có phiếu hoặc mới chấm một phần | incomplete_pool | Hoãn công bố điểm. |
+| Kết quả có đoạn chưa được chấm | unjudged_prediction | Bổ sung phán xét trước khi tính. |
+| Mọi phán xét đã rõ, có đáp án | ok | Ghép mỗi lần xảy ra tối đa một lần. Trả thiếu vẫn chia K. |
+
+Nếu có một phán xét unknown trong tập tham chiếu, ưu tiên hoãn cả câu kể cả khi nó nằm ngoài top K. Bộ chấm kiểm mã đoạn đã chuẩn hóa theo nguồn và camera, từ chối trùng mã giữa các cảnh. Câu mơ hồ được phân luồng trước khi chấm. [Mã và 15 bài kiểm tra](../T4-03/test_phase1.py) · [Kết quả minh họa](../Phase-1.md).
+
 [Điều phối](README.md) · [Phiếu chấm trống](../T4-04.md#phieu) · [Tình huống kiểm tra](04-truy-van.md) · [Biên bản nghiên cứu](05-bao-cao.md#tong-hop)
 
 **T4-04** chủ trì. T4-01 kiểm tra mô tả, T4-02 tính lại chỉ số xếp hạng, T4-03 xác nhận mốc và cách mở đoạn. Đây là đề xuất cần thử chấm trước khi chốt.

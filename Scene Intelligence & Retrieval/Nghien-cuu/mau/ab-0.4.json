@@ -1,0 +1,291 @@
+[
+  {
+    "schema_version": "0.4",
+    "taxonomy_version": "0.4",
+    "language": "vi",
+    "description_origin": "script",
+    "dataset_id": "synthetic",
+    "dataset_version": "demo-day1",
+    "scene_id": "SIM-A",
+    "segment_id": "A",
+    "sensor_id": "CAM_FRONT_DEMO",
+    "is_synthetic": true,
+    "time_basis": "scene_relative",
+    "start_us": 0,
+    "end_us": 3000000,
+    "representative_frame_idx": 2,
+    "frames": [
+      {
+        "frame_idx": 0,
+        "timestamp_us": 0,
+        "frame_id": "SIM-A-F00"
+      },
+      {
+        "frame_idx": 1,
+        "timestamp_us": 1000000,
+        "frame_id": "SIM-A-F01"
+      },
+      {
+        "frame_idx": 2,
+        "timestamp_us": 2000000,
+        "frame_id": "SIM-A-F02"
+      }
+    ],
+    "scenario_groups": [],
+    "challenge_reasons": [],
+    "rare_tag": null,
+    "observation": {
+      "observation_text": "Một người đi bộ đứng cạnh vạch ở mép vỉa hè. Ở giây thứ nhất, người đó bước lên sọc đầu tiên. Sau đó, người này tiếp tục đi qua đường trên vạch. Khi đoạn kết thúc, người này vẫn còn trên vạch.",
+      "objects": [
+        {
+          "agent_id": "P01",
+          "label": "pedestrian",
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "rule",
+            "ref": "SIM-A/0.2",
+            "frame_indices": [
+              0,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "ego": {
+        "event_id": "ego-0",
+        "ego_motion_available": false,
+        "ego_behavior": null,
+        "start_us": null,
+        "end_us": null,
+        "evidence_status": "unknown",
+        "provenance": {
+          "source_type": "missing",
+          "ref": "no-aligned-ego",
+          "frame_indices": [
+            1
+          ]
+        }
+      },
+      "event_intervals": [
+        {
+          "event_id": "A-1",
+          "label": "standing_by_crosswalk",
+          "actor_id": "P01",
+          "target_id": null,
+          "tracklet_ids": [
+            "P01-t1"
+          ],
+          "start_us": null,
+          "end_us": 1000000,
+          "observed_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 1000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "rule",
+            "ref": "SIM-A/0.2",
+            "frame_indices": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "event_id": "A-2",
+          "label": "crossing_on_crosswalk",
+          "actor_id": "P01",
+          "target_id": null,
+          "tracklet_ids": [
+            "P01-t1"
+          ],
+          "start_us": 1000000,
+          "end_us": null,
+          "observed_intervals": [
+            {
+              "start_us": 1000000,
+              "end_us": 3000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "rule",
+            "ref": "SIM-A/0.2",
+            "frame_indices": [
+              0,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "agent_interaction": [],
+      "traffic_conditions": [],
+      "traffic_control": [
+        {
+          "event_id": "Z01",
+          "label": "crosswalk",
+          "actor_id": null,
+          "target_id": null,
+          "tracklet_ids": [],
+          "start_us": 0,
+          "end_us": 3000000,
+          "observed_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 3000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "rule",
+            "ref": "SIM-A/0.2",
+            "frame_indices": [
+              0,
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    "recommended_ego_action": null
+  },
+  {
+    "schema_version": "0.4",
+    "taxonomy_version": "0.4",
+    "language": "vi",
+    "description_origin": "script",
+    "dataset_id": "synthetic",
+    "dataset_version": "demo-day1",
+    "scene_id": "SIM-B",
+    "segment_id": "B",
+    "sensor_id": "CAM_FRONT_DEMO",
+    "is_synthetic": true,
+    "time_basis": "scene_relative",
+    "start_us": 0,
+    "end_us": 3000000,
+    "representative_frame_idx": 2,
+    "frames": [
+      {
+        "frame_idx": 0,
+        "timestamp_us": 0,
+        "frame_id": "SIM-B-F00"
+      },
+      {
+        "frame_idx": 1,
+        "timestamp_us": 1000000,
+        "frame_id": "SIM-B-F01"
+      },
+      {
+        "frame_idx": 2,
+        "timestamp_us": 2000000,
+        "frame_id": "SIM-B-F02"
+      }
+    ],
+    "scenario_groups": [],
+    "challenge_reasons": [],
+    "rare_tag": null,
+    "observation": {
+      "observation_text": "Một người đứng cạnh vạch ở mép vỉa hè suốt ba giây. Trong đoạn này, người đó chưa bước xuống đường.",
+      "objects": [
+        {
+          "agent_id": "P02",
+          "label": "pedestrian",
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "rule",
+            "ref": "SIM-B/0.2",
+            "frame_indices": [
+              0,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "ego": {
+        "event_id": "ego-0",
+        "ego_motion_available": false,
+        "ego_behavior": null,
+        "start_us": null,
+        "end_us": null,
+        "evidence_status": "unknown",
+        "provenance": {
+          "source_type": "missing",
+          "ref": "no-aligned-ego",
+          "frame_indices": [
+            1
+          ]
+        }
+      },
+      "event_intervals": [
+        {
+          "event_id": "B-1",
+          "label": "standing_by_crosswalk",
+          "actor_id": "P02",
+          "target_id": null,
+          "tracklet_ids": [
+            "P02-t1"
+          ],
+          "start_us": null,
+          "end_us": null,
+          "observed_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 3000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "rule",
+            "ref": "SIM-B/0.2",
+            "frame_indices": [
+              0,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "agent_interaction": [],
+      "traffic_conditions": [],
+      "traffic_control": [
+        {
+          "event_id": "Z01",
+          "label": "crosswalk",
+          "actor_id": null,
+          "target_id": null,
+          "tracklet_ids": [],
+          "start_us": 0,
+          "end_us": 3000000,
+          "observed_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 3000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "rule",
+            "ref": "SIM-B/0.2",
+            "frame_indices": [
+              0,
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    "recommended_ego_action": null
+  }
+]

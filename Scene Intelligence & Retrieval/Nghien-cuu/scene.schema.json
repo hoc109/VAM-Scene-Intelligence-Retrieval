@@ -1,237 +1,1059 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Team 4 · Bản ghi quan sát của một đoạn",
-  "description": "Thời gian tính bằng microgiây từ đầu cảnh, khoảng gồm đầu và loại trừ cuối. Đối chiếu các khóa, nội dung và tính hợp lệ của thời gian theo 02-schema.md.",
+  "title": "Team 4 · Scene window v0.4",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "schema_version",
-    "taxonomy_version",
     "dataset_id",
     "dataset_version",
-    "scene_id",
-    "segment_id",
-    "sensor_id",
     "is_synthetic",
+    "scene_id",
+    "sensor_id",
+    "segment_id",
     "start_us",
     "end_us",
-    "representative_frame_id",
-    "description_origin",
-    "language",
-    "caption",
-    "entities",
-    "context",
-    "controls",
-    "events",
-    "gaps",
-    "evidence",
-    "ego_observed",
-    "ego_recommendation"
+    "representative_frame_idx",
+    "frames",
+    "scenario_groups",
+    "challenge_reasons",
+    "rare_tag",
+    "observation",
+    "recommended_ego_action"
   ],
   "properties": {
-    "schema_version": {"enum":["0.1","0.2"]},
-    "taxonomy_version": {"$ref":"#/$defs/text"},
-    "dataset_id": {"$ref":"#/$defs/text"},
-    "dataset_version": {"$ref":"#/$defs/text"},
-    "scene_id": {"$ref":"#/$defs/text"},
-    "segment_id": {"$ref":"#/$defs/text"},
-    "sensor_id": {"$ref":"#/$defs/text"},
-    "is_synthetic": {"type":"boolean"},
-    "start_us": {"$ref":"#/$defs/us"},
-    "end_us": {"$ref":"#/$defs/us"},
-    "representative_frame_id": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
-    "description_origin": {"$ref":"#/$defs/text"},
-    "language": {"enum":["vi","en"]},
-    "caption": {"$ref":"#/$defs/text"},
-    "captions_i18n": {"$ref":"#/$defs/i18n_text"},
-    "entities": {"type":"array","items":{"$ref":"#/$defs/entity"}},
-    "context": {"type":"array","items":{"$ref":"#/$defs/attribute"}},
-    "controls": {"type":"array","items":{"$ref":"#/$defs/control"}},
-    "events": {"type":"array","items":{"$ref":"#/$defs/event"}},
-    "gaps": {"type":"array","items":{"$ref":"#/$defs/gap"}},
-    "evidence": {"type":"array","items":{"$ref":"#/$defs/evidence"},"minItems":1},
-    "ego_observed": {"$ref":"#/$defs/ego"},
-    "ego_recommendation": {"anyOf":[{"type":"null"},{"$ref":"#/$defs/recommendation"}]},
-    "extensions": {"type":"object"}
-  },
-  "additionalProperties": false,
-  "if": {"properties":{"schema_version":{"const":"0.2"}}},
-  "then": {
-    "required": ["extensions"],
-    "properties": {
-      "taxonomy_version": {"const":"0.2"},
-      "language": {"enum":["vi","en"]},
-      "events": {"items":{"properties":{"label":{"pattern":"^E(0[1-9]|10)$"}}}},
-      "extensions": {
-        "type": "object",
-        "required": ["claims","vehicle_interaction"],
-        "properties": {
-          "claims": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "object",
-              "required": ["text","evidence_ids"],
-              "properties": {
-                "text": {"$ref":"#/$defs/text"},
-                "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true}
-              },
-              "additionalProperties": false
-            }
-          },
-          "vehicle_interaction": {"$ref":"#/$defs/attribute"}
+    "schema_version": {
+      "const": "0.4"
+    },
+    "dataset_id": {
+      "enum": [
+        "synthetic",
+        "bdd100k",
+        "covla",
+        "waymo_e2e"
+      ]
+    },
+    "dataset_version": {
+      "$ref": "#/$defs/id"
+    },
+    "is_synthetic": {
+      "type": "boolean"
+    },
+    "scene_id": {
+      "$ref": "#/$defs/id"
+    },
+    "sensor_id": {
+      "$ref": "#/$defs/id"
+    },
+    "segment_id": {
+      "$ref": "#/$defs/id"
+    },
+    "start_us": {
+      "$ref": "#/$defs/timeOrNull"
+    },
+    "end_us": {
+      "$ref": "#/$defs/timeOrNull"
+    },
+    "representative_frame_idx": {
+      "$ref": "#/$defs/uint"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frame"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "scenario_groups": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "normal",
+          "rare",
+          "challenging",
+          "interaction-heavy"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "challenge_reasons": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "occlusion",
+          "low_visibility",
+          "ambiguous_id"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "rare_tag": {
+      "oneOf": [
+        {
+          "const": null
         },
-        "additionalProperties": false
-      }
+        {
+          "$ref": "#/$defs/rarity"
+        }
+      ]
+    },
+    "observation": {
+      "$ref": "#/$defs/observation"
+    },
+    "recommended_ego_action": {
+      "oneOf": [
+        {
+          "const": null
+        },
+        {
+          "$ref": "#/$defs/advice"
+        }
+      ]
+    },
+    "time_basis": {
+      "enum": [
+        "scene_relative",
+        "snapshot"
+      ],
+      "default": "scene_relative"
+    },
+    "language": {
+      "enum": [
+        "vi",
+        "en"
+      ]
+    },
+    "taxonomy_version": {
+      "const": "0.4"
+    },
+    "description_origin": {
+      "enum": [
+        "script",
+        "source_annotation",
+        "rule",
+        "manual",
+        "model"
+      ]
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "dataset_id": {
+            "const": "synthetic"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "is_synthetic": {
+            "const": true
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "is_synthetic": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scenario_groups": {
+            "contains": {
+              "const": "rare"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rare_tag": {
+            "$ref": "#/$defs/rarity"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rare_tag": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scenario_groups": {
+            "contains": {
+              "const": "challenging"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "challenge_reasons": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "challenge_reasons": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scenario_groups": {
+            "contains": {
+              "const": "interaction-heavy"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observation": {
+            "properties": {
+              "agent_interaction": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scenario_groups": {
+            "contains": {
+              "const": "normal"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scenario_groups": {
+            "maxItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "time_basis"
+        ],
+        "properties": {
+          "time_basis": {
+            "const": "snapshot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "start_us": {
+            "const": null
+          },
+          "end_us": {
+            "const": null
+          },
+          "frames": {
+            "items": {
+              "properties": {
+                "timestamp_us": {
+                  "const": null
+                }
+              }
+            },
+            "maxItems": 1
+          },
+          "observation": {
+            "properties": {
+              "event_intervals": {
+                "maxItems": 0
+              },
+              "agent_interaction": {
+                "maxItems": 0
+              },
+              "traffic_conditions": {
+                "maxItems": 0
+              },
+              "traffic_control": {
+                "maxItems": 0
+              },
+              "ego": {
+                "properties": {
+                  "evidence_status": {
+                    "const": "unknown"
+                  },
+                  "ego_motion_available": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "recommended_ego_action": {
+            "const": null
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "start_us": {
+            "$ref": "#/$defs/uint"
+          },
+          "end_us": {
+            "$ref": "#/$defs/uint"
+          },
+          "frames": {
+            "items": {
+              "properties": {
+                "timestamp_us": {
+                  "$ref": "#/$defs/uint"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
-    "text": {"type":"string","pattern":"\\S"},
-    "i18n_text": {
-      "type": "object",
-      "properties": {
-        "vi": {"$ref":"#/$defs/text"},
-        "en": {"$ref":"#/$defs/text"}
-      },
-      "minProperties": 1,
-      "additionalProperties": false
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
     },
-    "us": {"type":"integer","minimum":0},
-    "entity": {
-      "type": "object",
-      "required": ["entity_id","kind","evidence_ids"],
-      "properties": {
-        "entity_id": {"$ref":"#/$defs/text"},
-        "kind": {"$ref":"#/$defs/text"},
-        "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true}
-      },
-      "additionalProperties": false
-    },
-    "attribute": {
-      "type": "object",
-      "required": ["name","value","status","start_us","end_us","evidence_ids"],
-      "properties": {
-        "name": {"$ref":"#/$defs/text"},
-        "value": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
-        "status": {"enum":["observed","absent","unknown","not_applicable"]},
-        "start_us": {"$ref":"#/$defs/us"},
-        "end_us": {"$ref":"#/$defs/us"},
-        "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"uniqueItems":true}
-      },
-      "additionalProperties": false,
-      "allOf": [
+    "idOrNull": {
+      "oneOf": [
         {
-          "if": {"properties":{"status":{"enum":["observed","absent"]}}},
-          "then": {"properties":{"value":{"$ref":"#/$defs/text"},"evidence_ids":{"minItems":1}}},
-          "else": {"properties":{"value":{"type":"null"}}}
+          "const": null
+        },
+        {
+          "$ref": "#/$defs/id"
         }
       ]
     },
-    "control": {
-      "type": "object",
-      "required": ["entity_id","name","applies_to","value","status","start_us","end_us","evidence_ids"],
-      "properties": {
-        "entity_id": {"$ref":"#/$defs/text"},
-        "name": {"$ref":"#/$defs/text"},
-        "applies_to": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
-        "value": {"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
-        "status": {"enum":["observed","absent","unknown","not_applicable"]},
-        "start_us": {"$ref":"#/$defs/us"},
-        "end_us": {"$ref":"#/$defs/us"},
-        "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"uniqueItems":true}
-      },
-      "additionalProperties": false,
-      "allOf": [
+    "uint": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timeOrNull": {
+      "oneOf": [
         {
-          "if": {"properties":{"status":{"enum":["observed","absent"]}}},
-          "then": {"properties":{"value":{"$ref":"#/$defs/text"},"evidence_ids":{"minItems":1}}},
-          "else": {"properties":{"value":{"type":"null"}}}
+          "const": null
+        },
+        {
+          "$ref": "#/$defs/uint"
         }
       ]
     },
-    "event": {
+    "status": {
+      "enum": [
+        "supported",
+        "contradicted",
+        "unknown"
+      ]
+    },
+    "frame": {
       "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame_idx",
+        "frame_id",
+        "timestamp_us"
+      ],
+      "properties": {
+        "frame_idx": {
+          "$ref": "#/$defs/uint"
+        },
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "timestamp_us": {
+          "$ref": "#/$defs/timeOrNull"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "ref",
+        "frame_indices"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "manual",
+            "source_annotation",
+            "model",
+            "rule",
+            "telemetry",
+            "missing"
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "frame_indices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uint"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "rarity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "cohort",
+        "positive",
+        "eligible",
+        "threshold"
+      ],
+      "properties": {
+        "code": {
+          "const": "occluded_entry"
+        },
+        "cohort": {
+          "$ref": "#/$defs/id"
+        },
+        "positive": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eligible": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "threshold": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "bounds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/uint"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_id",
+        "label",
+        "evidence_status",
+        "provenance"
+      ],
+      "properties": {
+        "agent_id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "enum": [
+            "pedestrian",
+            "car",
+            "motorcycle",
+            "truck",
+            "bus",
+            "bicycle",
+            "rider",
+            "object",
+            "train",
+            "other_person",
+            "other_vehicle",
+            "trailer"
+          ]
+        },
+        "evidence_status": {
+          "$ref": "#/$defs/status"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evidence_status": {
+                "enum": [
+                  "supported",
+                  "contradicted"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "source_type": {
+                    "not": {
+                      "const": "missing"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "observed_interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_us",
+        "end_us"
+      ],
+      "properties": {
+        "start_us": {
+          "$ref": "#/$defs/uint"
+        },
+        "end_us": {
+          "$ref": "#/$defs/uint"
+        }
+      }
+    },
+    "gap_interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start_us",
+        "end_us",
+        "reason"
+      ],
+      "properties": {
+        "start_us": {
+          "$ref": "#/$defs/uint"
+        },
+        "end_us": {
+          "$ref": "#/$defs/uint"
+        },
+        "reason": {
+          "enum": [
+            "occlusion",
+            "missing_frame",
+            "lost_track"
+          ]
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
       "required": [
         "event_id",
         "label",
-        "subject_id",
-        "relations",
+        "actor_id",
+        "target_id",
         "start_us",
         "end_us",
-        "evidence_ids",
-        "left_censored",
-        "right_censored"
+        "tracklet_ids",
+        "observed_intervals",
+        "gap_intervals",
+        "evidence_status",
+        "provenance"
       ],
       "properties": {
-        "event_id": {"$ref":"#/$defs/text"},
-        "label": {"$ref":"#/$defs/text"},
-        "subject_id": {"$ref":"#/$defs/text"},
-        "relations": {
+        "event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/id"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/idOrNull"
+        },
+        "target_id": {
+          "$ref": "#/$defs/idOrNull"
+        },
+        "start_us": {
+          "$ref": "#/$defs/timeOrNull"
+        },
+        "end_us": {
+          "$ref": "#/$defs/timeOrNull"
+        },
+        "start_bounds_us": {
+          "$ref": "#/$defs/bounds"
+        },
+        "end_bounds_us": {
+          "$ref": "#/$defs/bounds"
+        },
+        "tracklet_ids": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": ["role","entity_id"],
-            "properties": {"role":{"$ref":"#/$defs/text"},"entity_id":{"$ref":"#/$defs/text"}},
-            "additionalProperties": false
-          }
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
         },
-        "start_us": {"$ref":"#/$defs/us"},
-        "end_us": {"$ref":"#/$defs/us"},
-        "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true},
-        "left_censored": {"type":"boolean"},
-        "right_censored": {"type":"boolean"}
+        "observed_intervals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observed_interval"
+          },
+          "uniqueItems": true
+        },
+        "gap_intervals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gap_interval"
+          },
+          "uniqueItems": true
+        },
+        "evidence_status": {
+          "$ref": "#/$defs/status"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       },
-      "additionalProperties": false
-    },
-    "gap": {
-      "type": "object",
-      "required": ["subject_id","start_us","end_us","reason"],
-      "properties": {
-        "subject_id": {"$ref":"#/$defs/text"},
-        "start_us": {"$ref":"#/$defs/us"},
-        "end_us": {"$ref":"#/$defs/us"},
-        "reason": {"$ref":"#/$defs/text"}
-      },
-      "additionalProperties": false
-    },
-    "evidence": {
-      "type": "object",
-      "required": ["evidence_id","source_kind","source_ref","timestamp_us","detail"],
-      "properties": {
-        "evidence_id": {"$ref":"#/$defs/text"},
-        "source_kind": {"$ref":"#/$defs/text"},
-        "source_ref": {"$ref":"#/$defs/text"},
-        "timestamp_us": {"$ref":"#/$defs/us"},
-        "detail": {"$ref":"#/$defs/text"}
-      },
-      "additionalProperties": false
-    },
-    "ego": {
-      "type": "object",
-      "required": ["status","event_ids","reason"],
-      "properties": {
-        "status": {"enum":["observed","absent","unknown","not_applicable"]},
-        "event_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"uniqueItems":true},
-        "reason": {"$ref":"#/$defs/text"}
-      },
-      "additionalProperties": false,
       "allOf": [
         {
-          "if": {"properties":{"status":{"const":"observed"}}},
-          "then": {"properties":{"event_ids":{"minItems":1}}},
-          "else": {"properties":{"event_ids":{"maxItems":0}}}
+          "if": {
+            "properties": {
+              "evidence_status": {
+                "enum": [
+                  "supported",
+                  "contradicted"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "source_type": {
+                    "not": {
+                      "const": "missing"
+                    }
+                  }
+                }
+              },
+              "observed_intervals": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actor_id": {
+                "type": "string"
+              },
+              "evidence_status": {
+                "const": "supported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tracklet_ids": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actor_id": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tracklet_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "red_light",
+                  "turns_green"
+                ]
+              },
+              "evidence_status": {
+                "const": "supported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
         }
       ]
     },
-    "recommendation": {
+    "ego": {
       "type": "object",
-      "required": ["text","status","evidence_ids"],
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "ego_motion_available",
+        "ego_behavior",
+        "start_us",
+        "end_us",
+        "evidence_status",
+        "provenance"
+      ],
       "properties": {
-        "text": {"$ref":"#/$defs/text"},
-        "text_i18n": {"$ref":"#/$defs/i18n_text"},
-        "status": {"$ref":"#/$defs/text"},
-        "evidence_ids": {"type":"array","items":{"$ref":"#/$defs/text"},"minItems":1,"uniqueItems":true}
+        "event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "ego_motion_available": {
+          "type": "boolean"
+        },
+        "ego_behavior": {
+          "enum": [
+            null,
+            "decelerating",
+            "steady_speed",
+            "stop",
+            "resume_motion"
+          ]
+        },
+        "start_us": {
+          "$ref": "#/$defs/timeOrNull"
+        },
+        "end_us": {
+          "$ref": "#/$defs/timeOrNull"
+        },
+        "evidence_status": {
+          "enum": [
+            "supported",
+            "unknown"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       },
-      "additionalProperties": false
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ego_motion_available": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ego_behavior": {
+                "const": null
+              },
+              "evidence_status": {
+                "const": "unknown"
+              },
+              "start_us": {
+                "const": null
+              },
+              "end_us": {
+                "const": null
+              },
+              "provenance": {
+                "properties": {
+                  "source_type": {
+                    "const": "missing"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "source_type": {
+                    "const": "telemetry"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_status": {
+                "const": "supported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ego_motion_available": {
+                "const": true
+              },
+              "ego_behavior": {
+                "type": "string"
+              },
+              "start_us": {
+                "$ref": "#/$defs/uint"
+              },
+              "end_us": {
+                "$ref": "#/$defs/uint"
+              },
+              "provenance": {
+                "properties": {
+                  "source_type": {
+                    "const": "telemetry"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "ego_behavior": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_text",
+        "objects",
+        "event_intervals",
+        "agent_interaction",
+        "traffic_conditions",
+        "traffic_control",
+        "ego"
+      ],
+      "properties": {
+        "observation_text": {
+          "type": "string"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object"
+          }
+        },
+        "event_intervals": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/fact"
+              },
+              {
+                "properties": {
+                  "label": {
+                    "enum": [
+                      "standing_by_crosswalk",
+                      "crossing_on_crosswalk",
+                      "emerge_from_occlusion",
+                      "cut_in",
+                      "stop",
+                      "reached_opposite_curb",
+                      "decelerating",
+                      "resume_motion",
+                      "fall_from_vehicle",
+                      "avoid_object"
+                    ]
+                  },
+                  "actor_id": {
+                    "$ref": "#/$defs/id"
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "label": {
+                      "enum": [
+                        "fall_from_vehicle",
+                        "avoid_object"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "if": {
+                    "properties": {
+                      "evidence_status": {
+                        "const": "supported"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "target_id": {
+                        "$ref": "#/$defs/id"
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "target_id": {
+                      "const": null
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "agent_interaction": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/fact"
+              },
+              {
+                "properties": {
+                  "label": {
+                    "enum": [
+                      "cuts_in_front_of",
+                      "stops_near_pedestrian"
+                    ]
+                  },
+                  "actor_id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "target_id": {
+                    "$ref": "#/$defs/id"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "traffic_conditions": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/fact"
+              },
+              {
+                "properties": {
+                  "label": {
+                    "enum": [
+                      "rain",
+                      "dense_traffic"
+                    ]
+                  },
+                  "actor_id": {
+                    "const": null
+                  },
+                  "target_id": {
+                    "const": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "traffic_control": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/fact"
+              },
+              {
+                "properties": {
+                  "label": {
+                    "enum": [
+                      "red_light",
+                      "crosswalk",
+                      "turns_green"
+                    ]
+                  },
+                  "actor_id": {
+                    "const": null
+                  },
+                  "target_id": {
+                    "$ref": "#/$defs/idOrNull"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "ego": {
+          "$ref": "#/$defs/ego"
+        }
+      }
+    },
+    "advice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "condition",
+        "reason_event_ids",
+        "review_status"
+      ],
+      "properties": {
+        "action": {
+          "enum": [
+            "consider_yielding",
+            "review_clearance"
+          ]
+        },
+        "condition": {
+          "$ref": "#/$defs/id"
+        },
+        "reason_event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "review_status": {
+          "enum": [
+            "pending",
+            "reviewed"
+          ]
+        }
+      }
     }
   }
 }

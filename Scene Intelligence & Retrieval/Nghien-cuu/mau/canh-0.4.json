@@ -1,0 +1,625 @@
+[
+  {
+    "schema_version": "0.4",
+    "dataset_id": "synthetic",
+    "dataset_version": "fixture-v1",
+    "is_synthetic": true,
+    "scene_id": "S-N",
+    "sensor_id": "front",
+    "segment_id": "S-N-01",
+    "start_us": 0,
+    "end_us": 4000000,
+    "representative_frame_idx": 2,
+    "frames": [
+      {
+        "frame_idx": 0,
+        "frame_id": "f00",
+        "timestamp_us": 0
+      },
+      {
+        "frame_idx": 1,
+        "frame_id": "f01",
+        "timestamp_us": 1000000
+      },
+      {
+        "frame_idx": 2,
+        "frame_id": "f02",
+        "timestamp_us": 2000000
+      },
+      {
+        "frame_idx": 3,
+        "frame_id": "f03",
+        "timestamp_us": 3000000
+      }
+    ],
+    "scenario_groups": [
+      "normal"
+    ],
+    "challenge_reasons": [],
+    "rare_tag": null,
+    "observation": {
+      "observation_text": "Người p1 đứng cạnh vạch rồi đi trên vạch.",
+      "objects": [
+        {
+          "agent_id": "p1",
+          "label": "pedestrian",
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "p1",
+            "frame_indices": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "event_intervals": [
+        {
+          "event_id": "n1",
+          "label": "standing_by_crosswalk",
+          "actor_id": "p1",
+          "target_id": null,
+          "start_us": 0,
+          "end_us": 2000000,
+          "tracklet_ids": [
+            "p1-t1"
+          ],
+          "observed_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 2000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "n1",
+            "frame_indices": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "event_id": "n2",
+          "label": "crossing_on_crosswalk",
+          "actor_id": "p1",
+          "target_id": null,
+          "start_us": 2000000,
+          "end_us": 4000000,
+          "tracklet_ids": [
+            "p1-t1"
+          ],
+          "observed_intervals": [
+            {
+              "start_us": 2000000,
+              "end_us": 4000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "n2",
+            "frame_indices": [
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "agent_interaction": [],
+      "traffic_conditions": [],
+      "traffic_control": [
+        {
+          "event_id": "z1",
+          "label": "crosswalk",
+          "actor_id": null,
+          "target_id": null,
+          "start_us": 0,
+          "end_us": 4000000,
+          "tracklet_ids": [],
+          "observed_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 4000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "z1",
+            "frame_indices": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "ego": {
+        "event_id": "g1",
+        "ego_motion_available": false,
+        "ego_behavior": null,
+        "start_us": null,
+        "end_us": null,
+        "evidence_status": "unknown",
+        "provenance": {
+          "source_type": "missing",
+          "ref": "no-motion-channel",
+          "frame_indices": [
+            2
+          ]
+        }
+      }
+    },
+    "recommended_ego_action": null
+  },
+  {
+    "schema_version": "0.4",
+    "dataset_id": "synthetic",
+    "dataset_version": "fixture-v1",
+    "is_synthetic": true,
+    "scene_id": "S-R",
+    "sensor_id": "front",
+    "segment_id": "S-R-01",
+    "start_us": 0,
+    "end_us": 4000000,
+    "representative_frame_idx": 2,
+    "frames": [
+      {
+        "frame_idx": 0,
+        "frame_id": "f00",
+        "timestamp_us": 0
+      },
+      {
+        "frame_idx": 1,
+        "frame_id": "f01",
+        "timestamp_us": 1000000
+      },
+      {
+        "frame_idx": 2,
+        "frame_id": "f02",
+        "timestamp_us": 2000000
+      },
+      {
+        "frame_idx": 3,
+        "frame_id": "f03",
+        "timestamp_us": 3000000
+      }
+    ],
+    "scenario_groups": [
+      "rare",
+      "challenging"
+    ],
+    "challenge_reasons": [
+      "occlusion"
+    ],
+    "rare_tag": {
+      "code": "occluded_entry",
+      "cohort": "simulated-reference-01",
+      "positive": 1,
+      "eligible": 100,
+      "threshold": 0.02
+    },
+    "observation": {
+      "observation_text": "Người p1 lộ ra từ sau vật che rồi đi trên vạch.",
+      "objects": [
+        {
+          "agent_id": "p1",
+          "label": "pedestrian",
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "p1",
+            "frame_indices": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "event_intervals": [
+        {
+          "event_id": "r1",
+          "label": "emerge_from_occlusion",
+          "actor_id": "p1",
+          "target_id": null,
+          "start_us": 1000000,
+          "end_us": 2000000,
+          "tracklet_ids": [
+            "p1-t1"
+          ],
+          "observed_intervals": [
+            {
+              "start_us": 1000000,
+              "end_us": 2000000
+            }
+          ],
+          "gap_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 1000000,
+              "reason": "occlusion"
+            }
+          ],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "r1",
+            "frame_indices": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "event_id": "r2",
+          "label": "crossing_on_crosswalk",
+          "actor_id": "p1",
+          "target_id": null,
+          "start_us": 2000000,
+          "end_us": 4000000,
+          "tracklet_ids": [
+            "p1-t1"
+          ],
+          "observed_intervals": [
+            {
+              "start_us": 2000000,
+              "end_us": 4000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "r2",
+            "frame_indices": [
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "agent_interaction": [],
+      "traffic_conditions": [],
+      "traffic_control": [
+        {
+          "event_id": "z1",
+          "label": "crosswalk",
+          "actor_id": null,
+          "target_id": null,
+          "start_us": 0,
+          "end_us": 4000000,
+          "tracklet_ids": [],
+          "observed_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 4000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "z1",
+            "frame_indices": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "ego": {
+        "event_id": "g1",
+        "ego_motion_available": false,
+        "ego_behavior": null,
+        "start_us": null,
+        "end_us": null,
+        "evidence_status": "unknown",
+        "provenance": {
+          "source_type": "missing",
+          "ref": "no-motion-channel",
+          "frame_indices": [
+            2
+          ]
+        }
+      }
+    },
+    "recommended_ego_action": {
+      "action": "review_clearance",
+      "condition": "Nếu vùng trước vạch còn khuất khi p1 xuất hiện",
+      "reason_event_ids": [
+        "r1"
+      ],
+      "review_status": "pending"
+    }
+  },
+  {
+    "schema_version": "0.4",
+    "dataset_id": "synthetic",
+    "dataset_version": "fixture-v1",
+    "is_synthetic": true,
+    "scene_id": "S-C",
+    "sensor_id": "front",
+    "segment_id": "S-C-01",
+    "start_us": 0,
+    "end_us": 4000000,
+    "representative_frame_idx": 2,
+    "frames": [
+      {
+        "frame_idx": 0,
+        "frame_id": "f00",
+        "timestamp_us": 0
+      },
+      {
+        "frame_idx": 1,
+        "frame_id": "f01",
+        "timestamp_us": 1000000
+      },
+      {
+        "frame_idx": 2,
+        "frame_id": "f02",
+        "timestamp_us": 2000000
+      },
+      {
+        "frame_idx": 3,
+        "frame_id": "f03",
+        "timestamp_us": 3000000
+      }
+    ],
+    "scenario_groups": [
+      "interaction-heavy"
+    ],
+    "challenge_reasons": [],
+    "rare_tag": null,
+    "observation": {
+      "observation_text": "Xe máy m1 nhập làn trước Ego. Sau đó Ego giảm tốc. Ô tô c1 dừng gần người p1 khi p1 đang qua vạch.",
+      "objects": [
+        {
+          "agent_id": "p1",
+          "label": "pedestrian",
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "p1",
+            "frame_indices": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "agent_id": "m1",
+          "label": "motorcycle",
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "m1",
+            "frame_indices": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "agent_id": "c1",
+          "label": "car",
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "c1",
+            "frame_indices": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "event_intervals": [
+        {
+          "event_id": "c01",
+          "label": "cut_in",
+          "actor_id": "m1",
+          "target_id": null,
+          "start_us": 0,
+          "end_us": 2000000,
+          "tracklet_ids": [
+            "m1-t1"
+          ],
+          "observed_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 2000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "c01",
+            "frame_indices": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "event_id": "c02",
+          "label": "crossing_on_crosswalk",
+          "actor_id": "p1",
+          "target_id": null,
+          "start_us": 2000000,
+          "end_us": 4000000,
+          "tracklet_ids": [
+            "p1-t1"
+          ],
+          "observed_intervals": [
+            {
+              "start_us": 2000000,
+              "end_us": 4000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "c02",
+            "frame_indices": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "event_id": "c03",
+          "label": "stop",
+          "actor_id": "c1",
+          "target_id": null,
+          "start_us": 3000000,
+          "end_us": 4000000,
+          "tracklet_ids": [
+            "c1-t1"
+          ],
+          "observed_intervals": [
+            {
+              "start_us": 3000000,
+              "end_us": 4000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "c03",
+            "frame_indices": [
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "agent_interaction": [
+        {
+          "event_id": "i1",
+          "label": "cuts_in_front_of",
+          "actor_id": "m1",
+          "target_id": "ego",
+          "start_us": 0,
+          "end_us": 2000000,
+          "tracklet_ids": [
+            "m1-t1"
+          ],
+          "observed_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 2000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "i1",
+            "frame_indices": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "event_id": "i2",
+          "label": "stops_near_pedestrian",
+          "actor_id": "c1",
+          "target_id": "p1",
+          "start_us": 3000000,
+          "end_us": 4000000,
+          "tracklet_ids": [
+            "c1-t1"
+          ],
+          "observed_intervals": [
+            {
+              "start_us": 3000000,
+              "end_us": 4000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "i2",
+            "frame_indices": [
+              3
+            ]
+          }
+        }
+      ],
+      "traffic_conditions": [],
+      "traffic_control": [
+        {
+          "event_id": "z1",
+          "label": "crosswalk",
+          "actor_id": null,
+          "target_id": null,
+          "start_us": 0,
+          "end_us": 4000000,
+          "tracklet_ids": [],
+          "observed_intervals": [
+            {
+              "start_us": 0,
+              "end_us": 4000000
+            }
+          ],
+          "gap_intervals": [],
+          "evidence_status": "supported",
+          "provenance": {
+            "source_type": "manual",
+            "ref": "z1",
+            "frame_indices": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "ego": {
+        "event_id": "g1",
+        "ego_motion_available": true,
+        "ego_behavior": "decelerating",
+        "start_us": 2000000,
+        "end_us": 4000000,
+        "evidence_status": "supported",
+        "provenance": {
+          "source_type": "telemetry",
+          "ref": "sim-speed-01",
+          "frame_indices": [
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "recommended_ego_action": {
+      "action": "consider_yielding",
+      "condition": "Nếu p1 còn trên đường đi dự kiến",
+      "reason_event_ids": [
+        "c02"
+      ],
+      "review_status": "pending"
+    }
+  }
+]

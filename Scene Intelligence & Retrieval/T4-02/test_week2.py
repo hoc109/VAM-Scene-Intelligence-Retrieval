@@ -15,7 +15,7 @@ def read(name):
 
 class EvidenceTests(unittest.TestCase):
     def setUp(self):
-        self.schema = Draft202012Validator(read("scene.schema.json"))
+        self.schema = Draft202012Validator(read("scene-legacy.schema.json"))
         self.rows = read("mau/canh-0.2.json")
 
     def test_both_revisions_validate_and_keep_source_evidence(self):

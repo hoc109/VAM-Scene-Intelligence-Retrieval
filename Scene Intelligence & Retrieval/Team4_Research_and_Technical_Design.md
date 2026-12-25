@@ -10,10 +10,10 @@
 
 | Thuộc tính | Nội dung |
 |---|---|
-| Phiên bản | v1.0-rc1 · 24/12/2026 · Bản ứng viên trình mentor, `schema_version="0.4"` |
-| Trạng thái | Đã cập nhật thiết kế sau Technical Review. Đang chờ tái hiện trên commit bàn giao và rà tiêu chí với mentor. Hai PoC ở bước thiết kế và kiểm quy tắc trên mẫu giả lập. |
+| Phiên bản | v1.0-rc2 · Bản làm việc Phase 1, schema 0.4 |
+| Trạng thái | [Kết quả kiểm tra](Phase-1.md). Một PoC, hai luồng. Đã kiểm quy tắc trên ví dụ tự dựng và truy ngược trên 15 mẫu cá nhân. Chờ bàn giao và phản hồi mentor. |
 | Ranh giới làm việc độc lập | Cả năm nhóm triển khai độc lập trong sáu tuần. Team 4 tự chốt [chuẩn dữ liệu nội bộ](#ch09), tự xây và kiểm tra hai PoC, tự hiển thị kết quả cục bộ theo [DL17](#dl17). |
-| Mốc Git | Khi rà `078a35b` trên `main`, tệp thiết kế còn **untracked**. Chỉ tái hiện được từ clone sạch sau khi tệp đã được commit lên nhánh bàn giao. Ghi mã thật thay `<commit-v1.0>` khi nghiệm thu theo [§13.1](#startup). |
+| Mốc Git | main tại 6d31ebe đã tái hiện §13.1 trên bản sao sạch. Bản rc2 là thay đổi cục bộ, cần ghi mã mới khi bàn giao. |
 | Chủ trì | T4-01 · hiểu cảnh và mô tả. T4-02 · truy vấn và embedding. T4-03 · dữ liệu, chỉ mục và phát lại. T4-04 · trưởng nhóm, taxonomy và đánh giá. |
 | Kế hoạch | [README gốc](../README.md) · [Lịch 10 ngày](task.md#lich) · [Kế hoạch T4-04](T4-04.md#lich-lam-viec) · [Năm phần trình mentor](task.md#ban-giao) |
 | Bài tập Ngày 1 | [Hướng dẫn](Ngay-01/Huong-dan.md) · [Phiếu mẫu A/B/D](Ngay-01/Phieu-bai-toan.md) · [Bài giảng](Ngay-01/Bai-giang-5-khai-niem.md) · [CV01](T4-01/Day01/README.md) · [CV02](T4-02/Day01/README.md) |
@@ -44,7 +44,7 @@
 | [10](#ch10) | Query Types | Ngày 8 | 13 lượt dev, 36 lượt eval và REG-01 | T4-02 + T4-04 | 24/12/2026 · v1.0-rc1 |
 | [11](#ch11) | Evaluation Metrics | Ngày 9 | Đã tách hồi quy, chốt mẫu số nội bộ | T4-04 + T4-01/T4-02 | 24/12/2026 · v1.0-rc1 |
 | [12](#ch12) | Proposed Architecture | Ngày 10 | Đã cập nhật giao diện kiểm chứng | T4-03 + T4-01/T4-02 | 24/12/2026 · v1.0-rc1 |
-| [13](#ch13) | PoC Implementation Plan | Ngày 10 | Chờ chạy lại trên commit bàn giao | T4-04 + T4-03, cả nhóm rà | 24/12/2026 · v1.0-rc1 |
+| [13](#ch13) | PoC Implementation Plan | Ngày 10 | Đã chạy trên 6d31ebe và kiểm riêng bản làm việc | T4-04 + T4-03, cả nhóm rà | 24/12/2026 · v1.0-rc1 |
 | [14](#ch14) | References | Ngày 1–10 | Đã rà mã R1–R41, quyền dữ liệu còn mở | Tác giả từng mục, T4-04 rà | 24/12/2026 · v1.0-rc1 |
 
 Cột cuối ghi lần rà bản ứng viên. Chương 3 và 6 giữ nguyên nội dung. Trạng thái nghiệm thu dưới đây áp dụng cho thiết kế Tuần 2, tách riêng khỏi nghiệm thu PoC và các mốc BG.
@@ -59,10 +59,10 @@ Cột cuối ghi lần rà bản ứng viên. Chương 3 và 6 giữ nguyên n�
 | 2 | AI hiểu video giao thông bằng cách nào? | [2](#ch02), [3](#ch03), [4](#ch04), [5](#ch05), [6](#ch06) | Theo một người từ khung đến chuỗi hành động. Giải thích vì sao mất dấu ở mẫu D giới hạn kết luận. | Đạt |
 | 3 | Chọn mô hình nào và vì sao? | [7](#ch07), [12.3](#budget) | So đường CPU với nhánh tùy chọn, giới hạn quyền, số đã đo và giả định. | Đạt |
 | 4 | Một cảnh gồm những thông tin gì? | [2.2](#thanh-phan), [8](#ch08) | Chỉ ra nhãn, phản ví dụ và mẫu số hiếm của S-R. | Đạt |
-| 5 | Lưu cảnh theo cấu trúc nào? | [1.5](#vao-ra), [9](#ch09), [9.2](#schema) | Kiểm ba cảnh, telemetry và ca sai ở cả schema lẫn tầng đọc. So hai đoạn cùng đầu cuối có độ phủ khác nhau. | Chờ kiểm chứng lại trên commit bàn giao |
-| 6 | Người dùng tìm kiếm được gì? | [10](#ch10), [10.3](#gate) | Thử cặp đảo, D09/D10, D13, E19 và REG-01. Phân biệt hỏi lại, không khớp và thiếu bằng chứng. | Chờ kiểm chứng lại trên commit bàn giao |
-| 7 | Làm sao biết hệ thống hoạt động tốt? | [11](#ch11), [11.3](#metrics), [phiếu hiện có](T4-04.md#nghiem-thu) | Tính lại năm chỉ số theo §11.3, kiểm ca âm/dương và tách REG-01 khỏi eval. | Chờ kiểm chứng lại trên commit bàn giao |
-| 8 | Tuần 3 bắt đầu code từ đâu? | [12](#ch12), [13.1](#startup) | Kiểm Git và chạy lệnh đọc năm khối JSON, phân công P1, chốt đầu ra hai ngày đầu và lịch hai demo. | Chờ kiểm chứng lại trên commit bàn giao |
+| 5 | Lưu cảnh theo cấu trúc nào? | [1.5](#vao-ra), [9](#ch09), [9.2](#schema) | Kiểm ba cảnh, telemetry và ca sai ở cả schema lẫn tầng đọc. So hai đoạn cùng đầu cuối có độ phủ khác nhau. | Đạt phép thử cục bộ, chờ xác nhận bàn giao |
+| 6 | Người dùng tìm kiếm được gì? | [10](#ch10), [10.3](#gate) | Thử cặp đảo, D09/D10, D13, E19 và REG-01. Phân biệt hỏi lại, không khớp và thiếu bằng chứng. | Đạt phép thử cục bộ, chờ xác nhận bàn giao |
+| 7 | Làm sao biết hệ thống hoạt động tốt? | [11](#ch11), [11.3](#metrics), [phiếu hiện có](T4-04.md#nghiem-thu) | Tính lại năm chỉ số theo §11.3, kiểm ca âm/dương và tách REG-01 khỏi eval. | Đạt phép thử cục bộ, chờ xác nhận bàn giao |
+| 8 | Tuần 3 bắt đầu code từ đâu? | [12](#ch12), [13.1](#startup) | Kiểm Git và chạy lệnh đọc năm khối JSON, phân công P1, chốt đầu ra hai ngày đầu và lịch hai demo. | Đạt phép thử cục bộ, chờ xác nhận bàn giao |
 
 <a id="p1" name="p1"></a>
 
@@ -1017,6 +1017,8 @@ Tầng đọc kiểm thêm các quan hệ giữa trường, điều kiện gán 
 
 ### 9.2 JSON Schema Draft 2020-12
 
+Bản 0.4 dùng [tệp chuẩn](Nghien-cuu/scene.schema.json) và [kiểm tra tầng đọc](T4-03/scene04.py). Các ràng buộc thời gian ở 9.1 áp dụng cho scene_relative, cũng là mặc định của ba ví dụ cũ. Với snapshot chỉ lưu một ảnh trên một camera, khóa nguồn thật, thời gian và hai biên null. Không đưa snapshot vào phép so thứ tự. [Ánh xạ nhãn](Nghien-cuu/03-nhan-su-kien.md) bổ sung E01–E10. Bộ thử so trực tiếp cả năm khối dưới đây với các tệp cục bộ.
+
 **Ba phạm vi lưu trữ.** Bản ghi dưới đây chứa quan sát và một trường đề xuất riêng. Chỉ mục chỉ nhận khóa, mốc, nhãn nhóm đủ căn cứ và văn bản dựng lại từ các mệnh đề `supported`. Đối chiếu `observation_text` với chúng trước khi mã hóa để chặn khuyến nghị lọt vào câu. Giữ trạng thái chưa rõ trong kho chứng cứ để giải thích từ chối. Kết quả truy vấn lưu theo lần chạy, gồm khóa, khoảng, ID khớp, hạng, lý do và điểm nếu có, để điểm `null` khi chỉ lọc. Đáp án, điểm chấm và phần duyệt đề xuất ở ngoài chỉ mục. Không nối nguyên khối JSON làm đầu vào encoder.
 
 ```json
@@ -1044,221 +1046,915 @@ Tầng đọc kiểm thêm các quan hệ giữa trường, điều kiện gán 
     "recommended_ego_action"
   ],
   "properties": {
-    "schema_version": {"const":"0.4"},
-    "dataset_id": {"enum":["synthetic","bdd100k","covla","waymo_e2e"]},
-    "dataset_version": {"$ref":"#/$defs/id"},
-    "is_synthetic": {"type":"boolean"},
-    "scene_id": {"$ref":"#/$defs/id"},
-    "sensor_id": {"$ref":"#/$defs/id"},
-    "segment_id": {"$ref":"#/$defs/id"},
-    "start_us": {"$ref":"#/$defs/uint"},
-    "end_us": {"$ref":"#/$defs/uint"},
-    "representative_frame_idx": {"$ref":"#/$defs/uint"},
-    "frames": {"type":"array","items":{"$ref":"#/$defs/frame"},"minItems":1,"uniqueItems":true},
-    "scenario_groups": {"type":"array","items":{"enum":["normal","rare","challenging","interaction-heavy"]},"uniqueItems":true},
-    "challenge_reasons": {"type":"array","items":{"enum":["occlusion","low_visibility","ambiguous_id"]},"uniqueItems":true},
-    "rare_tag": {"oneOf":[{"const":null},{"$ref":"#/$defs/rarity"}]},
-    "observation": {"$ref":"#/$defs/observation"},
-    "recommended_ego_action": {"oneOf":[{"const":null},{"$ref":"#/$defs/advice"}]}
+    "schema_version": {
+      "const": "0.4"
+    },
+    "dataset_id": {
+      "enum": [
+        "synthetic",
+        "bdd100k",
+        "covla",
+        "waymo_e2e"
+      ]
+    },
+    "dataset_version": {
+      "$ref": "#/$defs/id"
+    },
+    "is_synthetic": {
+      "type": "boolean"
+    },
+    "scene_id": {
+      "$ref": "#/$defs/id"
+    },
+    "sensor_id": {
+      "$ref": "#/$defs/id"
+    },
+    "segment_id": {
+      "$ref": "#/$defs/id"
+    },
+    "start_us": {
+      "$ref": "#/$defs/timeOrNull"
+    },
+    "end_us": {
+      "$ref": "#/$defs/timeOrNull"
+    },
+    "representative_frame_idx": {
+      "$ref": "#/$defs/uint"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frame"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "scenario_groups": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "normal",
+          "rare",
+          "challenging",
+          "interaction-heavy"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "challenge_reasons": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "occlusion",
+          "low_visibility",
+          "ambiguous_id"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "rare_tag": {
+      "oneOf": [
+        {
+          "const": null
+        },
+        {
+          "$ref": "#/$defs/rarity"
+        }
+      ]
+    },
+    "observation": {
+      "$ref": "#/$defs/observation"
+    },
+    "recommended_ego_action": {
+      "oneOf": [
+        {
+          "const": null
+        },
+        {
+          "$ref": "#/$defs/advice"
+        }
+      ]
+    },
+    "time_basis": {
+      "enum": [
+        "scene_relative",
+        "snapshot"
+      ],
+      "default": "scene_relative"
+    },
+    "language": {
+      "enum": [
+        "vi",
+        "en"
+      ]
+    },
+    "taxonomy_version": {
+      "const": "0.4"
+    },
+    "description_origin": {
+      "enum": [
+        "script",
+        "source_annotation",
+        "rule",
+        "manual",
+        "model"
+      ]
+    }
   },
   "allOf": [
     {
-      "if": {"properties":{"dataset_id":{"const":"synthetic"}}},
-      "then": {"properties":{"is_synthetic":{"const":true}}},
-      "else": {"properties":{"is_synthetic":{"const":false}}}
+      "if": {
+        "properties": {
+          "dataset_id": {
+            "const": "synthetic"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "is_synthetic": {
+            "const": true
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "is_synthetic": {
+            "const": false
+          }
+        }
+      }
     },
     {
-      "if": {"properties":{"scenario_groups":{"contains":{"const":"rare"}}}},
-      "then": {"properties":{"rare_tag":{"$ref":"#/$defs/rarity"}}},
-      "else": {"properties":{"rare_tag":{"const":null}}}
+      "if": {
+        "properties": {
+          "scenario_groups": {
+            "contains": {
+              "const": "rare"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rare_tag": {
+            "$ref": "#/$defs/rarity"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rare_tag": {
+            "const": null
+          }
+        }
+      }
     },
     {
-      "if": {"properties":{"scenario_groups":{"contains":{"const":"challenging"}}}},
-      "then": {"properties":{"challenge_reasons":{"minItems":1}}},
-      "else": {"properties":{"challenge_reasons":{"maxItems":0}}}
+      "if": {
+        "properties": {
+          "scenario_groups": {
+            "contains": {
+              "const": "challenging"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "challenge_reasons": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "challenge_reasons": {
+            "maxItems": 0
+          }
+        }
+      }
     },
     {
-      "if": {"properties":{"scenario_groups":{"contains":{"const":"interaction-heavy"}}}},
-      "then": {"properties":{"observation":{"properties":{"agent_interaction":{"minItems":2}}}}}
+      "if": {
+        "properties": {
+          "scenario_groups": {
+            "contains": {
+              "const": "interaction-heavy"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observation": {
+            "properties": {
+              "agent_interaction": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      }
     },
     {
-      "if": {"properties":{"scenario_groups":{"contains":{"const":"normal"}}}},
-      "then": {"properties":{"scenario_groups":{"maxItems":1}}}
+      "if": {
+        "properties": {
+          "scenario_groups": {
+            "contains": {
+              "const": "normal"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scenario_groups": {
+            "maxItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "time_basis"
+        ],
+        "properties": {
+          "time_basis": {
+            "const": "snapshot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "start_us": {
+            "const": null
+          },
+          "end_us": {
+            "const": null
+          },
+          "frames": {
+            "items": {
+              "properties": {
+                "timestamp_us": {
+                  "const": null
+                }
+              }
+            },
+            "maxItems": 1
+          },
+          "observation": {
+            "properties": {
+              "event_intervals": {
+                "maxItems": 0
+              },
+              "agent_interaction": {
+                "maxItems": 0
+              },
+              "traffic_conditions": {
+                "maxItems": 0
+              },
+              "traffic_control": {
+                "maxItems": 0
+              },
+              "ego": {
+                "properties": {
+                  "evidence_status": {
+                    "const": "unknown"
+                  },
+                  "ego_motion_available": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "recommended_ego_action": {
+            "const": null
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "start_us": {
+            "$ref": "#/$defs/uint"
+          },
+          "end_us": {
+            "$ref": "#/$defs/uint"
+          },
+          "frames": {
+            "items": {
+              "properties": {
+                "timestamp_us": {
+                  "$ref": "#/$defs/uint"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
-    "id": {"type":"string","pattern":"\\S"},
-    "idOrNull": {"oneOf":[{"const":null},{"$ref":"#/$defs/id"}]},
-    "uint": {"type":"integer","minimum":0},
-    "timeOrNull": {"oneOf":[{"const":null},{"$ref":"#/$defs/uint"}]},
-    "status": {"enum":["supported","contradicted","unknown"]},
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "idOrNull": {
+      "oneOf": [
+        {
+          "const": null
+        },
+        {
+          "$ref": "#/$defs/id"
+        }
+      ]
+    },
+    "uint": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timeOrNull": {
+      "oneOf": [
+        {
+          "const": null
+        },
+        {
+          "$ref": "#/$defs/uint"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "supported",
+        "contradicted",
+        "unknown"
+      ]
+    },
     "frame": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["frame_idx","frame_id","timestamp_us"],
-      "properties": {"frame_idx":{"$ref":"#/$defs/uint"},"frame_id":{"$ref":"#/$defs/id"},"timestamp_us":{"$ref":"#/$defs/uint"}}
+      "required": [
+        "frame_idx",
+        "frame_id",
+        "timestamp_us"
+      ],
+      "properties": {
+        "frame_idx": {
+          "$ref": "#/$defs/uint"
+        },
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "timestamp_us": {
+          "$ref": "#/$defs/timeOrNull"
+        }
+      }
     },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_type","ref","frame_indices"],
+      "required": [
+        "source_type",
+        "ref",
+        "frame_indices"
+      ],
       "properties": {
-        "source_type": {"enum":["manual","source_annotation","model","rule","telemetry","missing"]},
-        "ref": {"$ref":"#/$defs/id"},
-        "frame_indices": {"type":"array","items":{"$ref":"#/$defs/uint"},"minItems":1,"uniqueItems":true}
+        "source_type": {
+          "enum": [
+            "manual",
+            "source_annotation",
+            "model",
+            "rule",
+            "telemetry",
+            "missing"
+          ]
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "frame_indices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uint"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
       }
     },
     "rarity": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["code","cohort","positive","eligible","threshold"],
+      "required": [
+        "code",
+        "cohort",
+        "positive",
+        "eligible",
+        "threshold"
+      ],
       "properties": {
-        "code": {"const":"occluded_entry"},
-        "cohort": {"$ref":"#/$defs/id"},
-        "positive": {"type":"integer","minimum":1},
-        "eligible": {"type":"integer","minimum":1},
-        "threshold": {"type":"number","exclusiveMinimum":0,"maximum":1}
+        "code": {
+          "const": "occluded_entry"
+        },
+        "cohort": {
+          "$ref": "#/$defs/id"
+        },
+        "positive": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eligible": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "threshold": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
       }
     },
-    "bounds": {"type":"array","items":{"$ref":"#/$defs/uint"},"minItems":2,"maxItems":2},
+    "bounds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/uint"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
     "object": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["agent_id","label","evidence_status","provenance"],
+      "required": [
+        "agent_id",
+        "label",
+        "evidence_status",
+        "provenance"
+      ],
       "properties": {
-        "agent_id": {"$ref":"#/$defs/id"},
-        "label": {"enum":["pedestrian","car","motorcycle"]},
-        "evidence_status": {"$ref":"#/$defs/status"},
-        "provenance": {"$ref":"#/$defs/provenance"}
+        "agent_id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "enum": [
+            "pedestrian",
+            "car",
+            "motorcycle",
+            "truck",
+            "bus",
+            "bicycle",
+            "rider",
+            "object",
+            "train",
+            "other_person",
+            "other_vehicle",
+            "trailer"
+          ]
+        },
+        "evidence_status": {
+          "$ref": "#/$defs/status"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       },
       "allOf": [
         {
-          "if": {"properties":{"evidence_status":{"enum":["supported","contradicted"]}}},
-          "then": {"properties":{"provenance":{"properties":{"source_type":{"not":{"const":"missing"}}}}}}
+          "if": {
+            "properties": {
+              "evidence_status": {
+                "enum": [
+                  "supported",
+                  "contradicted"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "source_type": {
+                    "not": {
+                      "const": "missing"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
     "observed_interval": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["start_us","end_us"],
+      "required": [
+        "start_us",
+        "end_us"
+      ],
       "properties": {
-        "start_us": {"$ref":"#/$defs/uint"},
-        "end_us": {"$ref":"#/$defs/uint"}
+        "start_us": {
+          "$ref": "#/$defs/uint"
+        },
+        "end_us": {
+          "$ref": "#/$defs/uint"
+        }
       }
     },
     "gap_interval": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["start_us","end_us","reason"],
+      "required": [
+        "start_us",
+        "end_us",
+        "reason"
+      ],
       "properties": {
-        "start_us": {"$ref":"#/$defs/uint"},
-        "end_us": {"$ref":"#/$defs/uint"},
-        "reason": {"enum":["occlusion","missing_frame","lost_track"]}
+        "start_us": {
+          "$ref": "#/$defs/uint"
+        },
+        "end_us": {
+          "$ref": "#/$defs/uint"
+        },
+        "reason": {
+          "enum": [
+            "occlusion",
+            "missing_frame",
+            "lost_track"
+          ]
+        }
       }
     },
     "fact": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["event_id","label","actor_id","target_id","start_us","end_us","tracklet_ids","observed_intervals","gap_intervals","evidence_status","provenance"],
+      "required": [
+        "event_id",
+        "label",
+        "actor_id",
+        "target_id",
+        "start_us",
+        "end_us",
+        "tracklet_ids",
+        "observed_intervals",
+        "gap_intervals",
+        "evidence_status",
+        "provenance"
+      ],
       "properties": {
-        "event_id": {"$ref":"#/$defs/id"},
-        "label": {"$ref":"#/$defs/id"},
-        "actor_id": {"$ref":"#/$defs/idOrNull"},
-        "target_id": {"$ref":"#/$defs/idOrNull"},
-        "start_us": {"$ref":"#/$defs/timeOrNull"},
-        "end_us": {"$ref":"#/$defs/timeOrNull"},
-        "start_bounds_us": {"$ref":"#/$defs/bounds"},
-        "end_bounds_us": {"$ref":"#/$defs/bounds"},
-        "tracklet_ids": {"type":"array","items":{"$ref":"#/$defs/id"},"uniqueItems":true},
-        "observed_intervals": {"type":"array","items":{"$ref":"#/$defs/observed_interval"},"uniqueItems":true},
-        "gap_intervals": {"type":"array","items":{"$ref":"#/$defs/gap_interval"},"uniqueItems":true},
-        "evidence_status": {"$ref":"#/$defs/status"},
-        "provenance": {"$ref":"#/$defs/provenance"}
+        "event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/id"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/idOrNull"
+        },
+        "target_id": {
+          "$ref": "#/$defs/idOrNull"
+        },
+        "start_us": {
+          "$ref": "#/$defs/timeOrNull"
+        },
+        "end_us": {
+          "$ref": "#/$defs/timeOrNull"
+        },
+        "start_bounds_us": {
+          "$ref": "#/$defs/bounds"
+        },
+        "end_bounds_us": {
+          "$ref": "#/$defs/bounds"
+        },
+        "tracklet_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "observed_intervals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observed_interval"
+          },
+          "uniqueItems": true
+        },
+        "gap_intervals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gap_interval"
+          },
+          "uniqueItems": true
+        },
+        "evidence_status": {
+          "$ref": "#/$defs/status"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       },
       "allOf": [
         {
-          "if": {"properties":{"evidence_status":{"enum":["supported","contradicted"]}}},
+          "if": {
+            "properties": {
+              "evidence_status": {
+                "enum": [
+                  "supported",
+                  "contradicted"
+                ]
+              }
+            }
+          },
           "then": {
             "properties": {
-              "provenance": {"properties":{"source_type":{"not":{"const":"missing"}}}},
-              "observed_intervals": {"minItems":1}
+              "provenance": {
+                "properties": {
+                  "source_type": {
+                    "not": {
+                      "const": "missing"
+                    }
+                  }
+                }
+              },
+              "observed_intervals": {
+                "minItems": 1
+              }
             }
           }
         },
         {
-          "if": {"properties":{"actor_id":{"type":"string"},"evidence_status":{"const":"supported"}}},
-          "then": {"properties":{"tracklet_ids":{"minItems":1}}}
+          "if": {
+            "properties": {
+              "actor_id": {
+                "type": "string"
+              },
+              "evidence_status": {
+                "const": "supported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tracklet_ids": {
+                "minItems": 1
+              }
+            }
+          }
         },
         {
-          "if": {"properties":{"actor_id":{"const":null}}},
-          "then": {"properties":{"tracklet_ids":{"maxItems":0}}}
+          "if": {
+            "properties": {
+              "actor_id": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tracklet_ids": {
+                "maxItems": 0
+              }
+            }
+          }
         },
         {
-          "if": {"properties":{"label":{"const":"red_light"},"evidence_status":{"const":"supported"}}},
-          "then": {"properties":{"target_id":{"$ref":"#/$defs/id"}}}
+          "if": {
+            "properties": {
+              "label": {
+                "enum": [
+                  "red_light",
+                  "turns_green"
+                ]
+              },
+              "evidence_status": {
+                "const": "supported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
         }
       ]
     },
     "ego": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["event_id","ego_motion_available","ego_behavior","start_us","end_us","evidence_status","provenance"],
+      "required": [
+        "event_id",
+        "ego_motion_available",
+        "ego_behavior",
+        "start_us",
+        "end_us",
+        "evidence_status",
+        "provenance"
+      ],
       "properties": {
-        "event_id": {"$ref":"#/$defs/id"},
-        "ego_motion_available": {"type":"boolean"},
-        "ego_behavior": {"enum":[null,"decelerating","steady_speed"]},
-        "start_us": {"$ref":"#/$defs/timeOrNull"},
-        "end_us": {"$ref":"#/$defs/timeOrNull"},
-        "evidence_status": {"enum":["supported","unknown"]},
-        "provenance": {"$ref":"#/$defs/provenance"}
+        "event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "ego_motion_available": {
+          "type": "boolean"
+        },
+        "ego_behavior": {
+          "enum": [
+            null,
+            "decelerating",
+            "steady_speed",
+            "stop",
+            "resume_motion"
+          ]
+        },
+        "start_us": {
+          "$ref": "#/$defs/timeOrNull"
+        },
+        "end_us": {
+          "$ref": "#/$defs/timeOrNull"
+        },
+        "evidence_status": {
+          "enum": [
+            "supported",
+            "unknown"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
       },
       "allOf": [
         {
-          "if": {"properties":{"ego_motion_available":{"const":false}}},
-          "then": {
+          "if": {
             "properties": {
-              "ego_behavior": {"const":null},
-              "evidence_status": {"const":"unknown"},
-              "start_us": {"const":null},
-              "end_us": {"const":null},
-              "provenance": {"properties":{"source_type":{"const":"missing"}}}
+              "ego_motion_available": {
+                "const": false
+              }
             }
           },
-          "else": {"properties":{"provenance":{"properties":{"source_type":{"const":"telemetry"}}}}}
+          "then": {
+            "properties": {
+              "ego_behavior": {
+                "const": null
+              },
+              "evidence_status": {
+                "const": "unknown"
+              },
+              "start_us": {
+                "const": null
+              },
+              "end_us": {
+                "const": null
+              },
+              "provenance": {
+                "properties": {
+                  "source_type": {
+                    "const": "missing"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "provenance": {
+                "properties": {
+                  "source_type": {
+                    "const": "telemetry"
+                  }
+                }
+              }
+            }
+          }
         },
         {
-          "if": {"properties":{"evidence_status":{"const":"supported"}}},
-          "then": {
+          "if": {
             "properties": {
-              "ego_motion_available": {"const":true},
-              "ego_behavior": {"type":"string"},
-              "start_us": {"$ref":"#/$defs/uint"},
-              "end_us": {"$ref":"#/$defs/uint"},
-              "provenance": {"properties":{"source_type":{"const":"telemetry"}}}
+              "evidence_status": {
+                "const": "supported"
+              }
             }
           },
-          "else": {"properties":{"ego_behavior":{"const":null}}}
+          "then": {
+            "properties": {
+              "ego_motion_available": {
+                "const": true
+              },
+              "ego_behavior": {
+                "type": "string"
+              },
+              "start_us": {
+                "$ref": "#/$defs/uint"
+              },
+              "end_us": {
+                "$ref": "#/$defs/uint"
+              },
+              "provenance": {
+                "properties": {
+                  "source_type": {
+                    "const": "telemetry"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "ego_behavior": {
+                "const": null
+              }
+            }
+          }
         }
       ]
     },
     "observation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["observation_text","objects","event_intervals","agent_interaction","traffic_conditions","traffic_control","ego"],
+      "required": [
+        "observation_text",
+        "objects",
+        "event_intervals",
+        "agent_interaction",
+        "traffic_conditions",
+        "traffic_control",
+        "ego"
+      ],
       "properties": {
-        "observation_text": {"type":"string"},
-        "objects": {"type":"array","items":{"$ref":"#/$defs/object"}},
+        "observation_text": {
+          "type": "string"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object"
+          }
+        },
         "event_intervals": {
           "type": "array",
           "items": {
             "allOf": [
-              {"$ref":"#/$defs/fact"},
+              {
+                "$ref": "#/$defs/fact"
+              },
               {
                 "properties": {
-                  "label": {"enum":["standing_by_crosswalk","crossing_on_crosswalk","emerge_from_occlusion","cut_in","stop"]},
-                  "actor_id": {"$ref":"#/$defs/id"},
-                  "target_id": {"const":null}
+                  "label": {
+                    "enum": [
+                      "standing_by_crosswalk",
+                      "crossing_on_crosswalk",
+                      "emerge_from_occlusion",
+                      "cut_in",
+                      "stop",
+                      "reached_opposite_curb",
+                      "decelerating",
+                      "resume_motion",
+                      "fall_from_vehicle",
+                      "avoid_object"
+                    ]
+                  },
+                  "actor_id": {
+                    "$ref": "#/$defs/id"
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "label": {
+                      "enum": [
+                        "fall_from_vehicle",
+                        "avoid_object"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "if": {
+                    "properties": {
+                      "evidence_status": {
+                        "const": "supported"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "target_id": {
+                        "$ref": "#/$defs/id"
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "target_id": {
+                      "const": null
+                    }
+                  }
                 }
               }
             ]
@@ -1268,12 +1964,23 @@ Tầng đọc kiểm thêm các quan hệ giữa trường, điều kiện gán 
           "type": "array",
           "items": {
             "allOf": [
-              {"$ref":"#/$defs/fact"},
+              {
+                "$ref": "#/$defs/fact"
+              },
               {
                 "properties": {
-                  "label": {"enum":["cuts_in_front_of","stops_near_pedestrian"]},
-                  "actor_id": {"$ref":"#/$defs/id"},
-                  "target_id": {"$ref":"#/$defs/id"}
+                  "label": {
+                    "enum": [
+                      "cuts_in_front_of",
+                      "stops_near_pedestrian"
+                    ]
+                  },
+                  "actor_id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "target_id": {
+                    "$ref": "#/$defs/id"
+                  }
                 }
               }
             ]
@@ -1283,9 +1990,24 @@ Tầng đọc kiểm thêm các quan hệ giữa trường, điều kiện gán 
           "type": "array",
           "items": {
             "allOf": [
-              {"$ref":"#/$defs/fact"},
               {
-                "properties": {"label":{"enum":["rain","dense_traffic"]},"actor_id":{"const":null},"target_id":{"const":null}}
+                "$ref": "#/$defs/fact"
+              },
+              {
+                "properties": {
+                  "label": {
+                    "enum": [
+                      "rain",
+                      "dense_traffic"
+                    ]
+                  },
+                  "actor_id": {
+                    "const": null
+                  },
+                  "target_id": {
+                    "const": null
+                  }
+                }
               }
             ]
           }
@@ -1294,29 +2016,67 @@ Tầng đọc kiểm thêm các quan hệ giữa trường, điều kiện gán 
           "type": "array",
           "items": {
             "allOf": [
-              {"$ref":"#/$defs/fact"},
+              {
+                "$ref": "#/$defs/fact"
+              },
               {
                 "properties": {
-                  "label": {"enum":["red_light","crosswalk"]},
-                  "actor_id": {"const":null},
-                  "target_id": {"$ref":"#/$defs/idOrNull"}
+                  "label": {
+                    "enum": [
+                      "red_light",
+                      "crosswalk",
+                      "turns_green"
+                    ]
+                  },
+                  "actor_id": {
+                    "const": null
+                  },
+                  "target_id": {
+                    "$ref": "#/$defs/idOrNull"
+                  }
                 }
               }
             ]
           }
         },
-        "ego": {"$ref":"#/$defs/ego"}
+        "ego": {
+          "$ref": "#/$defs/ego"
+        }
       }
     },
     "advice": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["action","condition","reason_event_ids","review_status"],
+      "required": [
+        "action",
+        "condition",
+        "reason_event_ids",
+        "review_status"
+      ],
       "properties": {
-        "action": {"enum":["consider_yielding","review_clearance"]},
-        "condition": {"$ref":"#/$defs/id"},
-        "reason_event_ids": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"uniqueItems":true},
-        "review_status": {"enum":["pending","reviewed"]}
+        "action": {
+          "enum": [
+            "consider_yielding",
+            "review_clearance"
+          ]
+        },
+        "condition": {
+          "$ref": "#/$defs/id"
+        },
+        "reason_event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "review_status": {
+          "enum": [
+            "pending",
+            "reviewed"
+          ]
+        }
       }
     }
   }
@@ -2032,7 +2792,7 @@ Trong bảng, `obs` là `observation`. Schema 0.4 chưa có trường điểm ti
 
 ### 13.1 Khởi động Python đầu Tuần 3
 
-**Kiểm tra Git tại gốc repo trong PowerShell.** Khi rà `078a35b`, tệp thiết kế còn **untracked**. Có thể thử tại workspace có tệp. Chỉ tái hiện được từ clone sạch sau khi tệp đã được commit lên nhánh bàn giao. Không coi kết quả cục bộ là bằng chứng đã bàn giao.
+**Kiểm tra Git tại gốc repo trong PowerShell.** Bản 6d31ebe đã có tệp thiết kế, kiểm được cả 5 khối và 3/3 ca D10. Khi có commit bàn giao mới, tái chạy từ bản sao sạch và ghi đúng mã đó.
 
 ```powershell
 $design = 'Scene Intelligence & Retrieval/Team4_Research_and_Technical_Design.md'
@@ -2288,7 +3048,8 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc1, đối chiếu ngày 2
 | DL18 · 24/12/2026 | Áp dụng nội bộ cho rc1 · T4-03 + T4-01 | Cập nhật DL14 lên [schema 0.4](#schema), giữ nguyên DL17. Kiểm tracklet, khoảng quan sát, khoảng trống, nguồn phản chứng và đích đèn. Tra tốc độ thô trước khi kết luận về Ego. | Hai đầu mút không chứng minh liên tục. Bản ghi 0.3 phải bổ sung bằng chứng trước khi chuyển đổi. |
 | DL19 · 24/12/2026 | Áp dụng cho bộ câu rc1 · T4-02 + T4-04 | Cập nhật DL15. [dev-0.4 và eval-0.4](#ch10) thêm D13 và E19/H17. E01/H01 chuyển sang REG-01. Lưu phản hồi truy vấn và vết kiểm từng ứng viên. | Ngăn trùng ý định Q4 và phân biệt thiếu nguồn với phản chứng. T4-04 còn rà trùng trước khi khóa tập. |
 | DL20 · 24/12/2026 | Quy ước nội bộ · T4-04 | Dùng duy nhất [`temporal_consistency`](#metrics) có tính quan hệ bị bỏ sót. Quy tắc cũ chỉ là chẩn đoán riêng. | Giữ mẫu số nhất quán. DL16 và tiêu chí nghiệm thu của mentor vẫn mở ở V08/V17. |
-| DL21 · 24/12/2026 | Chờ thực hiện · T4-03 + người tái hiện | Kiểm [§13.1](#startup) từ clone sạch sau commit bàn giao. | Tệp chưa được Git theo dõi ở mốc rà. Chưa nghiệm thu câu 5–8 trên commit. |
+| DL21 · 24/12/2026 | Đã tái hiện bản gốc · T4-03 | Kiểm [§13.1](#startup) trên bản sao sạch 6d31ebe. | Python 3.10.22, jsonschema 4.26.0. Chờ mã commit của rc2. |
+| DL22 · Phase 1 | Kiểm kỹ thuật cục bộ | [Bộ kiểm 0.4](T4-03/test_phase1.py), [15 mẫu](T4-03.md), [bộ chấm](T4-04/check_integrity_and_metrics.py) | Tách ảnh đơn, dữ liệu cũ và trường hợp chưa rõ. Chưa có kết quả chấm mù. |
 
 <a id="cau-hoi" name="cau-hoi"></a>
 
@@ -2300,7 +3061,7 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc1, đối chiếu ngày 2
 |---|---|---|---|
 | <a id="v01" name="v01"></a>V01 | T4-01 | Lấy dấu hiệu nào để nối cùng người, phân biệt đứng với bước xuống và dừng kết luận khi bị che? | Tạm dùng quy tắc trong Ch 2. Đối chiếu mẫu A/B/D và ca giao cắt ở [3.9](#track-cases) cho BG05. |
 | <a id="v02" name="v02"></a>V02 | T4-02 | Dùng bộ câu nào để xét “đang” và “suốt đoạn”, xử lý câu mơ hồ ra sao? | Giữ tách Q1–Q5 và Q01–Q05. Đối chiếu Q1/Q4 với Q01/Q04 theo [2.4](#thoi-gian). Giữ Q5/Q05 ở phạm vi rộng hoặc hỏi rõ. |
-| <a id="v03" name="v03"></a>V03 | T4-03 | Nguồn nào trong ba bộ hiện có quyền đọc, mẫu nào dùng được ngay và thiếu trường thời gian, camera hay ID nào? | Đang dùng mẫu giả lập cho BG06. Quyền đọc BDD100K, CoVLA và Waymo E2E của nhóm đều chưa xác nhận. Ghi từng gói, đầu mối, hạn chế và mẫu mở được nếu có. |
+| <a id="v03" name="v03"></a>V03 | T4-03 | Nguồn nào trong ba bộ hiện có quyền đọc, mẫu nào dùng được ngay và thiếu trường thời gian, camera hay ID nào? | Đã đọc 15 mẫu cục bộ. Xem [bản kê](T4-03.md#cv07). Phạm vi dùng chung cần mentor xác nhận. |
 | <a id="v04" name="v04"></a>V04 | T4-04 cùng T4-01 | Nhóm ghi đúng, sai, chưa rõ và khuyến nghị Ego theo quy ước tạm nào? | Tạm dùng mẫu CoVLA-style ở 2.6. Thử một nhận xét có căn cứ và một nhận xét chưa rõ, giữ khuyến nghị ngoài phần lập chỉ mục. |
 
 <a id="v05a" name="v05a"></a>
@@ -2355,7 +3116,7 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc1, đối chiếu ngày 2
 
 | Mã rà soát | Câu hỏi theo dõi | Trạng thái và bằng chứng còn cần |
 |---|---|---|
-| AUD-V01 | [V03](#v03) | Mở · quyền và mẫu mở được của từng nguồn. |
+| AUD-V01 | [V03](#v03) | Đã đọc ba nguồn cá nhân. Quyền dùng chung còn mở. |
 | AUD-V02 | [V05](#v05), [V12](#v12)–[V15](#v15) | Mở · checkpoint, giấy phép, cấu hình và số đo trên máy sử dụng. |
 | AUD-V03 | [V06](#v06), [V17](#v17) | Mở · quần thể tham chiếu và ngưỡng hiếm. |
 | AUD-V04 | [V19](#v19) | Mở · hai phiếu độc lập, thời gian thực tế, kiểm trùng ý định và rò rỉ. |
@@ -2373,3 +3134,7 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc1, đối chiếu ngày 2
 | v0.3 | 24/12/2026 | Đồng bộ R11 và ghi chú 6.8. Đã render 5 sơ đồ bằng Mermaid của VS Code, giữ nguyên 4.5. Soạn Ch 7–13, nhúng schema và ba ví dụ, hai bộ câu, cách chấm, kiến trúc và kế hoạch. Cập nhật điều phối, R35–R41, DL13–DL16 và V16–V19. | Bản nháp chờ rà. Quyền dữ liệu, máy dùng chung, tiêu chí mentor và giao diện Team 5 còn mở. |
 | v0.3.1 | 24/12/2026 | Năm nhóm làm việc độc lập. Cập nhật điều phối và 1.4, chốt chuẩn nội bộ ở 9.1, bổ sung xem lại cục bộ qua CLI và JSON ở Ch 12–13. DL17 thay DL06 và chốt DL14. | Đóng V07, V16, V18. V17 và V19 vẫn mở. Giữ nguyên schema 0.3, bộ câu và logic P1. |
 | v1.0-rc1 | 24/12/2026 | Áp dụng AUD-P1-01 đến AUD-P1-05 và AUD-P2-01 đến AUD-P2-07 ở cấp thiết kế. Nâng `schema_version` lên `"0.4"` cho ba cảnh, thêm độ phủ, nguồn `sim-speed-01` và ca đối chứng. Chuẩn hóa mã người, liên kết, ghi chú Qwen, toán tử thời gian và vết kiểm. Dev có 13 lượt gồm D13. Eval có 36 lượt, 16 họ, E19/H17 thay E01/H01 đã chuyển sang REG-01. Chốt `temporal_consistency` nội bộ. | DL17 giữ nguyên. DL18–DL21 ghi quyết định và bước tái hiện. Chờ kiểm câu 5–8 trên clone sạch sau commit `<commit-v1.0>`. AUD-V01–V05 vẫn mở. Chưa xác nhận mentor duyệt. |
+
+### Bản làm việc v1.0-rc2
+
+Thêm hồ sơ T4-03, bản ghi ảnh đơn trong schema 0.4, từ điển nhãn đầy đủ, kiểm liên kết, bộ thử các ý định có cấu trúc và hồi quy Q9/Q12. [Bảng đối chiếu](Phase-1.md) ghi rõ khác biệt giữa kết quả trên mẫu thật, số liệu minh họa và trạng thái bàn giao.
