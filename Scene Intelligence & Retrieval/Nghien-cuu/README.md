@@ -1,6 +1,6 @@
 # Kế hoạch nghiên cứu 10 ngày · Scene Intelligence & Retrieval
 
-[Hồ sơ kiểm chứng Phase 1](../Phase-1.md) · [Kết quả đọc ba nguồn](../T4-03.md) · [Schema chuẩn 0.4](scene.schema.json). Các mốc dưới đây là kế hoạch. Trạng thái từng việc nằm trong bảng đối chiếu.
+[Hồ sơ kiểm chứng Phase 1](../Phase-1.md) · [Kết quả đọc ba nguồn](../T4-03.md) · [Schema chuẩn 0.4](scene.schema.json) · [Tài liệu tham khảo theo chủ đề](Tai-lieu-tham-khao.md). Các mốc dưới đây là kế hoạch. Trạng thái từng việc nằm trong bảng đối chiếu.
 
 [Phân công và giờ bàn giao](../task.md#lich) · [Lịch của lead](../T4-04.md#lich-lam-viec) · [Tuần 1](#ngay-1) · [Tuần 2](#ngay-6) · [Duyệt hồ sơ](#duyet)
 
