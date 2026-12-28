@@ -1,2 +1,5 @@
 # Dữ liệu nghiên cứu cá nhân, chỉ lưu trên máy.
 /data/
+
+# Báo cáo, phiếu ôn tập và các tệp xuất cục bộ.
+/output/
