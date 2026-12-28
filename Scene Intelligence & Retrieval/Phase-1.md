@@ -21,7 +21,7 @@
 |---|---|---|
 | 1. Người dùng cần gì? | Một đoạn dẫn đến mô tả, một truy vấn dẫn lại về mốc nguồn. [Phạm vi](T4-04/ho-so-T4-04.md#cv04) | Đã mô tả hai luồng |
 | 2. Khi nào kết luận một hành động? | Cặp A/B và ca D mất dấu. [Kiểm chứng theo người](T4-01.md#cv05) | Đã phân tích ví dụ và ranh giới |
-| 3. Chọn mô hình nào? | [Bảng so sánh](T4-02.md#cv18). Điểm TF-IDF tái hiện đúng bảng gốc trên hai câu, MiniLM dùng số đã lưu | Đã chọn đối chứng CPU, GPU còn mở |
+| 3. Chọn mô hình nào? | [Lượt chạy lại CV38](T4-02.md#cv38) khớp cả 8 điểm TF-IDF và MiniLM trên hai câu tiếng Việt. CLIP chạy riêng trên 8 ảnh với câu tiếng Anh | Đã chọn đối chứng CPU, GPU còn mở |
 | 4. Cảnh gồm gì? | [Nhãn và phản ví dụ](Nghien-cuu/03-nhan-su-kien.md). S-R có 1/100 trong quần thể giả lập | Đã kiểm công thức hiếm trên mẫu dựng |
 | 5. Lưu cấu trúc nào? | So trực tiếp 5 khối JSON Chương 9, 3 cảnh, 1 nguồn tốc độ, các ca sai kiểu và khóa đa camera | Đã kiểm schema và tầng đọc |
 | 6. Tìm được gì? | [Phép thử](T4-03/evidence.py) cho thứ tự D05/D06, D08, D09/D10, D12, D13, E19, Q11 và REG-01 | Đã chạy trên ý định có cấu trúc. Chưa đo hiểu câu tự do |
@@ -75,7 +75,7 @@
 | 9 | CV35 | T4-03 | Hoàn thành | [Kiểm ảnh thiếu, mốc, khóa đa camera](T4-03.md#cv35) |
 | 9 | CV36 | T4-04 | Hoàn thành | [Sổ rủi ro và điều kiện đặt ngưỡng](T4-04/ho-so-T4-04.md#cv36) |
 | 10 | CV37 | T4-01 | Đang làm | [Tài liệu BG36 đã soạn](T4-01.md#cv37) |
-| 10 | CV38 | T4-02 | Đang làm | [Tài liệu BG37 đã soạn](T4-02.md#cv38) |
+| 10 | CV38 | T4-02 | Đang làm | [Phiếu rà và kết quả chạy lại](T4-02.md#cv38), [6 slide kèm lời trình bày](T4-02/BG37.pptx). Chờ báo cáo |
 | 10 | CV39 | T4-03 | Đang làm | [Kịch bản BG38 đã chạy thử cục bộ](T4-03.md#cv39) |
 | 10 | CV40 | T4-04 | Đang làm | [Đề cương BG39 và BG40](T4-04/ho-so-T4-04.md#cv40) |
 
@@ -120,10 +120,10 @@
 | BG31 | T4-04 → T4-01 | Chờ xác nhận | [CV36](T4-04/ho-so-T4-04.md#cv36) | Bên nhận đối chiếu kết quả |
 | BG32 | T4-04 → Nhóm 4 | Đang làm | [CV36](T4-04/ho-so-T4-04.md#cv36) | Rà trước buổi trình bày |
 | BG33 | T4-01 → T4-04 | Đang làm | [CV37](T4-01.md#cv37) | Rà trước buổi trình bày |
-| BG34 | T4-02 → T4-04 | Đang làm | [CV38](T4-02.md#cv38) | Rà trước buổi trình bày |
+| BG34 | T4-02 → T4-04 | Đang làm | [Phiếu đối chiếu CV38](T4-02.md#cv38) | T4-04 rà nguồn, cấu hình máy và kết quả Q4 |
 | BG35 | T4-03 → T4-04 | Đang làm | [CV39](T4-03.md#cv39) | Rà trước buổi trình bày |
 | BG36 | T4-01 → Mentor | Đang làm | [CV37](T4-01.md#cv37) | Trình mentor và ghi phản hồi |
-| BG37 | T4-02 → Mentor | Đang làm | [CV38](T4-02.md#cv38) | Trình mentor và ghi phản hồi |
+| BG37 | T4-02 → Mentor | Đang làm | [Slide dữ liệu và mô hình](T4-02/BG37.pptx) | Trình mentor và ghi phản hồi |
 | BG38 | T4-03 → Mentor | Đang làm | [CV39](T4-03.md#cv39) | Trình mentor và ghi phản hồi |
 | BG39 | T4-04 → Mentor | Đang làm | [CV40](T4-04/ho-so-T4-04.md#cv40) | Trình mentor và ghi phản hồi |
 | BG40 | T4-04 → Mentor | Đang làm | [CV40](T4-04/ho-so-T4-04.md#cv40) | Trình mentor và ghi phản hồi |
