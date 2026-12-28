@@ -6,6 +6,7 @@ Ghi thay đổi cấp dự án theo ngày commit, mới nhất trước. Phiên 
 
 ### 2026-12-28
 
+- **Thêm** [kế hoạch tuần 3–4 của Nhóm 4](docs/superpowers/plans/2026-12-28-team4-tuan-3-4.md) gồm CV41–CV80, lịch bàn giao, ba phép kiểm tích hợp và tiêu chí nghiệm thu hai PoC theo từng nguồn.
 - **BG37** [Bản ngày 28/12](Scene%20Intelligence%20%26%20Retrieval/T4-02/BG37-2026-12-28.pptx) giữ nguyên bố cục và lưu riêng với bản gốc. Slide 2 ghi đúng vai trò kiểm mẫu và phạm vi làm PoC. Slide 6 cập nhật phân công tuần 3 và câu hỏi về hạ tầng. Đã rà sáu slide, điều chỉnh lời trình bày, đối chiếu điểm TF-IDF, MiniLM, CLIP và thử sửa cả ba bảng trên bản sao trong PowerPoint. Đã sửa khung ghi chú để in được sáu trang tại `output/pdf/2026-12-28/BG37/BG37_Loi-trinh-bay.pdf`. BG37 chờ trình mentor.
 - **Báo cáo Phase 1** Đã xuất bản mới vào `output/pdf/2026-12-28/` gồm 7 trang báo cáo và 4 phiếu ôn tập theo vai trò, mỗi phiếu 2 trang. Đã rà 15 trang và 128 liên kết, giữ nguyên 5 PDF gốc. Các liên kết GitHub trong bộ PDF sau lượt chốt này trỏ tới commit chốt Phase 1 ngày 28/12 trên `main` hoặc commit lịch sử. Đồng bộ [năm phần trình mentor](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/05-bao-cao.md#tong-hop) và [mục lục minh chứng](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/README.md).
 - **Duyệt nội bộ** T4-04 xác nhận [Phase 1](Scene%20Intelligence%20%26%20Retrieval/Phase-1.md#chuyen-giai-doan) từ 33 lên 40/40 CV. CV04 và CV37–40 chốt bằng văn bản, CV13/CV16 lưu hai phiếu trước khi so. Đã rà BG01–35, BG36–40 chờ trình mentor.

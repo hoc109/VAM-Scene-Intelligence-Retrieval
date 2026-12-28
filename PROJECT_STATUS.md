@@ -17,6 +17,8 @@
 
 ## Điểm tiếp tục
 
+**[Kế hoạch tuần 3–4](docs/superpowers/plans/2026-12-28-team4-tuan-3-4.md)** phân công CV41–CV80 theo ngày và người nhận. Các mục vẫn chờ thực hiện. Khi chốt ngày 20, đối chiếu kết quả hai PoC trên cùng cặp cảnh thật, hai phiếu riêng và bằng chứng tái chạy theo từng nguồn.
+
 1. **Trình mentor.** Dùng [năm phần trình bày](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/05-bao-cao.md#tong-hop) và [BG37 ngày 28/12](Scene%20Intelligence%20%26%20Retrieval/T4-02/BG37-2026-12-28.pptx). Đã rà 6 slide và lời trình bày trong PowerPoint. Thư mục `output/pdf/2026-12-28/` có báo cáo 7 trang, bốn phiếu ôn tập nội bộ và bản in lời trình bày trong `BG37/`. Chưa gửi hồ sơ. Khi trình BG36–40, ghi ngày mentor xác nhận nhận từng phần, phản hồi và người xử lý trước khi đóng.
 2. **Ngày 11–12.** T4-03 chọn hai cảnh dev mới có quyền, kiểm camera, đồng hồ và mở lại bằng chứng. T4-01 và T4-04 chấm riêng bằng [phiếu D1 0.4](Scene%20Intelligence%20%26%20Retrieval/T4-04/phieu-cham/phieu-dev-D1-0.4.md). T4-02 lưu hạng trước khi mở đáp án. Đủ khi có hai phiếu gốc, thời gian, bất đồng, baseline và giới hạn. H1 còn chờ cảnh thật.
 3. **Trước khi mở eval.** Chốt quần thể, cỡ mẫu và ngưỡng hiếm trước khi gán nhãn. Rà tách cảnh và họ câu, chốt ngưỡng chất lượng sau baseline dev. K chính 3, thêm K=1, tIoU ≥ 0,5 trên biên rõ, DL20. Dự kiến 12+1 cảnh và 36 lượt vi/en. Báo REG-01 và thử xuyên ngôn ngữ riêng.
