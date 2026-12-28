@@ -28,7 +28,7 @@ Bản thiết kế ghi tên hai ảnh đề bài. Hai tệp ảnh gốc nằm ng
 
 ## Dữ liệu, phân loại cảnh và cấu trúc nhãn
 
-T4-03 đã kiểm 5 mẫu mỗi nguồn. 15 mẫu tạo ra 10 đoạn có trục thời gian và 248 ảnh Waymo lưu riêng theo camera. Nhóm dùng lô này để kiểm dữ liệu, lọc theo thuộc tính và mở lại bằng chứng. Kết quả xếp hạng mô hình hiện có dùng mẫu giả lập. [Nhật ký đọc 15 mẫu](../T4-03.md#cv07) · [Kết quả tích hợp](../Phase-1.md#rc5)
+Lead trực tiếp kiểm 5 mẫu mỗi nguồn. T4-03 phụ trách rà ánh xạ dữ liệu. 15 mẫu tạo ra 10 đoạn có trục thời gian và 248 ảnh Waymo lưu riêng theo camera. Nhóm dùng lô này để kiểm dữ liệu, lọc theo thuộc tính và mở lại bằng chứng. Kết quả xếp hạng mô hình hiện có dùng mẫu giả lập. [Nhật ký đọc 15 mẫu](../T4-03.md#cv07) · [Kết quả tích hợp](../Phase-1.md#rc5)
 
 | Tài liệu | Cách nhóm sử dụng | Dẫn chiếu |
 | --- | --- | --- |

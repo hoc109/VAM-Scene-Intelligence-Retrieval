@@ -2,7 +2,9 @@
 
 **Đang áp dụng** · 25/12/2026 · DL17, DL23, DL29. [Phạm vi từng nguồn](../../Scene%20Intelligence%20%26%20Retrieval/T4-03.md#cv03) · [V03](../../Scene%20Intelligence%20%26%20Retrieval/Team4_Research_and_Technical_Design.md#v03) · [V19](../../Scene%20Intelligence%20%26%20Retrieval/Team4_Research_and_Technical_Design.md#v19)
 
-## Bối cảnh
+**Cập nhật 28/12/2026.** [ADR 0006](0006-phase2.md) thay phạm vi cá nhân bằng phạm vi bốn thành viên làm PoC trên máy được phép. Tiếp tục giữ quy tắc bảo mật, kiểm nguồn và lưu cục bộ dưới đây.
+
+## Bối cảnh ngày 25/12/2026
 
 Người dùng đã xác nhận quyền dùng cá nhân để nghiên cứu học thuật phi thương mại và giữ kín dữ liệu gốc. Việc đăng ký hoặc đọc được một gói trên máy cá nhân chưa xác nhận quyền của cả nhóm, doanh nghiệp, dịch vụ ngoài hoặc quyền dùng để huấn luyện.
 

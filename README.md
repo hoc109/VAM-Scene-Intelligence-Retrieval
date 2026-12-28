@@ -4,6 +4,8 @@ Nhóm 4 phát triển hai PoC dùng chung một kiến trúc để mô tả cả
 
 [**Hồ sơ Phase 1 và 40 CV / 40 BG**](Scene%20Intelligence%20%26%20Retrieval/Phase-1.md) · [Nghiên cứu 15 mẫu](Scene%20Intelligence%20%26%20Retrieval/T4-03.md) · [Schema 0.4](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/scene.schema.json)
 
+**Ngày 28/12/2026, Lead đã duyệt chuyển Phase 2.** Hoàn tất 40/40 CV nội bộ và 35/40 BG. BG36–40 chờ trình mentor. [Biên bản và việc đầu tuần 3](Scene%20Intelligence%20%26%20Retrieval/Phase-1.md#chuyen-giai-doan) · [Phạm vi PoC cục bộ](docs/adr/0006-phase2.md) · [Thử nghiệm vi↔en riêng](Scene%20Intelligence%20%26%20Retrieval/T4-02.md#kiem-tra-cheo)
+
 Đã kiểm 15 mẫu trên máy có quyền và đối chiếu 3.398 khóa ảnh hoặc mốc phát lại. Dữ liệu gốc cùng các tệp phân tích chi tiết chỉ nằm trong `data/` do Git bỏ qua. Trên máy có mẫu, mở `data/phase1/index.html`. Trên bản sao công khai, dùng ba cảnh giả lập và lệnh ở cuối hồ sơ Phase 1.
 
 - **PoC 1 · Scene-to-Text** tạo mô tả kiểu CoVLA có đối tượng, tương tác, diễn biến và bằng chứng theo thời gian. Nhóm ghi riêng hành vi quan sát được của xe Ego và hành động đề xuất.

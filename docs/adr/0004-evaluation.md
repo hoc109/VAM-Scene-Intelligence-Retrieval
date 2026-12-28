@@ -2,6 +2,8 @@
 
 **Đang áp dụng nội bộ** · 24–25/12/2026 · DL16, DL19–20, DL24, DL29. [Chương 11](../../Scene%20Intelligence%20%26%20Retrieval/Team4_Research_and_Technical_Design.md#ch11) · [Quy tắc chấm](../../Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/06-danh-gia.md). Ngưỡng nghiệm thu chờ mentor.
 
+**Cập nhật 28/12/2026.** [ADR 0006](0006-phase2.md) chốt cấu hình làm việc của Lead. Tách lượt xuyên ngôn ngữ khỏi 36 lượt dự kiến. Ngưỡng chất lượng còn phụ thuộc baseline dev.
+
 ## Bối cảnh
 
 Hai caption A/B và đáp án đã công khai. Điểm cao trên những ví dụ này chỉ kiểm tra cách áp dụng quy tắc. Nếu đưa bản dịch, camera khác hoặc cửa sổ từ cùng cảnh sang tập đánh giá độc lập, kết quả có thể bị ảnh hưởng bởi những gì nhóm đã dùng để phát triển.

@@ -6,6 +6,8 @@
 
 **Trạng thái ngày 24/12/2026.** Tài liệu này tổng hợp đầy đủ 10 đầu ra `CV04` → `CV40` của Trưởng nhóm **T4-04**, nối liền mạch với sản phẩm đã nộp của `T4-01`, `T4-02`, bộ nghiên cứu song ngữ `vi`/`en` trong `Nghien-cuu/` và bản thiết kế kỹ thuật 14 chương. Các mốc `BG36`–`BG40` giữ trạng thái mở cho tới khi trình bày và nhận xác nhận từ Mentor.
 
+**Quyết định ngày 28/12/2026.** Lead chốt CV04 bằng văn bản, xác nhận CV13/CV16, duyệt nội bộ CV37–40 và cho phép chuyển Phase 2. Xem [biên bản](../Phase-1.md#chuyen-giai-doan) và [ADR 0006](../../docs/adr/0006-phase2.md) cho phạm vi áp dụng.
+
 | Ngày | Mã việc | Đầu ra của `T4-04` | Minh chứng mở nhanh | Trạng thái nội bộ |
 | --- | --- | --- | --- | --- |
 | 1 | [CV04](#cv04) | Phiếu phạm vi 2 chức năng song ngữ & câu hỏi mở | [Mục CV04](#cv04) · [6 câu hỏi Mentor](README.md) | Đã hoàn thiện |
@@ -17,7 +19,7 @@
 | 7 | [CV28](#cv28) | Quy tắc chấm 2 chức năng (`DL20`, ghép 1–1, `tIoU`) | [06-danh-gia.md](../Nghien-cuu/06-danh-gia.md) · [check_integrity_and_metrics.py](check_integrity_and_metrics.py) | Đã kiểm chứng tự động |
 | 8 | [CV32](#cv32) | Chấm vòng thử Tuần 2 & Truy nguyên lỗi `MiniLM` trên `Q4` | [bien-ban-BG14-CV32.md](phieu-cham/bien-ban-BG14-CV32.md) | Đã phân người xử lý |
 | 9 | [CV36](#cv36) | Phiếu nghiệm thu `BG40` & Sổ rủi ro cập nhật `BG39` | [Mục CV36](#cv36) | Đã gán hạn xem lại |
-| 10 | [CV40](#cv40) | Đề cương báo cáo Mentor & Lịch khởi động Tuần 3 | [Mục CV40](#cv40) | Sẵn sàng rà soát |
+| 10 | [CV40](#cv40) | Đề cương báo cáo Mentor & Lịch khởi động Tuần 3 | [Mục CV40](#cv40) | Đã duyệt nội bộ, chờ trình mentor |
 
 ---
 
@@ -51,7 +53,7 @@ Chi tiết đầy đủ tại [01-taxonomy.md](../Nghien-cuu/01-taxonomy.md). Ba
 
 ## CV12 · Thiết kế phiếu chấm độc lập tách khỏi chỉ mục
 
-- Đã ban hành mẫu phiếu chấm mù [phieu-cham-trong-v0.1.md](phieu-cham/phieu-cham-trong-v0.1.md) và lược đồ đáp án tham chiếu [qrels.schema.json](phieu-cham/qrels.schema.json) lưu riêng trong `T4-04/phieu-cham/`.
+- Giữ [phiếu 0.1 cho A/B](phieu-cham/phieu-cham-trong-v0.1.md) để tái hiện. Dùng [phiếu trống D1 0.4](phieu-cham/phieu-dev-D1-0.4.md) cho hai cảnh dev mới. Git chỉ lưu mẫu trống và [schema qrels](phieu-cham/qrels.schema.json) cho lượt này. Lưu phiếu riêng, đáp án và bảng nối khóa ở `data/` trên máy có quyền.
 - Cổng kiểm tra tự động [check_integrity_and_metrics.py](check_integrity_and_metrics.py) chặn ngay ở bước nạp nếu bản ghi cảnh chứa các trường rò rỉ đáp án (`query_id`, `relevance`, `ground_truth`, `qrels`) hoặc chép lẫn văn bản `ego_recommendation` vào trường `caption` dùng để lập chỉ mục.
 
 ---
@@ -73,8 +75,8 @@ Chi tiết đầy đủ tại [01-taxonomy.md](../Nghien-cuu/01-taxonomy.md). Ba
 
 | Nhóm chủ đề (Work Plan) | Câu truy vấn đại diện | Nhãn / Trường cần kiểm | Mẫu giả lập hiện có (`demo-day1` / Thiết kế §9.3) | Khoảng trống dữ liệu thật cần bổ sung ở Tuần 3 | Nguồn & Người săn mẫu |
 | --- | --- | --- | --- | --- | --- |
-| Người đi bộ & Vạch | `Q1`–`Q5`, `Q12` | `E01`, `E02`, `E03`, `gaps` | Có `SIM-A` (`E01→E02`), `SIM-B` (`E01`), `D` (`gaps`); `Q12` đang `R = 0` | Cần chuỗi video thật có `track_id` cho cả 3 ca: đang qua, đứng chờ suốt đoạn và đã bước lên vỉa hè đối diện (`E03`). | **BDD100K (MOT 5 Hz)** · `T4-03` & `T4-01` |
-| Tương tác phương tiện | `Q6`, `Q11` | `E04`, `E09`, `E10` | Mới có kịch bản trên giấy (`CV17`, `S-R`) | Cần cặp dương/âm cho xe máy cắt mặt Ego vs xe đi trước giữ làn (`Q6`); săn mẫu vật rơi + xe lách tránh (`Q11` – ứng viên hiếm). | **Waymo E2E** · `T4-03` & `T4-01` |
+| Người đi bộ & Vạch | `Q1`–`Q5`, `Q12` | `E01`, `E02`, `E03`, `gaps` | Có `SIM-A` (`E01→E02`), `SIM-B` (`E01`), D chỉ là kịch bản mất dấu trên giấy; `Q12` đang `R = 0` | Cần chuỗi video thật có `track_id` cho cả 3 ca: đang qua, đứng chờ suốt đoạn và đã bước lên vỉa hè đối diện (`E03`). | **BDD100K (MOT 5 Hz)** · `T4-03` & `T4-01` |
+| Tương tác phương tiện | `Q6`, `Q11` | `E04`, `E09`, `E10` | S-C có xe máy nhập làn. Q11 có phép thử riêng với cùng vật hoặc khác vật trong [test_phase1.py](../T4-03/test_phase1.py) | Cần cặp dương/âm cho xe máy cắt mặt Ego vs xe đi trước giữ làn (`Q6`); săn mẫu vật rơi + xe lách tránh (`Q11` – ứng viên hiếm). | **Waymo E2E** · `T4-03` & `T4-01` |
 | Điều kiện giao thông | `Q7` | `weather`, `road_surface`, `traffic_density` | Chưa có mẫu trong `SIM-A/B` (`unknown`) | Cần cặp mưa + đông xe vs đường ướt sau mưa nhưng không mưa / xe đỗ tĩnh sát lề. | **BDD100K** · `T4-03` & `T4-02` |
 | Điều khiển giao thông | `Q8`, `Q10` | `signal_state`, `applies_to`, `E05`, `E06`, `E08` | Mới có quy tắc tốc độ lý tưởng trên giấy | Cần đoạn có đèn đỏ/đổi xanh đúng làn áp dụng kèm đối chứng đèn đỏ của hướng giao cắt. | **CoVLA & BDD100K** · `T4-03` & `T4-01` |
 | Hành vi Ego đồng bộ | `Q9`, `Q10` | `vEgo`, `E07`, `E05`, `E08`, `ego_observed` | Có khối telemetry giả lập `sim-speed-01` (`S-C`) | Cần clip thực ghép đồng hồ ảnh với `vEgo` (CoVLA) hoặc `past_states` (Waymo E2E), có cả cặp giảm tốc *trước* và *sau* mốc sự kiện. | **CoVLA & Waymo E2E** · `T4-03` & `T4-02` |
@@ -88,11 +90,13 @@ Chi tiết đầy đủ tại [01-taxonomy.md](../Nghien-cuu/01-taxonomy.md). Ba
 ## CV24 · Quy tắc chia tập Phát triển (`dev`), Hồi quy (`REG`) và Đánh giá độc lập (`eval`)
 
 1. **Khóa tập phát triển & hồi quy**:
-   - Toàn bộ kịch bản giả lập `SIM-A`, `SIM-B`, `D` (cả bản 3 giây và 4 giây) cùng các câu đã dùng để tinh chỉnh quy tắc (`Q1`–`Q4`, `V01`–`V04`, `REG-01`) thuộc **phía phát triển / hồi quy (`dev` / `REG-01`)**, tuyệt đối không cộng vào điểm đánh giá tổng quát Phase 3.
+   - Giữ worksheet A/B 3 giây, ca D trên giấy, tám ảnh Day 1 của hai đoạn 4 giây và fixture Chương 9 ở phía phát triển. Tách các câu nghiên cứu, 13 lượt dev và REG-01 khỏi điểm đánh giá tổng quát.
 2. **Ba nguyên tắc chống lộ đáp án khi mở dữ liệu thật ở Tuần 3–6**:
-   - *Theo cảnh gốc*: Khóa chia tập là `(dataset_id, dataset_version, scene_id)`. Mọi đoạn cắt cửa sổ trượt và mọi góc camera của cùng một `scene_id` bắt buộc nằm cùng một tập (`dev` hoặc `eval_holdout`).
+   - *Theo cảnh gốc* · [split_manifest](../../poc/storage.py) dùng `(dataset_id, scene_id)` trên tất cả các tập được truyền cùng lúc. Giữ mọi phiên bản, cửa sổ và camera của cùng cảnh ở cùng phía. Rà thêm các trường hợp đổi ID. Vẫn giữ phiên bản trong khóa bằng chứng D1 theo [ADR 0002](../../docs/adr/0002-d1.md).
    - *Theo họ ý định & song ngữ*: Mọi câu diễn đạt lại, đảo vế đối chứng và **cả hai bản ngôn ngữ Tiếng Việt (`vi`) – Tiếng Anh (`en`) của cùng một họ truy vấn** phải đi cùng một tập.
    - *Khóa cấu hình trước khi chấm*: `T4-02` và `T4-03` đóng băng mã băm đầu vào, cấu hình xếp hạng và cổng chứng cứ (`protocol.json`) trước khi `T4-04` đối chiếu với tệp `qrels`.
+
+**Ánh xạ tên tập.** D1 `dev` ứng với qrels `dev`, ví dụ đã biết đáp án dùng `dev_illustration`, D1 `eval` ứng với `eval_holdout`. Qrels 0.1 chưa có tên riêng cho `regression`. Báo REG-01 riêng phía phát triển theo [ADR 0004](../../docs/adr/0004-evaluation.md).
 
 ---
 
@@ -121,11 +125,11 @@ Chi tiết đầy đủ tại [01-taxonomy.md](../Nghien-cuu/01-taxonomy.md). Ba
 
 | Mã rủi ro | Vấn đề & Tác động tới PoC | Phương án xử lý & Dự phòng | Người phụ trách | Mốc kiểm lại |
 | --- | --- | --- | --- | --- |
-| `RISK-01` (`AUD-V01`) | Có 15 mẫu cá nhân. Chưa xác nhận quyền sử dụng chung hoặc dịch vụ ngoài. | Giữ cục bộ. Chỉ trình ví dụ giả lập. Rà lại câu hỏi 1–2 với mentor. | T4-03 và T4-04 | Trước khi dùng chung |
-| `RISK-02` (`AUD-V02` / `V05a`) | `Qwen/Qwen4-35B-A3B` nặng ~113.7 GB (~57B tổng trọng số), vượt máy CPU cục bộ `15.9 GiB RAM`. | Xin xác nhận server GPU của đội E2E (câu hỏi #3); dự phòng VLM 7B–8B nhẹ hơn hoặc chạy batch offline trên server dùng chung, giữ đường tìm kiếm CPU (`TF-IDF` + `MiniLM` ONNX + `evidence gate`) luôn chạy được độc lập. | `T4-02` & `T4-01` | Đầu Tuần 3 |
+| `RISK-01` (`AUD-V01`) | Đã chốt dùng cả ba nguồn cho PoC cục bộ của bốn thành viên. Phạm vi khác cần xem xét riêng. | Kiểm quyền và khả năng mở trên máy sử dụng. Giữ kín dữ liệu gốc, chỉ trình giả lập và số tổng hợp. | T4-03 và T4-04 | Trước khi đổi mục đích hoặc môi trường |
+| `RISK-02` (`AUD-V02` / `V05a`) | Khoảng 113,68 GB tệp Qwen4 ở bản khảo sát vượt 76,1 GiB trống tại lần đo. Chưa đo RAM hay VRAM đỉnh. | Dùng đường CPU, thử mô hình khác trên cùng đầu vào khi đã xác nhận máy, quyền và phiên bản. [Bảng so sánh](../T4-02.md#cv18). | `T4-02` & `T4-01` | Đầu Tuần 3 |
 | `RISK-03` (`P1-01`) | Mù thứ tự thời gian & lượng từ *"suốt đoạn"* khi chỉ dùng `TF-IDF` unigram hoặc `MiniLM` mean-pooling (đã tái hiện ở `Q4`). | Bắt buộc đi qua cổng kiểm tra biên sự kiện, khoảng bất định và `gaps` theo từng chủ thể trước khi trả kết quả cuối. | `T4-02` & `T4-03` | Giữa Tuần 3 |
 | `RISK-04` (`P1-02`) | Trả nhầm kết quả cho câu hỏi hành vi Ego khi nguồn thiếu CAN bus / vận tốc, hoặc trộn lời khuyên Ego vào quan sát. | Khóa cứng `ego_observed` tách khỏi `ego_recommendation`; trả `[]` kèm `insufficient_evidence` khi thiếu kênh vận tốc đã đồng bộ. | `T4-01` & `T4-03` | Giữa Tuần 3 |
-| `RISK-05` (`P1-03` / `AUD-V04`) | Lỗi khóa đa camera, trùng sự kiện từ nhiều cửa sổ cắt, hoặc lộ đáp án giữa `dev` và `eval` (kể cả giữa hai bản dịch `vi`/`en`). | Dùng khóa `(scene_id, sensor_id, frame_idx)`, kiểm toàn vẹn bằng `check_integrity_and_metrics.py`, chia tập theo `scene_id` + họ ý định và tổ chức chấm đôi độc lập trên cảnh mới. | `T4-03` & `T4-04` | Cuối Tuần 3 |
+| `RISK-05` (`P1-03` / `AUD-V04`) | Nhầm camera, đếm trùng sự kiện hoặc lộ đáp án giữa các tập. | Kiểm khóa khung `(dataset_id, dataset_version, scene_id, sensor_id, frame_idx)` bằng bộ đọc D1. Tách cảnh gốc và họ ý định theo [CV24](#cv24), chấm riêng trên cảnh mới. | `T4-03` & `T4-04` | Cuối Tuần 3 |
 
 **Lịch đặt ngưỡng nghiệm thu số học (`AUD-V05`)**: Không đặt ngưỡng từ 2 mẫu giả lập. Sau 2 ngày đầu Tuần 3 khi chạy xong đường cơ sở (`TF-IDF` + cổng chứng cứ) trên lô mẫu thật đầu tiên của tập `dev`, `T4-04` tổng hợp điểm baseline để thống nhất ngưỡng mục tiêu Phase 3 với Mentor trước khi mở tập `eval_holdout`.
 
@@ -139,14 +143,14 @@ Chi tiết đầy đủ tại [01-taxonomy.md](../Nghien-cuu/01-taxonomy.md). Ba
 - **`BG36` (`T4-01`)**: Lý thuyết hiểu cảnh, tracking, VLM vs VLA, bộ nhãn `E01`–`E10` và mẫu mô tả `0.2` tách bạch quan sát với `recommended Ego actions`.
 - **`BG37` (`T4-02` trình bày, `T4-03` cung cấp ma trận nguồn)**: Khảo sát `BDD100K`, `CoVLA`, `Waymo E2E`; so sánh `CLIP`, `SigLIP 2`, `Qwen4-35B-A3B`, `TF-IDF` vs `MiniLM` ONNX và giới hạn phần cứng đã đo.
 - **`BG38` (`T4-03`)**: Kiến trúc CLI hai luồng (`ingest → events → describe → index → search + evidence gate → local replay`), xử lý đa camera, trả rỗng và gộp trùng.
-- **`BG39` (`T4-04 · Lead`)**: Sổ rủi ro `RISK-01`..`RISK-05` (`P1-01`..`P1-03`), phương án dự phòng CPU/GPU và **6 câu hỏi cần Mentor chốt** ([T4-04/README.md](README.md)).
+- **`BG39` (`T4-04 · Lead`)**: Sổ rủi ro `RISK-01`..`RISK-05` (`P1-01`..`P1-03`), phương án dự phòng CPU/GPU và **6 câu hỏi gốc và phần cần trao đổi thêm với mentor** ([T4-04/README.md](README.md)).
 - **`BG40` (`T4-04 · Lead`)**: Taxonomy song ngữ `vi`/`en`, quy tắc chia tập chống rò rỉ, 5 chỉ số đánh giá chính thức (`Recall@K`, `Precision@K`, `Accuracy`, `Event Completeness`, `Temporal Consistency` `DL20`) và minh họa truy nguyên lỗi `Q4` của `MiniLM`.
 
-### 2. Phân công 2 ngày đầu Tuần 3 (Ngay sau buổi rà soát)
+### 2. Phân công 2 ngày đầu Tuần 3 (sau duyệt nội bộ)
 
 | Thành viên | Nhiệm vụ ưu tiên đầu Tuần 3 | Đầu ra kiểm tra tại buổi sync nội bộ đầu tiên |
 | --- | --- | --- |
-| **T4-03** | Xác nhận quyền & mở lô mẫu thật đầu tiên từ nguồn khả dụng; dựng module `ingest` chuẩn hóa khóa `(scene_id, sensor_id, frame_idx)` và đồng hồ µs. | Tệp bản ghi mẫu thật vượt qua `check_integrity_and_metrics.py` với `is_synthetic = false` và mở lại được khung đại diện. |
+| **T4-03** | Kiểm quyền và chạy lại `ingest` với khóa đủ nguồn, phiên bản, cảnh, camera và đoạn. Đối chiếu đồng hồ và mở lại khung đại diện. | Một bản ghi hợp lệ cho mỗi nguồn có quyền hoặc ghi vướng mắc và hẹn kiểm lại. Dùng fixture công khai khi chưa đủ quyền. |
 | **T4-01** | Áp dụng quy tắc sự kiện và sinh mô tả CoVLA-style (`vi`/`en`) trên lô mẫu thật của `T4-03` (theo cấu hình VLM được duyệt hoặc baseline có cấu trúc). | Bản ghi có `claims` gắn mốc bằng chứng, `ego_observed` trung thực theo telemetry và `ego_recommendation` tách riêng. |
-| **T4-02** | Nối chỉ mục `TF-IDF` + `MiniLM` (và `SigLIP 2` khi có ảnh thật) với cổng kiểm chứng cứ `P1-01`/`P1-02` cho cả câu truy vấn `vi` và `en`. | Bảng xếp hạng trên tập `dev` thật đã khắc phục lỗi `Q4` (*suốt đoạn*) và trả `insufficient_evidence` đúng chỗ. |
-| **T4-04 · Lead** | Tổ chức chấm mù độc lập 2 người trên lô cảnh thật đầu tiên bằng [phieu-cham-trong-v0.1.md](phieu-cham/phieu-cham-trong-v0.1.md), khóa tệp `qrels` riêng và đề xuất ngưỡng nghiệm thu trình Mentor. | Hai phiếu gốc có dấu thời gian, tỷ lệ đồng thuận thực tế (`AUD-V04`), tệp `qrels` hợp lệ theo `qrels.schema.json` và biên bản chốt ngưỡng. |
+| **T4-02** | Kiểm Q4 và D10 trên worksheet, lưu thứ hạng trước khi mở đáp án. So thêm MiniLM hoặc CLIP riêng khi đủ điều kiện. | Ghi tập, phiên bản, ngôn ngữ, K và căn cứ cho từng kết quả. Báo riêng phần trên dữ liệu thật chưa đo được. |
+| **T4-04 · Lead** | Cùng T4-01 chấm riêng hai cảnh dev mới đủ quyền bằng [phiếu D1 0.4](phieu-cham/phieu-dev-D1-0.4.md). Đo công chấm và đề xuất ngưỡng sau baseline. | Hai phiếu gốc có dấu thời gian, số cặp đồng thuận và bất đồng, thời gian thực tế, `qrels` đã kiểm hoặc lý do hoãn. Ghi quyết định về ngưỡng trước khi mở eval. |

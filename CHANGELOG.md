@@ -6,9 +6,16 @@ Ghi thay đổi cấp dự án theo ngày commit, mới nhất trước. Phiên 
 
 ### 2026-12-28
 
+- **BG37** [Bản ngày 28/12](Scene%20Intelligence%20%26%20Retrieval/T4-02/BG37-2026-12-28.pptx) giữ nguyên bố cục và lưu riêng với bản gốc. Slide 2 ghi đúng vai trò kiểm mẫu và phạm vi làm PoC. Slide 6 cập nhật phân công tuần 3 và câu hỏi về hạ tầng. Đã rà sáu slide, điều chỉnh lời trình bày, đối chiếu điểm TF-IDF, MiniLM, CLIP và thử sửa cả ba bảng trên bản sao trong PowerPoint. Đã sửa khung ghi chú để in được sáu trang tại `output/pdf/2026-12-28/BG37/BG37_Loi-trinh-bay.pdf`. BG37 chờ trình mentor.
+- **Báo cáo Phase 1** Đã xuất bản mới vào `output/pdf/2026-12-28/` gồm 7 trang báo cáo và 4 phiếu ôn tập theo vai trò, mỗi phiếu 2 trang. Đã rà 15 trang và 128 liên kết, giữ nguyên 5 PDF gốc. Các liên kết GitHub trong bộ PDF sau lượt chốt này trỏ tới commit chốt Phase 1 ngày 28/12 trên `main` hoặc commit lịch sử. Đồng bộ [năm phần trình mentor](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/05-bao-cao.md#tong-hop) và [mục lục minh chứng](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/README.md).
+- **Duyệt nội bộ** T4-04 xác nhận [Phase 1](Scene%20Intelligence%20%26%20Retrieval/Phase-1.md#chuyen-giai-doan) từ 33 lên 40/40 CV. CV04 và CV37–40 chốt bằng văn bản, CV13/CV16 lưu hai phiếu trước khi so. Đã rà BG01–35, BG36–40 chờ trình mentor.
+- **Quyết định** [ADR 0006](docs/adr/0006-phase2.md) ghi quyền làm PoC cục bộ cho bốn thành viên, đối chứng CPU, thử vi↔en riêng, cách duyệt Ego, ưu tiên cảnh và tiêu chí đo. Đồng bộ khóa chia tập và [phiếu trống D1 0.4](Scene%20Intelligence%20%26%20Retrieval/T4-04/phieu-cham/phieu-dev-D1-0.4.md).
+- **Sửa lỗi** E19 chỉ giữ hai người cùng qua vạch khi hành động và quan sát có giao dương. REG-01 kiểm cả biên hành động khi xác nhận đứng suốt đoạn. Bổ sung hồi quy về biên, mất dấu và thứ tự hai người.
+- **Thử nghiệm** [CV38](Scene%20Intelligence%20%26%20Retrieval/T4-02.md#kiem-tra-cheo) tái hiện đủ điểm A/B và CLIP trên CPU. Bổ sung `run_week2.py --cross-language` ở lượt riêng, giữ nguyên đầu vào và bảng điểm mặc định. Tổng 79/79 test gồm 50 chung, 11 T4-02 và 18 T4-03.
+
 - **Thay đổi** Git bỏ qua cả thư mục `/output/` ở gốc repo để giữ báo cáo và phiếu ôn tập trên máy. Giữ nguyên quy tắc `/data/`.
 - **Thêm** [quy tắc Codex](AGENTS.md), hồ sơ trạng thái, nhật ký thay đổi và [năm ADR](docs/adr/README.md) để bàn giao giữa các phiên. Các ADR ghi lại quyết định nội bộ đã có, giữ nguyên phạm vi và kiến trúc.
-- **Ghi nhận** trường hợp E19 nhận nhầm hai lượt qua vạch nối tiếp khi thời gian theo dõi chồng nhau. Chưa sửa mã trong đợt tài liệu này.
+- **Ghi nhận tại `6d358b3`** trường hợp E19 nhận nhầm hai lượt qua vạch nối tiếp khi thời gian theo dõi chồng nhau. Đã sửa sau mốc này như ghi ở trên.
 - **Thêm** `3fb61b0` · T4-02 ghi kết quả chạy lại TF-IDF, MiniLM và CLIP trên mẫu giả lập trong CV38, bổ sung phiếu rà BG34 và sáu slide BG37. Chờ Lead rà và trình mentor.
 
 ## 2026-12-25

@@ -31,7 +31,7 @@ git diff --cached --stat
 - [D1 0.4](docs/adr/0002-d1.md) dùng khóa đủ nguồn, phiên bản, cảnh, camera, đoạn. Thời gian tính bằng µs nguyên, khoảng nửa mở. Ảnh đơn không có đồng hồ dùng `snapshot` và `null`. Dùng chung `T4-03/scene04.py`. Khi sửa hợp đồng phải đồng bộ schema, bộ đọc, mẫu, năm khối JSON Chương 9 và test. Giữ dữ liệu 0.1/0.2 để tái hiện.
 - [Bằng chứng](docs/adr/0003-evidence.md) phải đúng chủ thể, đối tượng và thời điểm. Tách quan sát, đề xuất Ego, dự đoán và đáp án. Kiểm điều kiện bắt buộc, gộp trùng trước Top K. Tôn trọng `unknown`, khoảng mất dấu và biên chưa rõ.
 - [Đánh giá](docs/adr/0004-evaluation.md) tách dev, regression, eval theo cảnh gốc và họ truy vấn. Tách điểm giả lập, sàng lọc dữ liệu thật và chấm độc lập. Không dùng đáp án, khuyến nghị hoặc tóm tắt chỉ để hiển thị làm đầu vào xếp hạng.
-- [Dữ liệu](docs/adr/0005-local-data.md) chỉ dùng cá nhân cho nghiên cứu học thuật phi thương mại theo phạm vi đã xác nhận. Giữ `/data/` và `/output/` ngoài Git. Không chia sẻ dữ liệu gốc, phiếu riêng hoặc mã định danh mẫu hạn chế. Không lưu API key, mật khẩu, token, cookie hay liên kết cấp quyền trong repo, tài liệu hoặc log.
+- [ADR 0005](docs/adr/0005-local-data.md) ghi phạm vi nghiên cứu học thuật cá nhân phi thương mại ban đầu. Theo [ADR 0006](docs/adr/0006-phase2.md), Lead đã xác nhận bốn thành viên Nhóm 4 được dùng BDD100K, CoVLA và Waymo E2E để nghiên cứu và xây PoC cục bộ trên máy được phép. Không tự mở rộng sang dịch vụ ngoài, huấn luyện, thương mại hay phân phối lại. Giữ `/data/` và `/output/` ngoài Git. Không chia sẻ dữ liệu gốc, phiếu riêng hoặc mã định danh mẫu hạn chế. Không lưu API key, mật khẩu, token, cookie hay liên kết cấp quyền trong repo, tài liệu hoặc log.
 
 <a id="kiem-tra"></a>
 

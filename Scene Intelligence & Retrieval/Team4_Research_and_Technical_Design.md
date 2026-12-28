@@ -61,7 +61,7 @@ Các chương 2–6 là phần tra cứu phương pháp. Chương 14 và các nh
 | [11](#ch11) | Evaluation Metrics | Ngày 9 | Ma trận kiểm chứng, chỉ số bổ sung và phép thử đổi nguồn | T4-04 + T4-01/T4-02 | 24/12/2026 · v1.0-rc5 |
 | [12](#ch12) | Proposed Architecture | Ngày 10 | Hai PoC và mức hỗ trợ của từng đầu vào | T4-04 + cả nhóm | 24/12/2026 · v1.0-rc4 |
 | [13](#ch13) | PoC Implementation Plan | Ngày 10 | Mốc kiểm tra tự động hóa, dùng nguồn và mở rộng | T4-04 + T4-03, cả nhóm rà | 24/12/2026 · v1.0-rc5 |
-| [14](#ch14) | References | Ngày 1–10 | R1–R48, quyền dùng chung còn mở | Tác giả từng mục, T4-04 rà | 24/12/2026 · v1.0-rc5 |
+| [14](#ch14) | References | Ngày 1–10 | R1–R48, [phạm vi PoC](../docs/adr/0006-phase2.md) | Tác giả từng mục, T4-04 rà | 24/12/2026 · v1.0-rc5 |
 
 Cột cuối ghi lần rà bản ứng viên. Chương 3 và 6 giữ nguyên nội dung. Trạng thái nghiệm thu dưới đây áp dụng cho thiết kế Tuần 2, tách riêng khỏi nghiệm thu PoC và các mốc BG.
 
@@ -2614,7 +2614,7 @@ Tập trên có 36 lượt với 34 câu khác nhau về mặt văn bản. E17 v
 | Q4 · đứng suốt đoạn | Không tương đương D05–D06 | E01/H01 của eval-0.3 đã rút | REG-01, giữ cả hai bản dịch ở phía phát triển. |
 | Q04 · đang đứng chờ | D05–D06 thêm chuyển tiếp | — | Hồi quy Ngày 1, tách khỏi Q4. |
 | Q5, Q05 · ở gần vạch | D01 hỏi hai thực thể, D12 thiếu tham chiếu | — | Không tự bổ sung hành động hoặc thời lượng. |
-| Q6–Q12 đã rà | Q6 gần D07. D04 chỉ là một phần Q7. Q9 yêu cầu “sau”, D09/D10 hỏi “khi”. | Q8 gần E04/H04, cần rà trước khi khóa eval | Q10–Q12 cần kiểm đổi đèn, cùng vật rơi, tới lề đích. Chưa có đủ trường và mẫu trong CLI. |
+| Q6–Q12 đã rà | Q6 gần D07. D04 chỉ là một phần Q7. Q9 yêu cầu “sau”, D09/D10 hỏi “khi”. | [Đối chứng Q8 và E04/H04](Phase-1.md#tach-tap), rà lại khi viết lại câu | Q10–Q12 cần kiểm đổi đèn, cùng vật rơi, tới lề đích. Chưa có đủ trường và mẫu trong CLI. |
 | — | D05–D07 · thứ tự và nhập làn | E09–E10/H09, E11/H10, E13–E16/H12–H15 | Tách theo chuỗi hành động, chủ thể, đích và quan hệ. Không tách hai chiều của H09. |
 | — | D08, D11 · hiếm hoặc bị che | E05–E08/H05–H08 | Giữ điều kiện bổ sung về mưa, xe máy, mật độ hoặc tốc độ trên cảnh hiếm. |
 | — | D09–D10 · giảm tốc lúc bước lên vạch | E17–E18/H16 | Tốc độ ổn định phủ lần xe máy dừng. Báo cặp can thiệp riêng. |
@@ -2708,7 +2708,7 @@ null
 
 **Đề xuất DL16, chờ [V08](#v08).** Tách cảnh dùng để phát triển khỏi cảnh dùng để báo cáo. Một cảnh gốc, mọi cửa sổ, camera, bản cắt và biến thể của nó đi cùng nhau. Gom câu dịch, câu đảo, câu viết lại và ca ẩn tín hiệu theo họ. T4-04 rà trùng ý định với bộ Ngày 1 và Phase 2 trước khi khóa. Nếu trùng, đổi họ mới hoặc chỉ báo điểm hồi quy. Bộ câu trong tài liệu đã công khai nên chỉ có thể gọi là kiểm thử nội bộ. Muốn chấm mù câu mới, nhờ người độc lập giữ riêng cách diễn đạt và đáp án đến khi khóa cấu hình.
 
-**Quy tắc chia họ đã áp dụng cho eval-0.4.** Theo [bảng ánh xạ](#query-map), Q4 và E01/H01 cũ cùng ý định. Đưa cả hai bản dịch cũ sang REG-01, chỉ báo hồi quy cùng phía phát triển. E19/H17 kiểm hai người khác nhau cùng qua vạch, không trùng ý định trọn vẹn của Q1–Q5, Q01–Q05, D01–D13 hoặc H02–H16. Rà riêng Q8/H04 và mọi câu viết lại trước khi khóa. Nếu trùng thì chuyển cả họ sang hồi quy, cập nhật phiên bản và mẫu số. Không dùng đáp án của họ eval để chỉnh quy tắc.
+**Quy tắc chia họ đã áp dụng cho eval-0.4.** Theo [bảng ánh xạ](#query-map), Q4 và E01/H01 cũ cùng ý định. Đưa cả hai bản dịch cũ sang REG-01, chỉ báo hồi quy cùng phía phát triển. E19/H17 kiểm hai người khác nhau cùng qua vạch, không trùng ý định trọn vẹn của Q1–Q5, Q01–Q05, D01–D13 hoặc H02–H16. Đã [rà Q8/H04](Phase-1.md#tach-tap). Kiểm lại mọi câu viết lại trước khi khóa. Nếu trùng thì chuyển cả họ sang hồi quy, cập nhật phiên bản và mẫu số. Không dùng đáp án của họ eval để chỉnh quy tắc.
 
 1. T4-03 lập manifest có nguồn, phiên bản, quyền dùng, cảnh gốc và tập tách. Đề xuất 12 cảnh độc lập cho E02–E16 và E19, lấy ba cảnh mục tiêu mỗi nhóm, đếm giao nhóm riêng. Dành thêm một cảnh gốc đủ tín hiệu cho E17/E18, tạo hai bản chỉ khác kênh Ego và các trường dẫn xuất từ kênh đó. Dữ liệu giả lập, truy vấn D và mẫu A/B/D thuộc kiểm thử quy tắc.
 2. T4-01 và T4-04 xem dữ liệu nguồn, lập độc lập danh sách tác nhân, lần xảy ra, quan hệ, khoảng và mệnh đề phải có trong mô tả. T4-02 kiểm hai bản dịch có cùng nghĩa. Đóng băng tập cần chấm trước khi xem thứ hạng. Không dùng câu do hệ thống sinh, ID do tracker tự gán hay nhãn đầu vào làm đáp án độc lập.
@@ -2735,7 +2735,7 @@ Dùng [phiếu chấm hiện có](T4-04.md#phieu) cho từng mô tả và kết 
 
 ### 11.3 Phase 3 · Định lượng
 
-Đề xuất `K ∈ {1, 3, 5}`, chốt trước khi chạy. Mọi ví dụ dưới đây là phép tính minh họa. Với câu q, `Gq` là tập đơn vị đúng đã chấm đủ trên toàn phạm vi, `Lq,K` là tối đa K kết quả sau gộp, `hq` là số ghép đúng một–một. Ghép theo thứ tự xếp hạng, mỗi đáp án chỉ nhận một kết quả. Lần trả lặp không được điểm thêm.
+[DL30](#quyet-dinh) chốt K chính bằng 3 và K phụ bằng 1 cho nhóm. CLI vẫn hỗ trợ K bằng 5. Mọi ví dụ dưới đây là phép tính minh họa. Với câu q, `Gq` là tập đơn vị đúng đã chấm đủ trên toàn phạm vi, `Lq,K` là tối đa K kết quả sau gộp, `hq` là số ghép đúng một–một. Ghép theo thứ tự xếp hạng, mỗi đáp án chỉ nhận một kết quả. Lần trả lặp không được điểm thêm.
 
 | Chỉ số | Tử số và mẫu số | Ví dụ tính tay |
 |---|---|---|
@@ -2751,7 +2751,7 @@ Dùng [phiếu chấm hiện có](T4-04.md#phieu) cho từng mô tả và kết 
 
 **Truy về trường chấm.** Kiểm độ đúng từng nhận xét qua `objects`, `traffic_conditions`, `traffic_control` và `ego.ego_behavior` trong `observation`. Chấm độ đủ trên `event_intervals` và `agent_interaction`. Kiểm trình tự theo `actor_id`, `target_id`, `start_us`, `end_us` và các biên bất định. Đọc `evidence_status` cùng `provenance` để xác định mốc cần xem lại trên nguồn độc lập. Không dùng trạng thái do hệ thống sinh làm nhãn đúng. Tách lát cắt hiếm theo `rare_tag` đã được người chấm đối chiếu với cohort.
 
-**Ghép thời gian.** So cùng nguồn, cảnh, camera hoặc ánh xạ đã xác nhận, đúng nhãn, đúng vai và tác nhân sau đối chiếu ID. Với hai khoảng có biên xác định, `tIoU = độ dài giao / độ dài hợp`. Ví dụ [1, 4) và [2, 5) giây có giao 2, hợp 4, tIoU = 0,5. Thử ngưỡng ≥ 0,5 ở tập phát triển, chờ mentor duyệt. Ưu tiên tIoU lớn nhất trong đáp án chưa ghép, hòa thì theo ID. Với mô tả, ghép một–một theo số cặp hợp lệ nhiều nhất, sau đó tối đa tổng tIoU. Không dùng khoảng phát lại để thế biên sự kiện. Khi thiếu biên, chỉ ghép theo mốc quan sát nếu lần xảy ra xác định duy nhất và câu không đòi biên chính xác. Báo số ca không chấm được tIoU.
+**Ghép thời gian.** So cùng nguồn, cảnh, camera hoặc ánh xạ đã xác nhận, đúng nhãn, đúng vai và tác nhân sau đối chiếu ID. Với hai khoảng có biên xác định, `tIoU = độ dài giao / độ dài hợp`. Ví dụ [1, 4) và [2, 5) giây có giao 2, hợp 4, tIoU = 0,5. Lead chọn ngưỡng ≥ 0,5 khi biên rõ cho thử nghiệm nội bộ. Nghiệm thu với mentor còn mở. Ưu tiên tIoU lớn nhất trong đáp án chưa ghép, hòa thì theo ID. Với mô tả, ghép một–một theo số cặp hợp lệ nhiều nhất, sau đó tối đa tổng tIoU. Không dùng khoảng phát lại để thế biên sự kiện. Khi thiếu biên, chỉ ghép theo mốc quan sát nếu lần xảy ra xác định duy nhất và câu không đòi biên chính xác. Báo số ca không chấm được tIoU.
 
 **Mẫu số và tổng hợp.** Mẫu số 0 ghi N/A kèm số ca, không tự thay bằng 0 hoặc 1. Loại câu không có đáp án khỏi cả hai điểm top K, chuyển sang 11.4. Thiếu phiếu đến mức chưa biết đủ đáp án thì chưa công bố điểm câu đó. Nếu còn `unknown`, báo riêng số ca và chỉ gọi kết quả là độ phủ trên phần đã xác minh. Kiểm thêm tỷ lệ khẳng định không có nguồn trên mọi khẳng định để tránh che lỗi bằng N/A. Với bộ lọc trả toàn tập có thể tính riêng số đúng / số trả, tách khỏi Precision@K.
 
@@ -3337,10 +3337,13 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc5, đối chiếu ngày 2
 | DL27 · 24/12/2026 | Đề xuất bổ sung DL25–26 · T4-01 đến T4-04 | [Bốn bản mô tả](#tracks) và [ma trận E0–E4](#paired-runs) tách ảnh hưởng của nguồn nhãn, caption và kiểm chứng truy vấn. | Giữ số thứ tự PoC, RQ và năm chỉ số gốc. Báo riêng kết quả có người hỗ trợ. |
 | DL28 · 24/12/2026 | Đề xuất · T4-03 + T4-04 | [Đối chiếu kênh theo gói](#evidence-rules), thử đổi nguồn và ẩn tín hiệu khi đủ dữ liệu. | V03, V05a và V08 vẫn cần bằng chứng thực tế hoặc quyết định của mentor. |
 | DL29 · 25/12/2026 | Kiểm kỹ thuật cục bộ | [Bộ kiểm 0.4](T4-03/test_phase1.py), [15 mẫu](T4-03.md), [bộ chấm](T4-04/check_integrity_and_metrics.py) | Tách ảnh đơn, dữ liệu cũ và trường hợp chưa rõ. Chưa có kết quả chấm mù. |
+| DL30 · 28/12/2026 | Lead duyệt nội bộ | [Chuyển Phase 2](Phase-1.md#chuyen-giai-doan) · [ADR 0006](../docs/adr/0006-phase2.md) | Bổ sung DL29 về quyền làm PoC, thử vi↔en riêng và cấu hình đo. BG36–40 chờ trình mentor. |
 
 <a id="cau-hoi" name="cau-hoi"></a>
 
 ## Open Questions / [TBD – cần verify] Tracker
+
+**Cập nhật 28/12/2026.** [DL30](#quyet-dinh) ghi quyết định nội bộ thay các phương án tạm khi khởi động. [Bảng bàn giao](Phase-1.md#bg) ghi riêng tình trạng trình mentor.
 
 **Kết quả V01–V04 để bắt đầu Ngày 2.** Dùng các phương án tạm dưới đây cho CV05–CV08 đến khi có minh chứng thay thế. Chưa xác nhận hoàn thành các mốc BG hoặc phê duyệt của mentor.
 
@@ -3348,7 +3351,7 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc5, đối chiếu ngày 2
 |---|---|---|---|
 | <a id="v01" name="v01"></a>V01 | T4-01 | Lấy dấu hiệu nào để nối cùng người, phân biệt đứng với bước xuống và dừng kết luận khi bị che? | Tạm dùng quy tắc trong Ch 2. Đối chiếu mẫu A/B/D và ca giao cắt ở [3.9](#track-cases) cho BG05. |
 | <a id="v02" name="v02"></a>V02 | T4-02 | Dùng bộ câu nào để xét “đang” và “suốt đoạn”, xử lý câu mơ hồ ra sao? | Giữ tách Q1–Q5 và Q01–Q05. Đối chiếu Q1/Q4 với Q01/Q04 theo [2.4](#thoi-gian). Giữ Q5/Q05 ở phạm vi rộng hoặc hỏi rõ. |
-| <a id="v03" name="v03"></a>V03 | T4-03 | Nguồn nào trong ba bộ hiện có quyền đọc, mẫu nào dùng được ngay và thiếu trường thời gian, camera hay ID nào? | Đã đọc 15 mẫu cục bộ. Xem [bản kê](T4-03.md#cv07). Phạm vi dùng chung cần mentor xác nhận. |
+| <a id="v03" name="v03"></a>V03 | T4-03 | Nguồn nào trong ba bộ hiện có quyền đọc, mẫu nào dùng được ngay và thiếu trường thời gian, camera hay ID nào? | Đã đọc 15 mẫu cục bộ. Xem [bản kê](T4-03.md#cv07). Lead xác nhận bốn thành viên làm PoC cục bộ trên máy được phép theo [ADR 0006](../docs/adr/0006-phase2.md). |
 | <a id="v04" name="v04"></a>V04 | T4-04 cùng T4-01 | Nhóm ghi đúng, sai, chưa rõ và khuyến nghị Ego theo quy ước tạm nào? | Tạm dùng mẫu CoVLA-style ở 2.6. Thử một nhận xét có căn cứ và một nhận xét chưa rõ, giữ khuyến nghị ngoài phần lập chỉ mục. |
 
 <a id="v05a" name="v05a"></a>
@@ -3379,10 +3382,10 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc5, đối chiếu ngày 2
 | Mã | Người theo dõi | Việc cần xác minh | Mốc và đầu ra |
 |---|---|---|---|
 | V03, V04 · tiếp tục | T4-03, T4-01 + T4-04 | Quyền từng gói và cách chia sẻ, mức sử dụng cả ba nguồn, cấu trúc CoVLA-style và cách duyệt đề xuất Ego. | Ngày 2–3 · ma trận nguồn và mẫu có xác nhận hoặc danh sách còn vướng. |
-| <a id="v05" name="v05"></a>V05 | T4-02 + T4-01 | Mentor muốn khảo sát biến thể Qwen4 nào? Dùng ngôn ngữ nào, giới hạn tài nguyên và thời gian chạy ra sao sau [V05a](#v05a)? | Ngày 5–6 · bảng ứng viên, bản cụ thể, điều kiện thử và phương án dự phòng. |
-| <a id="v06" name="v06"></a>V06 | T4-04 + T4-02 | Nhóm dùng tập đối chiếu nào cho ca hiếm, quy tắc nào cho ca khó và nhiều tương tác? | Ngày 5–7 · tiêu chí, ca đối chứng, nhóm ưu tiên và phần thiếu mẫu. |
+| <a id="v05" name="v05"></a>V05 | T4-02 + T4-01 | Mentor muốn khảo sát biến thể Qwen4 nào? Dùng ngôn ngữ nào, giới hạn tài nguyên và thời gian chạy ra sao sau [V05a](#v05a)? | CPU, đối chứng TF-IDF, Qwen4 chỉ khảo sát. [Lượt vi↔en riêng](T4-02.md#kiem-tra-cheo). Xem xét lại nếu được cấp máy khác. |
+| <a id="v06" name="v06"></a>V06 | T4-04 + T4-02 | Nhóm dùng tập đối chiếu nào cho ca hiếm, quy tắc nào cho ca khó và nhiều tương tác? | Ưu tiên lộ ra rồi qua vạch và xe máy nhập làn. Khóa quần thể, ngưỡng và cỡ mẫu trước khi gán hiếm. |
 | <a id="v07" name="v07"></a>V07 | T4-03 + T4-04 | **Đóng / ngoài đường găng — làm độc lập** | Theo [DL17](#dl17), Team 4 chủ động toàn bộ đầu vào, chuẩn dữ liệu, công cụ và đầu ra xem lại trong sáu tuần. Không cần xác nhận của nhóm khác. |
-| <a id="v08" name="v08"></a>V08 | T4-04 cùng cả nhóm | Chấm được bao nhiêu cặp, K nào, quy tắc ghép thời gian và ngưỡng đạt nào phù hợp nguồn thực tế? Mentor xác nhận cách dùng `temporal_consistency` theo DL20 trong nghiệm thu chưa? | Ngày 9–10 · phiếu nghiệm thu hoặc lịch đo đối chứng ở Tuần 3 trước khi mở tập độc lập. |
+| <a id="v08" name="v08"></a>V08 | T4-04 cùng cả nhóm | Chấm được bao nhiêu cặp, K nào, quy tắc ghép thời gian và ngưỡng đạt nào phù hợp nguồn thực tế? Mentor xác nhận cách dùng `temporal_consistency` theo DL20 trong nghiệm thu chưa? | Lead chốt K=3, thêm K=1, tIoU ≥ 0,5 khi rõ biên và DL20. Đo công trên hai cảnh dev mới trước khi chốt ngưỡng chính thức. |
 
 ### Trước Tuần 3 · Kiểm chứng lựa chọn ở Chương 7–13
 
@@ -3395,20 +3398,20 @@ Nguồn sử dụng trong Chương 1–13 của v1.0-rc5, đối chiếu ngày 2
 | <a id="v14" name="v14"></a>V14 | T4-02 + T4-04 | Chọn checkpoint văn bản Anh/Việt, CLIP, SigLIP2 224 và ứng viên độ phân giải cao hơn. Kiểm giấy phép và tài nguyên từng bản. | Cùng câu, tập cảnh và điều kiện chấm. So lỗi vật nhỏ, câu đồng nghĩa và đảo thứ tự. |
 | <a id="v15" name="v15"></a>V15 | T4-02 + T4-03 | Đo quét cosine trước khi chọn FAISS hoặc Qdrant. Kiểm phiên bản, điều kiện lọc, số ứng viên cần lấy và cách gộp hạng. | Kích thước kho, RAM đỉnh, độ trễ, số sự kiện khác nhau và số ca bỏ sót so với quét toàn bộ. |
 | <a id="v16" name="v16"></a>V16 | T4-03 + T4-04 | **Đóng / ngoài đường găng — làm độc lập** | Team 4 đã chốt [9.1](#ch09) gồm phạm vi khóa, ánh xạ ID, kiểu nguyên, đơn vị, gốc đầu cảnh và phiên bản. Kiểm tra sai số từng nguồn ở [V11](#v11) và kiểm thử P1-03 ở [13.2](#ch13) vẫn do Team 4 thực hiện. |
-| <a id="v17" name="v17"></a>V17 | T4-04 + mentor | **Mở ·** Duyệt [8.2](#ch08), quần thể và ngưỡng hiếm, cách chấm khuyến nghị, K, tIoU, mẫu số `temporal_consistency` theo DL20, số cặp, ngưỡng đạt và phạm vi demo nếu thiếu dữ liệu. | Trước Tuần 3 xin ý kiến, khóa trước đánh giá · ghi quyết định, người duyệt và phần chưa thể kết luận. |
+| <a id="v17" name="v17"></a>V17 | T4-04 + mentor | **Chờ nghiệm thu bên ngoài.** Duyệt [8.2](#ch08), quần thể và ngưỡng hiếm, cách chấm khuyến nghị, K, tIoU, mẫu số `temporal_consistency` theo DL20, số cặp, ngưỡng đạt và phạm vi demo nếu thiếu dữ liệu. | Dùng [cấu hình nội bộ](../docs/adr/0006-phase2.md) để khởi động. Chốt ngưỡng chất lượng sau baseline dev, trước khi mở eval. |
 | <a id="v18" name="v18"></a>V18 | T4-03 + T4-04 | **Đóng / ngoài đường găng — làm độc lập** | Không yêu cầu HDMap, cảnh sinh, UI hay pipeline chuẩn hóa từ nhóm khác. Team 4 tự kiểm vùng quan sát, tự dựng cặp đối chứng và xem lại bằng [CLI nội bộ](#ch12). |
 | <a id="v19" name="v19"></a>V19 | T4-03 + T4-04 | Điều kiện duyệt quyền, split và trường cần lưu cho từng đích dùng thật là gì? | Trước khi xuất dữ liệu ngoài tập phát triển. Giữ danh sách huấn luyện rỗng khi chưa được phép. |
-| <a id="v20" name="v20"></a>V20 | T4-01 + T4-02 + T4-04 | **Mở · Chấm độc lập nội bộ.** Hai thành viên Team 4 chấm độc lập trên cùng hai cảnh, rà [ánh xạ họ](#query-map), bản dịch và tách REG-01, kiểm ca âm/dương đủ bằng chứng, đo thời gian và rà rò rỉ đáp án. | Trước Tuần 3 chuẩn bị phiếu. Tuần 3 điều chỉnh công chấm dự kiến ở [11.1](#ch11) và lưu danh sách ca còn thiếu. |
+| <a id="v20" name="v20"></a>V20 | T4-01 + T4-02 + T4-04 | **Mở · Chấm độc lập nội bộ.** Hai thành viên Team 4 chấm độc lập trên cùng hai cảnh, rà [ánh xạ họ](#query-map), bản dịch và tách REG-01, kiểm ca âm/dương đủ bằng chứng, đo thời gian và rà rò rỉ đáp án. | Đã có [phiếu D1 0.4](T4-04/phieu-cham/phieu-dev-D1-0.4.md) và [rà họ câu](Phase-1.md#tach-tap). Tuần 3 điều chỉnh công chấm dự kiến ở [11.1](#ch11) và lưu danh sách ca còn thiếu. |
 
 **Việc còn mở sau Technical Review 24/12/2026.** Các mã dưới đây trỏ tới câu hỏi đã có. Việc cập nhật thiết kế chưa xác nhận quyền, số đo hay phê duyệt.
 
 | Mã rà soát | Câu hỏi theo dõi | Trạng thái và bằng chứng còn cần |
 |---|---|---|
-| AUD-V01 | [V03](#v03) | Đã đọc ba nguồn cá nhân. Quyền dùng chung còn mở. |
+| AUD-V01 | [V03](#v03), [V19](#v19) | Đã chốt phạm vi PoC cục bộ cho bốn thành viên. Xác nhận lại nếu thay mục đích hoặc nơi xử lý. |
 | AUD-V02 | [V05](#v05), [V12](#v12)–[V15](#v15) | Mở · checkpoint, giấy phép, cấu hình và số đo trên máy sử dụng. |
 | AUD-V03 | [V06](#v06), [V17](#v17) | Mở · quần thể tham chiếu và ngưỡng hiếm. |
-| AUD-V04 | [V19](#v19) | Mở · hai phiếu độc lập, thời gian thực tế, kiểm trùng ý định và rò rỉ. |
-| AUD-V05 | [V08](#v08), [V17](#v17) | Mở · xác nhận tiêu chí, cách tính và ngưỡng nghiệm thu với mentor. |
+| AUD-V04 | [V20](#v20) | Tuần 3 · hai phiếu độc lập trên cảnh mới, thời gian thực tế, kiểm trùng ý định và rò rỉ. |
+| AUD-V05 | [V08](#v08), [V17](#v17) | Cấu hình nội bộ đã chốt. Ngưỡng chất lượng và xác nhận của mentor còn mở. |
 
 <a id="lich-su" name="lich-su"></a>
 

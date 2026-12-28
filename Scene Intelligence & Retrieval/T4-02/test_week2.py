@@ -97,6 +97,33 @@ class RankingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             frozen_inputs(read("mau/canh-0.2.json"), queries)
 
+    def test_cross_language_uses_opposite_captions_without_answer_fallback(self):
+        from run_week2 import cross_language, fingerprint, frozen_inputs
+        vi = frozen_inputs(read("mau/canh-0.2.json"), read("mau/truy-van.json"))
+        en = frozen_inputs(read("mau/canh-0.2-en.json"), read("mau/truy-van-en.json"), language="en")
+        report = cross_language(vi, en)
+        self.assertEqual(report["scope"], "synthetic_dev_only")
+        self.assertEqual(report["k"], 1)
+        forward, reverse = report["runs"]
+        for result, src, dst, docs, queries in ((forward, "vi", "en", en[0], vi[1]),
+                                                (reverse, "en", "vi", vi[0], en[1])):
+            self.assertEqual((result["query_language"], result["caption_language"]), (src, dst))
+            self.assertEqual(result["input_sha256"], fingerprint([docs, queries]))
+            self.assertEqual(result["rankings"], {"tfidf": {"Q1": [], "Q4": []}})
+
+    def test_frozen_english_requires_correct_language_and_observations(self):
+        from run_week2 import frozen_inputs
+        rows = read("mau/canh-0.2-en.json")
+        queries = read("mau/truy-van-en.json")
+        with self.assertRaises(ValueError):
+            frozen_inputs(rows, queries)
+        with self.assertRaises(ValueError):
+            frozen_inputs(rows, read("mau/truy-van.json"), language="en")
+        rows[0]["extensions"]["claims"][0]["text"] += " Additional text."
+        rows[0]["caption"] = " ".join(c["text"] for c in rows[0]["extensions"]["claims"])
+        with self.assertRaises(ValueError):
+            frozen_inputs(rows, queries, language="en")
+
     def test_mask_ignores_padding_and_cosine_is_length_invariant(self):
         import numpy as np
         from run_week2 import pool

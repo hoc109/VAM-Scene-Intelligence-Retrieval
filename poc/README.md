@@ -39,7 +39,7 @@ Nếu một cảnh có nhiều góc máy hoặc cửa sổ, chỉ rõ `--scene <
 
 ### Đọc lô Phase 1 trên máy có quyền
 
-[T4-03](../Scene%20Intelligence%20%26%20Retrieval/T4-03.md#cv39) đã đối chiếu 15 mẫu và tạo **danh sách** bản ghi D1. Dùng `--approved-local-scenes` để xác nhận phạm vi đọc cá nhân và chọn danh sách đó. Tùy chọn này chỉ dùng cho phát triển, không truyền kênh Ego. Gói có camera, split và kênh riêng vẫn dùng `--bundle`. Giữ các tệp và kết quả chứa mã nguồn trong `data/` trên máy.
+[Hồ sơ T4-03](../Scene%20Intelligence%20%26%20Retrieval/T4-03.md#cv39) ghi kết quả Lead đối chiếu 15 mẫu và cách tạo **danh sách** bản ghi D1. Dùng `--approved-local-scenes` để xác nhận đang đọc trên máy được phép theo [ADR 0006](../docs/adr/0006-phase2.md) và chọn danh sách đó. Tùy chọn này chỉ dùng cho phát triển, không truyền kênh Ego. Gói có camera, split và kênh riêng vẫn dùng `--bundle`. Giữ các tệp và kết quả chứa mã nguồn trong `data/` trên máy.
 
 ```powershell
 $local = 'data/phase1/scenes-0.4.json'
@@ -112,7 +112,7 @@ T4-01 và T4-04 tạo hai phiếu riêng. Mỗi người ghi `reviewer`, điền
 | Đối chứng | 2/2 | D09 thiếu tốc độ, D12 cần hỏi lại. Ngoài trung bình top K |
 | Chấm tay | 0/16 | 3 mô tả và 13 lượt tìm kiếm trước khi nhận phiếu |
 
-Ẩn tốc độ làm D10 mất đáp án. Khi đó Recall@3 trung bình còn 10/11. Tùy chọn `--raw` lưu cả phạm vi, câu, bằng chứng và cấu hình trong JSON xuất ra. Các tỷ lệ trên kiểm logic với nhãn đã biết. Chất lượng văn bản tự nhiên, ngưỡng tIoU, tập độc lập 36 lượt, số đo theo nguồn thật và kiểm mù vẫn cần đánh giá riêng.
+Ẩn tốc độ làm D10 mất đáp án. Khi đó Recall@3 trung bình còn 10/11. Tùy chọn `--raw` lưu cả phạm vi, câu, bằng chứng và cấu hình trong JSON xuất ra. Các tỷ lệ trên kiểm logic với nhãn đã biết. Nhóm chọn K=3, thêm K=1 và tIoU ≥ 0,5 khi rõ biên cho lượt đánh giá sau. CLI hiện chấm khớp cấu trúc. Chất lượng văn bản, tập độc lập 36 lượt, số đo theo nguồn thật và kiểm mù cần đánh giá riêng. [Thử vi↔en](../Scene%20Intelligence%20%26%20Retrieval/T4-02.md#kiem-tra-cheo) chạy riêng ngoài CLI.
 
 Một quan hệ bắt buộc chỉ được tính đúng khi cả hai sự kiện khớp, có đúng chiều trước–sau và không có đường ngược tạo chu trình. Cặp lặp đúng cùng chiều chỉ tính một lần. Ví dụ, cùng ghi `n1 → n2` và `n2 → n1` ở S-N cho điểm thời gian 0/1. Quy tắc này độc lập với độ đầy đủ sự kiện.
 

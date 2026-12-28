@@ -161,18 +161,51 @@ class Contract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate([self.c])
 
-    def test_e19_distinct_people_positive_overlap(self):
+    def crossing_pair(self):
         obs = self.n["observation"]
         first, second = obs["event_intervals"]
         first["label"] = CROSS
         obs["objects"].append(dict(obs["objects"][0], agent_id="p2"))
         second.update(actor_id="p2", tracklet_ids=["p2-t1"])
+        return first, second
+
+    def test_e19_distinct_people_positive_overlap(self):
+        first, second = self.crossing_pair()
         self.assertEqual(probe("E19", [self.n])["results"], [])
         first["end_us"] = first["observed_intervals"][0]["end_us"] = 3000000
         validate([self.n])
         self.assertEqual(probe("E19", [self.n])["results"], ["S-N"])
+        self.n["observation"]["event_intervals"].reverse()
+        self.assertEqual(probe("E19", [self.n])["results"], ["S-N"])
         second["actor_id"] = "p1"
         self.assertEqual(probe("E19", [self.n])["results"], [])
+
+    def test_e19_tracking_overlap_does_not_extend_actions(self):
+        first, second = self.crossing_pair()
+        # Hai lượt qua vạch [0, 2) và [2, 4) chỉ chạm biên dù theo dõi lâu hơn.
+        for stop, start in ((3000000, 2000000), (2000000, 1000000), (3000000, 1000000)):
+            with self.subTest(stop=stop, start=start):
+                first["observed_intervals"][0]["end_us"] = stop
+                second["observed_intervals"][0]["start_us"] = start
+                validate([self.n])
+                self.assertEqual(probe("E19", [self.n])["results"], [])
+
+    def test_e19_requires_observation_during_shared_action(self):
+        first, second = self.crossing_pair()
+        first.update(end_us=3000000,
+                     observed_intervals=[dict(start_us=0, end_us=2000000),
+                                         dict(start_us=3000000, end_us=4000000)],
+                     gap_intervals=[dict(start_us=2000000, end_us=3000000, reason="occlusion")])
+        validate([self.n])
+        self.assertEqual(probe("E19", [self.n])["reason_code"], "insufficient_evidence")
+        # Quan sát lại ở khoảng thứ hai, giao dương đúng 1 µs.
+        first["end_us"] = 3000001
+        first["provenance"]["frame_indices"].append(3)
+        validate([self.n])
+        self.assertEqual(probe("E19", [self.n])["results"], ["S-N"])
+        second["start_us"] = None
+        validate([self.n])
+        self.assertEqual(probe("E19", [self.n])["candidate_checks"][0]["verdict"], UNKNOWN)
 
     def test_q11_shared_object_and_time(self):
         obs = self.n["observation"]
@@ -197,6 +230,19 @@ class Contract(unittest.TestCase):
         avoid["start_us"], drop["end_us"] = 1000000, 3000000
         validate([self.n])
         self.assertEqual(probe("Q11", [self.n])["results"], [])
+
+    def test_reg01_tracking_is_not_proof_of_standing_throughout(self):
+        row = load(FIXTURES / "ab-0.4.json")[1]
+        for change in (dict(start_us=1000000), dict(end_us=2000000),
+                       dict(start_bounds_us=[0, 1000000]), dict(end_bounds_us=[2000000, 3000000])):
+            with self.subTest(change=change):
+                sample = copy.deepcopy(row)
+                sample["observation"]["event_intervals"][0].update(change)
+                validate([sample])
+                self.assertEqual(probe("REG-01", [sample])["reason_code"], "insufficient_evidence")
+        row["observation"]["event_intervals"][0].update(start_us=0, end_us=3000000)
+        validate([row])
+        self.assertEqual(probe("REG-01", [row])["results"], ["SIM-B"])
 
     def test_reg01_gap(self):
         row = load(FIXTURES / "ab-0.4.json")[1]

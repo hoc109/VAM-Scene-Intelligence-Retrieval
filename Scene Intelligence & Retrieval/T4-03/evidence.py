@@ -1,5 +1,6 @@
 """Phép thử quy tắc ở Chương 10. Đầu vào là ý định có cấu trúc, không phân tích câu tự do."""
 import math
+from itertools import combinations
 
 CROSS = "crossing_on_crosswalk"
 STAND = "standing_by_crosswalk"
@@ -23,6 +24,11 @@ def ordered(facts, first, second):
 def throughout(fact, lo, hi):
     if fact["evidence_status"] != YES:
         return fact["evidence_status"]
+    # Giữ biên bị cắt của worksheet khi quan sát phủ trọn cửa sổ như Q4.
+    if ("start_bounds_us" in fact or "end_bounds_us" in fact
+            or (fact["start_us"] is not None and fact["start_us"] > lo)
+            or (fact["end_us"] is not None and fact["end_us"] < hi)):
+        return UNKNOWN
     if any(g["start_us"] < hi and g["end_us"] > lo for g in fact["gap_intervals"]):
         return UNKNOWN
     edge = lo
@@ -34,10 +40,18 @@ def throughout(fact, lo, hi):
 
 
 def simultaneous(facts, pedestrians):
-    xs = [f for f in facts if f["label"] == CROSS and known(f) and f["actor_id"] in pedestrians]
-    return any(a["actor_id"] != b["actor_id"] and
-               max(i["start_us"], j["start_us"]) < min(i["end_us"], j["end_us"])
-               for a in xs for b in xs for i in a["observed_intervals"] for j in b["observed_intervals"])
+    """Chỉ so phần qua vạch thực sự quan sát được, giữ riêng các khoảng mất dấu."""
+    spans = []
+    for fact in facts:
+        if fact["label"] != CROSS or not known(fact) or fact["actor_id"] not in pedestrians:
+            continue
+        for part in fact["observed_intervals"]:
+            start = max(fact["start_us"], part["start_us"])
+            end = min(fact["end_us"], part["end_us"])
+            if start < end:
+                spans.append((fact["actor_id"], start, end))
+    return any(a != b and max(start_a, start_b) < min(end_a, end_b)
+               for (a, start_a, end_a), (b, start_b, end_b) in combinations(spans, 2))
 
 
 def speed_at_crossing(row, signal):

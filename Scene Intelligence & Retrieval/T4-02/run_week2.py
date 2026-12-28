@@ -22,6 +22,9 @@ def read(path):
 
 
 PLAN = read(HERE / "protocol.json")
+EN_PLAN = dict(PLAN, language="en",
+               observations_sha256="f8f8480de45df088140fab26f8e61fbcf7d84be2e031febcab26820de4536a62",
+               input_sha256="4f39aca38b52ac239a8852a0462e67b1713c04e03bd78fc4188c832ab6b6c155")
 SCHEMA = Draft202012Validator(read(LAB / "scene-legacy.schema.json"))
 
 
@@ -32,15 +35,15 @@ def unique_ids(items, key):
     return result
 
 
-def project(rows):
+def project(rows, language="vi"):
     """Validate local worksheet references and return only the text used for ranking."""
     unique_ids(rows, "segment_id")
     docs = {}
     for row in rows:
         if error := next(SCHEMA.iter_errors(row), None):
             raise ValueError(error.message)
-        if not row["is_synthetic"] or any(
-            row[k] != PLAN[k] for k in ("dataset_id", "dataset_version", "schema_version", "language")
+        if not row["is_synthetic"] or row["language"] != language or any(
+            row[k] != PLAN[k] for k in ("dataset_id", "dataset_version", "schema_version")
         ):
             raise ValueError("Unexpected source or version")
         start, end = row["start_us"], row["end_us"]
@@ -77,17 +80,18 @@ def fingerprint(value):
     return hashlib.sha256(data).hexdigest()
 
 
-def frozen_inputs(rows, queries):
-    docs = project(rows)
+def frozen_inputs(rows, queries, *, language="vi"):
+    plan = {"vi": PLAN, "en": EN_PLAN}[language]
+    docs = project(rows, language)
     # Preserve provenance independently of the text projection passed to the encoders.
     observations = [{k: v for k, v in row.items() if k != "ego_recommendation"} for row in rows]
-    if fingerprint(observations) != PLAN["observations_sha256"]:
+    if fingerprint(observations) != plan["observations_sha256"]:
         raise ValueError("Source, evidence or observations differ from the frozen run")
     unique_ids(queries, "query_id")
     selected = {q["query_id"]: q["query"] for q in queries
-                if q["query_id"] in PLAN["query_ids"] and q["language"] == PLAN["language"]}
-    if (list(docs) != PLAN["segment_ids"] or list(selected) != PLAN["query_ids"]
-            or fingerprint([docs, selected]) != PLAN["input_sha256"]):
+                if q["query_id"] in plan["query_ids"] and q["language"] == language}
+    if (list(docs) != plan["segment_ids"] or list(selected) != plan["query_ids"]
+            or fingerprint([docs, selected]) != plan["input_sha256"]):
         raise ValueError("Input differs from the frozen run")
     return docs, selected
 
@@ -144,26 +148,50 @@ def dense(docs, queries, directory):
     return [rank(docs, row) for row in matrix]
 
 
+def rank_methods(docs, queries, model_dir):
+    methods = {"tfidf": lexical(docs, queries.values())}
+    if model_dir:
+        methods["minilm"] = dense(docs, queries.values(), model_dir)
+    return {name: dict(zip(queries, rows, strict=True)) for name, rows in methods.items()}
+
+
+def cross_language(vi, en, model_dir=None):
+    """So riêng hai chiều câu hỏi → caption. Chỉ xếp hạng, chưa kiểm nhãn."""
+    vi_docs, vi_queries = vi
+    en_docs, en_queries = en
+    runs = []
+    for src, dst, queries, docs in (("vi", "en", vi_queries, en_docs), ("en", "vi", en_queries, vi_docs)):
+        runs.append(dict(query_language=src, caption_language=dst,
+                         input_sha256=fingerprint([docs, queries]),
+                         rankings=rank_methods(docs, queries, model_dir)))
+    return dict(run_id="dev-cross-ab-02", scope="synthetic_dev_only", k=1, runs=runs)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, help="Local directory with both pinned MiniLM files")
+    parser.add_argument("--cross-language", action="store_true", help="Run vi→en and en→vi separately")
     args = parser.parse_args()
-    docs, queries = frozen_inputs(read(LAB / "mau/canh-0.2.json"), read(LAB / "mau/truy-van.json"))
-    methods = {"tfidf": lexical(docs, queries.values())}
     packages = ["numpy", "scikit-learn", "jsonschema"]
     if args.model_dir:
-        methods["minilm"] = dense(docs, queries.values(), args.model_dir)
         packages.extend(["onnxruntime", "tokenizers"])
-    report = {
-        "run_id": PLAN["run_id"],
-        "observations_sha256": PLAN["observations_sha256"],
-        "input_sha256": PLAN["input_sha256"],
-        "python": sys.version.split()[0],
-        "packages": {p: version(p) for p in packages},
-        "rankings": {name: dict(zip(queries, rows, strict=True)) for name, rows in methods.items()},
-    }
+    runtime = dict(python=sys.version.split()[0], packages={p: version(p) for p in packages})
+    vi = frozen_inputs(read(LAB / "mau/canh-0.2.json"), read(LAB / "mau/truy-van.json"))
+    if args.cross_language:
+        en = frozen_inputs(read(LAB / "mau/canh-0.2-en.json"), read(LAB / "mau/truy-van-en.json"),
+                           language="en")
+        report = cross_language(vi, en, args.model_dir)
+        report.update(runtime)
+    else:
+        report = {key: PLAN[key] for key in ("run_id", "observations_sha256", "input_sha256")}
+        report.update(runtime)
+        report["rankings"] = rank_methods(*vi, args.model_dir)
     print(json.dumps(report, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError, ImportError) as exc:
+        print(json.dumps({"error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+        sys.exit(2)
