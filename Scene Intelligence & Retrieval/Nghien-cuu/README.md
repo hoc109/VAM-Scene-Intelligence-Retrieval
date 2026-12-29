@@ -21,7 +21,7 @@
 | Hồ sơ 10 ngày | Mở nhanh khi rà | Sau [duyệt nội bộ ngày 28/12](../Phase-1.md#chuyen-giai-doan) |
 | --- | --- | --- |
 | [T4-01 · CV01–CV37 theo vai trò](../T4-01.md) | [Phiếu thử 0.1](../T4-01/phieu-CV13.md) · [Hai bản ghi 0.2 (`vi`)](mau/canh-0.2.json) · [Chấm lại](../T4-01.md#cv33) | Chấm mù trên cảnh thật chưa công khai đáp án và xác nhận BG36 |
-| [T4-02 · CV02–CV38 theo vai trò](../T4-02.md) | [12 câu](../T4-02.md#cv10) · [Ma trận nguồn](../T4-02.md#cv22) · [Hạng TF-IDF và MiniLM](../T4-02.md#cv30) · [Tái hiện](../T4-02.md#chay) | Trình [BG37 bản ngày 28/12](../T4-02/BG37-2026-12-28.pptx). Qwen4 ở mức khảo sát. |
+| [T4-02 · CV02–CV38 theo vai trò](../T4-02.md) | [12 câu](../T4-02.md#cv10) · [Ma trận nguồn](../T4-02.md#cv22) · [Hạng TF-IDF và MiniLM](../T4-02.md#cv30) · [Tái hiện](../T4-02.md#chay) | Trình [BG37 theo lịch Phase 2](../T4-02/BG37-Phase-2.pptx). Qwen4 ở mức khảo sát. |
 | [T4-03 · CV03–CV39](../T4-03.md) | [15 mẫu](../T4-03.md#cv07) · [Ánh xạ](../T4-03.md#cv19) · [Phát lại](../T4-03.md#cv31) · [Chạy PoC](../T4-03.md#cv39) | BG35 đã rà. Trình BG38 về hai PoC, S-C và D10. |
 | [T4-04 · CV04–CV40 theo vai trò](../T4-04/ho-so-T4-04.md) | [Phiếu số 2 · CV16](../T4-04/phieu-CV16.md) · [Biên bản BG14 & CV32](../T4-04/phieu-cham/bien-ban-BG14-CV32.md) · [Phiếu dev D1 0.4](../T4-04/phieu-cham/phieu-dev-D1-0.4.md) · [Script kiểm tra](../T4-04/check_integrity_and_metrics.py) | Trình BG39 và BG40. Ghi xác nhận và phản hồi của mentor cho từng phần. |
 

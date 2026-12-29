@@ -125,7 +125,7 @@ Lead đã duyệt 40/40 CV nội bộ. Nhóm đã xác nhận 35/40 BG. Sau khi 
 | Mốc | Người trình bày | Nội dung cần trình | Minh chứng và giới hạn |
 | --- | --- | --- | --- |
 | BG36 | T4-01 | Giải thích [nhãn](03-nhan-su-kien.md) và mô tả kiểu CoVLA qua A/B và ca D mất dấu. Tách quan sát khỏi đề xuất Ego. | [CV37](../T4-01.md#cv37) và [CV29](../T4-01.md#cv29). Hai phiếu A/B 0.1 lưu riêng trước khi so, trùng 4/4 trên đáp án đã biết. Bản 0.2 có 6 ý ở A, 3 ý ở B. |
-| BG37 | T4-02 | Ba nguồn, lỗi Q4 của MiniLM, lựa chọn công cụ và giới hạn máy. | [Slide và lời trình bày](../T4-02/BG37-2026-12-28.pptx) · [CV38](../T4-02.md#cv38). Học trực tiếp kiểm mẫu, Bình rà ánh xạ. Lead xác nhận phạm vi PoC cục bộ. |
+| BG37 | T4-02 | Ba nguồn, lỗi Q4 của MiniLM, lựa chọn công cụ và giới hạn máy. | [Slide và lời trình bày](../T4-02/BG37-Phase-2.pptx) · [CV38](../T4-02.md#cv38). Học trực tiếp kiểm mẫu, Bình rà ánh xạ. Lead xác nhận phạm vi PoC cục bộ. |
 | BG38 | T4-03 | [Kiến trúc 6 + 1](../Team4_Research_and_Technical_Design.md#ch12), hai PoC và D3. Mở lại kết quả đúng camera, minh họa rỗng và sai khóa. | [CV39](../T4-03.md#cv39). D10 khớp khi vận tốc giả lập của S-C giảm từ 8 xuống 6 rồi 4 m/s lúc người bước, chưa rõ khi ẩn tốc độ và không khớp khi giữ đều. |
 | BG39 | T4-04 | [Sổ rủi ro](../T4-04/ho-so-T4-04.md#cv36), phương án dự phòng CPU và phân công tuần 3. | [Trao đổi với mentor](../T4-04/README.md) về hạ tầng, nhu cầu ngoài phạm vi đã chốt và yêu cầu nghiệm thu. |
 | BG40 | T4-04 | [Taxonomy](01-taxonomy.md), [truy vấn](04-truy-van.md), Q9 so với Q12 và [năm chỉ số](06-danh-gia.md). | K chính 3, thêm K = 1, tIoU ≥ 0,5 khi rõ hai biên, DL20. Dự kiến 12 + 1 cảnh cho 32 lượt chính và 4 lượt can thiệp vi/en. Tách REG-01 và lượt xuyên ngôn ngữ. |

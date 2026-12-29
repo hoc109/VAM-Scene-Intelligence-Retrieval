@@ -75,7 +75,7 @@
 | 9 | CV35 | T4-03 | Hoàn thành | [Kiểm ảnh thiếu, mốc, khóa đa camera](T4-03.md#cv35) |
 | 9 | CV36 | T4-04 | Hoàn thành | [Sổ rủi ro và điều kiện đặt ngưỡng](T4-04/ho-so-T4-04.md#cv36) |
 | 10 | CV37 | T4-01 | Hoàn thành | [Tài liệu BG36 đã duyệt nội bộ](T4-01.md#cv37) |
-| 10 | CV38 | T4-02 | Hoàn thành | [Phiếu rà và kết quả chạy lại](T4-02.md#cv38), [6 slide kèm lời trình bày](T4-02/BG37-2026-12-28.pptx) |
+| 10 | CV38 | T4-02 | Hoàn thành | [Phiếu rà và kết quả chạy lại](T4-02.md#cv38), [6 slide kèm lời trình bày](T4-02/BG37-Phase-2.pptx) |
 | 10 | CV39 | T4-03 | Hoàn thành | [Kịch bản BG38 đã chạy thử cục bộ](T4-03.md#cv39) |
 | 10 | CV40 | T4-04 | Hoàn thành | [Đề cương BG39 và BG40](T4-04/ho-so-T4-04.md#cv40) |
 
@@ -123,7 +123,7 @@
 | BG34 | T4-02 → T4-04 | Hoàn thành | [Phiếu đối chiếu CV38](T4-02.md#cv38) | Đã rà máy, ba nguồn, hai bộ A/B, Q4 và sáu slide. |
 | BG35 | T4-03 → T4-04 | Hoàn thành | [CV39](T4-03.md#cv39) | Chạy lại S-C, D08 → S-R → f02, D10 có và thiếu tốc độ. Phân biệt demo với thiết kế. |
 | BG36 | T4-01 → Mentor | Chờ trình | [CV37](T4-01.md#cv37) | Trình mentor, ghi nhận việc nhận hồ sơ và phản hồi |
-| BG37 | T4-02 → Mentor | Chờ trình | [Slide và lời trình bày ngày 28/12](T4-02/BG37-2026-12-28.pptx) · [Phiếu rà](T4-02.md#cv38) | Trình mentor, ghi nhận việc nhận hồ sơ và phản hồi |
+| BG37 | T4-02 → Mentor | Chờ trình | [Slide và lời trình bày theo lịch Phase 2](T4-02/BG37-Phase-2.pptx) · [Phiếu rà](T4-02.md#cv38) | Trình mentor, ghi nhận việc nhận hồ sơ và phản hồi |
 | BG38 | T4-03 → Mentor | Chờ trình | [CV39](T4-03.md#cv39) | Trình mentor, ghi nhận việc nhận hồ sơ và phản hồi |
 | BG39 | T4-04 → Mentor | Chờ trình | [CV40](T4-04/ho-so-T4-04.md#cv40) | Trình mentor, ghi nhận việc nhận hồ sơ và phản hồi |
 | BG40 | T4-04 → Mentor | Chờ trình | [CV40](T4-04/ho-so-T4-04.md#cv40) | Trình mentor, ghi nhận việc nhận hồ sơ và phản hồi |
@@ -135,7 +135,7 @@
 **Bộ PDF ngày 28/12/2026** nằm tại `output/pdf/2026-12-28/` trên máy. Trang 1–4 của báo cáo trình bày kết quả cá nhân, trang 5–7 tổng hợp kết quả nhóm và các mốc chờ mentor. Bốn phiếu ôn tập dùng nội bộ. Liên kết GitHub mở tài liệu tại commit chốt Phase 1 ngày 28/12 trên `main` hoặc commit lịch sử. Phần chốt của Lead và lượt kiểm bổ sung theo [biên bản nội bộ](#chuyen-giai-doan). Chưa gửi hồ sơ.
 
 1. **BG36 · T4-01** mở A/B. Hai đoạn cùng bối cảnh, chỉ A có chủ thể bước lên vạch. Mất dấu giữa đoạn làm điều kiện “suốt đoạn” chưa rõ. Tách hành động quan sát được khỏi đề xuất.
-2. **BG37 · T4-02** dùng [bản ngày 28/12](T4-02/BG37-2026-12-28.pptx) để giải thích ba nguồn và lỗi MiniLM ở Q4. Học kiểm trực tiếp 15 mẫu, Bình rà ánh xạ. Lead đã xác nhận phạm vi làm PoC cục bộ. Hỏi mentor về máy và thời gian sử dụng nếu cần thử mô hình lớn hơn.
+2. **BG37 · T4-02** dùng [bản đồng bộ với Phase 2](T4-02/BG37-Phase-2.pptx) để giải thích ba nguồn và lỗi MiniLM ở Q4. Học kiểm trực tiếp 15 mẫu, Bình rà ánh xạ. Lead đã xác nhận phạm vi làm PoC cục bộ. Hỏi mentor về máy và thời gian sử dụng nếu cần thử mô hình lớn hơn.
 3. **BG38 · T4-03** trình bày [kiến trúc 6 + 1](Team4_Research_and_Technical_Design.md#ch12), hai PoC và D3. Minh họa trên S-C đường đi từ vận tốc 8, 6, 4 m/s đến kết luận D10. Bỏ kênh vận tốc cho kết quả thiếu bằng chứng, thay bằng tốc độ đều cho kết quả không khớp. Dùng [kịch bản giả lập](T4-03.md#cv39) để minh họa mở lại đúng camera và phân biệt sai khóa với trả rỗng.
 4. **BG39 · T4-04** nêu [quyết định của Lead](../docs/adr/0006-phase2.md), [sổ rủi ro](T4-04/ho-so-T4-04.md#cv36) và [câu hỏi còn cần hỗ trợ](T4-04/README.md) về tài nguyên, phạm vi ngoài máy cục bộ và yêu cầu nghiệm thu.
 5. **BG40 · T4-04** đối chiếu Q9 và Q12, nêu mẫu số năm chỉ số và kế hoạch nghiệm thu. Chốt ngưỡng sau khi có mốc đối chứng trên tập phát triển, trước khi mở tập đánh giá.
@@ -143,7 +143,7 @@
 | Mốc xác nhận | Người ghi | Trạng thái và bằng chứng |
 |---|---|---|
 | Mở đầu và rà nội bộ | T4-04 | Đã chốt bằng văn bản, giữ riêng lịch dự kiến trong kế hoạch gốc |
-| Chấm độc lập trên cảnh mới | T4-01 và T4-04 | Lưu [hai phiếu riêng](T4-04/phieu-cham/phieu-dev-D1-0.4.md) trên cùng phiên bản trước khi mở đáp án. Đo thời gian và giữ bất đồng. |
+| Chấm độc lập trên cảnh mới | Chi và Bình, Bình và Chiến | Lưu [bốn phiếu riêng](T4-04/phieu-cham/phieu-dev-D1-0.4.md), hai bản mỗi cảnh. Học rà, phân xử và tổng hợp thời gian sau khi khóa đủ phiếu. |
 | Nhận sản phẩm và phản hồi mentor | Bên nhận từng BG | Ghi mốc nhận, nội dung cần sửa và người xử lý trên bảng nội bộ |
 
 <a id="chuyen-giai-doan"></a>
@@ -173,12 +173,14 @@
 
 ### Hai ngày đầu tuần 3
 
+Xem [lịch Phase 2 từ ngày 11 đến 20](Phase-2.md) để tra người giao, người kiểm, đầu ra và thời điểm của từng CV, BG.
+
 | Người | Ngày 11 | Điều kiện kiểm lại ngày 12 |
 |---|---|---|
-| T4-03 | Chọn hai cảnh dev mới đủ quyền, ưu tiên cặp đứng và qua vạch từ BDD100K. Rà camera, trục thời gian và khóa gốc. | Hai cảnh qua bộ đọc và mở lại đúng mốc, kèm bản kê tách tập. Ghi cụ thể nguồn hoặc tín hiệu thiếu. |
-| T4-01 | Lập timeline riêng, ghi khoảng mất dấu trước khi đọc mô tả. | Lưu phiếu riêng và căn cứ. Với H1, so ảnh đầu và chuỗi trên cùng cảnh và câu hỏi. Bác bỏ nếu một trong hai chỉ số đầy đủ, đúng thứ tự không tăng. |
-| T4-02 | Khóa đầu vào, ngôn ngữ, K và cấu hình. Tách kết quả theo hướng ngôn ngữ. | Lưu kết quả trước khi mở đáp án, kèm độ trễ, lỗi và giới hạn. Đo riêng khi có và khi thiếu tín hiệu. |
-| T4-04 | Chấm riêng cùng hai cảnh bằng [phiếu D1 0.4](T4-04/phieu-cham/phieu-dev-D1-0.4.md). Kiểm việc tách cảnh và họ câu. | Chỉ đối chiếu khi đủ hai bản gốc. Ghi thời gian, bất đồng, giới hạn và baseline. Chốt ngưỡng chất lượng sau khi có baseline dev và trước khi mở eval. |
+| T4-03 | Chọn hai cảnh dev mới đủ quyền, ưu tiên cặp đứng và qua vạch từ BDD100K. Rà camera, thời gian và khóa gốc. | Giao hai D1 và bảng ánh xạ lúc 09:30 ngày 12. Bình chấm riêng cả hai cảnh sau khi nhận mô tả. Lưu hai phiếu trước 14:00. |
+| T4-01 | Lập timeline riêng cho dev-1, ghi khoảng mất dấu trước khi đọc mô tả. | Lưu phiếu và căn cứ cho dev-1. Xác nhận đủ bốn phiếu trước 14:00 ngày 12. Với H1, so ảnh đầu và chuỗi trên cùng cảnh và câu hỏi. Bác bỏ nếu một trong hai chỉ số đầy đủ, đúng thứ tự không tăng. |
+| T4-02 | Khóa đầu vào, ngôn ngữ, K và cấu hình. Lập timeline riêng cho dev-2. | Giao mô tả và mã băm hạng kín lúc 11:30 ngày 12, chấm dev-2 trước 14:00. Báo riêng chiều ngôn ngữ, độ trễ, lỗi và trường hợp thiếu tín hiệu. |
+| T4-04 | Kiểm tách cảnh và họ câu, thời điểm lưu [phiếu D1 0.4](T4-04/phieu-cham/phieu-dev-D1-0.4.md) theo [lịch ngày 12](Phase-2.md#ngay-12). | Lúc 16:00 đối chiếu khi đủ bốn bản gốc. Phân xử, ghi thời gian, bất đồng, giới hạn và baseline. Chốt ngưỡng chất lượng sau baseline dev và trước khi mở eval. |
 
 ### Kết quả chạy lại trước khi chuyển giai đoạn
 

@@ -2,6 +2,8 @@
 
 Nhóm 4 phát triển hai PoC dùng chung một kiến trúc để mô tả cảnh giao thông và tìm lại đoạn video bằng câu hỏi tự nhiên. Mục tiêu là hỗ trợ cả **tiếng Việt (`vi`) và tiếng Anh (`en`)** cho mô tả cảnh và câu truy vấn trên **BDD100K, CoVLA và Waymo E2E**.
 
+[**Kế hoạch Phase 2 · Tuần 3–4**](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md) · [Ngày 11](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#ngay-11) · [Phân công chấm](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#phan-cap) · [Ba phép kiểm](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#tich-hop) · [Thử từ ảnh](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#tuan-4) · [Điều kiện chuyển tuần 5](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#chuyen-tuan-5)
+
 [**Hồ sơ Phase 1 và 40 CV / 40 BG**](Scene%20Intelligence%20%26%20Retrieval/Phase-1.md) · [Nghiên cứu 15 mẫu](Scene%20Intelligence%20%26%20Retrieval/T4-03.md) · [Schema 0.4](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/scene.schema.json)
 
 **Ngày 28/12/2026, Lead đã duyệt chuyển Phase 2.** Hoàn tất 40/40 CV nội bộ và 35/40 BG. BG36–40 chờ trình mentor. [Biên bản và việc đầu tuần 3](Scene%20Intelligence%20%26%20Retrieval/Phase-1.md#chuyen-giai-doan) · [Phạm vi PoC cục bộ](docs/adr/0006-phase2.md) · [Thử nghiệm vi↔en riêng](Scene%20Intelligence%20%26%20Retrieval/T4-02.md#kiem-tra-cheo)
@@ -98,5 +100,5 @@ Nhóm cập nhật tiến độ trên Google Sheets nội bộ theo mã công vi
 | Giai đoạn | Đầu ra dự kiến |
 | --- | --- |
 | Tuần 1–2 | Khảo sát BDD100K, CoVLA và Waymo E2E. Xây bộ nhãn, định dạng mô tả, bộ truy vấn và tiêu chí đánh giá. |
-| Tuần 3–4 | Triển khai hai chức năng lần lượt trên BDD100K, CoVLA và Waymo E2E theo quyền truy cập từng nguồn. Đối chiếu mô tả và kết quả tìm kiếm với bằng chứng trong video. |
+| [Tuần 3–4](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md) | Triển khai hai chức năng lần lượt trên BDD100K, CoVLA và Waymo E2E theo quyền truy cập từng nguồn. Đối chiếu mô tả và kết quả tìm kiếm với bằng chứng trong video. |
 | Tuần 5–6 | Trình diễn tìm cảnh hiếm và mô tả kiểu CoVLA. Báo cáo Precision@K, Recall@K, độ chính xác, độ đầy đủ sự kiện và tính nhất quán theo thời gian. |

@@ -1,6 +1,8 @@
-# Phiếu chấm thử độc lập trên hai cảnh dev · D1 0.4
+# Phiếu chấm độc lập trên dev · D1 0.4
 
-Mỗi người chấm dùng một bản riêng trong `data/` trên máy có quyền. Chỉ dùng cùng hai cảnh mà **cả hai** được phép xem và chưa biết đáp án. Không chuyển dữ liệu gốc giữa các máy. Không ghi khóa mẫu, đường dẫn hoặc phiếu đã điền vào Git. Nếu chưa đủ quyền, có thể tập thao tác trên giả lập và phải ghi rõ giới hạn đó.
+Mỗi người lưu một phiếu cho từng cảnh được giao trong `data/` trên máy có quyền. Cả hai người trong cặp phải được phép xem cảnh đó và chưa biết đáp án. Giữ kín dữ liệu gốc. Không đưa khóa mẫu, đường dẫn hoặc phiếu đã điền vào Git. Nếu thiếu quyền, ghi rõ giới hạn và chỉ tập trên giả lập.
+
+Theo [lịch chấm Phase 2](../../Phase-2.md#phan-cap), ngày 12 Chi và Bình chấm dev-1, Bình và Chiến chấm dev-2. Lưu đủ bốn bản trước 14:00. Học đối chiếu lúc 16:00. Với [kho ngày 16–17](../../Phase-2.md#kho-truy-xuat), dùng phần quan sát và truy xuất cho mọi cặp ý định–đoạn, kể cả ngoài Top K. Khi chấm mù RQ3, Chi và Chiến mỗi người lưu một phiếu cho cả hai bản ẩn mã trên cùng clip, theo thứ tự riêng. Bình giữ khóa. Tách checklist giả lập 16 mục khỏi các phiếu này.
 
 ## 1. Khóa đầu vào
 
@@ -11,6 +13,8 @@ Mỗi người chấm dùng một bản riêng trong `data/` trên máy có quy�
 | Phiên bản D1, taxonomy, bộ truy vấn, ngôn ngữ | |
 | Phiên bản danh sách cảnh, họ truy vấn và cấu hình được giao | |
 | Thời điểm khóa phần quan sát, thời điểm lưu phiếu gốc | |
+| Đợt, mã cảnh trung tính, mã và thứ tự bản ẩn danh nếu chấm RQ3 | |
+| Giờ lưu hạng kín, mã băm nếu chấm truy xuất, giờ khóa phiếu | |
 
 Giữ cùng cảnh gốc, các góc máy và các cửa sổ ở cùng phía khi chia tập. Ghi đủ năm thành phần khóa cho mỗi đoạn. Thêm dòng nếu có nhiều đoạn. Không mở caption, xếp hạng, gợi ý sàng lọc, đáp án hoặc phiếu của người khác khi lập bảng quan sát.
 
@@ -41,8 +45,9 @@ Tách nhận xét được nói rõ, gộp trùng, đối chiếu theo đúng ch
 |---|---|---|---|---|---|
 | | | | | | |
 
-## 4. Sau khi cả hai người đã lưu phiếu
+## 4. Sau khi hai người chấm đã lưu phiếu
 
-1. T4-01 và T4-04 giữ nguyên hai bản gốc. Ghi số phút lập quan sát và chấm từng phần. Đối chiếu cùng phiên bản, ngày giờ, số cặp đã xét, số chưa rõ, bất đồng, lý do, người phân xử và kết luận trong một bản mới.
-2. T4-04 đối chiếu [quy tắc chấm](../../Nghien-cuu/06-danh-gia.md) rồi kiểm [schema qrels 0.1](qrels.schema.json). Lượt này dùng `dev`. Không nhập các cảnh này vào `eval_holdout`. Giữ bảng nối khóa D1 riêng nếu mã đoạn trùng giữa các camera hoặc nguồn.
-3. Nếu một kết luận chưa biểu diễn được trong qrels, giữ phiếu gốc và ghi nguyên nhân hoãn. Không gán biên giả cho ảnh đơn hay biến thiếu bằng chứng thành đáp án rỗng. T4-02 lưu kết quả tìm kiếm trước khi mở đáp án. Tách điểm của lượt thử khỏi điểm nghiệm thu.
+1. Mỗi người giữ nguyên bản gốc, ghi phút lập quan sát và chấm từng phần. Khi xét truy xuất, chương trình lưu hạng kín trước khi chấm. Người chấm chỉ nhận mã băm và giờ lưu. Học kiểm đủ hai bản mỗi cảnh, cùng phiên bản, số cặp đã xét và số chưa rõ trước khi cho mở hạng. Học ghi bất đồng, lý do và kết luận phân xử vào bản mới, không tự gán nhãn.
+2. T4-04 đối chiếu [quy tắc chấm](../../Nghien-cuu/06-danh-gia.md) rồi kiểm [schema qrels 0.1](qrels.schema.json). Lượt này dùng `dev`. Không nhập các cảnh này vào `eval_holdout`. Lưu riêng bảng ghép từng hạng với đủ năm trường khóa D1, vai và lần xảy ra, kể cả khi mã đoạn duy nhất. Bình rà bảng ghép. Kiểm [bốn ca giả lập](../../Phase-2.md#ghep-d3) trước khi báo điểm D3.
+3. Nếu một kết luận chưa biểu diễn được trong qrels, giữ phiếu gốc và ghi nguyên nhân hoãn. Không gán biên giả cho ảnh đơn hay biến thiếu bằng chứng thành đáp án rỗng. Báo riêng số cặp thiếu phán xét. Tách điểm của lượt thử khỏi điểm nghiệm thu.
+4. Với RQ3, chấm từng bản theo mã trung tính. Lưu cả bản trống hoặc phần chưa rõ. Hạn khóa hai phiếu là 13:30 ngày 18. Chỉ khi đủ hai bản Bình mới giao khóa cho Học lúc 14:30. Nếu lộ nhánh, ghi nhận lượt hỏng và xử lý theo [quy trình ngày 18](../../Phase-2.md#ngay-18).

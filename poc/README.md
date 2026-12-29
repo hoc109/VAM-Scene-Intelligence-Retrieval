@@ -98,7 +98,9 @@ python -B -X utf8 -m poc review --out $sheet
 Write-Output $sheet, $report
 ```
 
-T4-01 và T4-04 tạo hai phiếu riêng. Mỗi người ghi `reviewer`, điền `ratings` của từng mục bằng `pass`, `fail`, `unknown` hoặc `na` và ghi nguồn, mốc, lý do trong `note`. Giữ null khi chưa chấm. Chấm tính đúng và đủ của mô tả, tính phù hợp của truy xuất. Ghi nhận xét về khuyến nghị riêng trong ghi chú. Sau khi lưu UTF-8, chạy `python -B -X utf8 -m poc evaluate --review $sheet`. Trình chấm kiểm cấu hình và đầu ra trùng với phiếu trước khi thống kê. Đối chiếu hai bản gốc theo [quy trình chấm đôi](../Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/06-danh-gia.md).
+Trong [ngày 19 của Phase 2](../Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#ngay-19), T4-01 rà một checklist giả lập gồm 3 mô tả và 13 truy vấn. Người rà ghi `reviewer`, điền `ratings` của từng mục bằng `pass`, `fail`, `unknown` hoặc `na` và ghi nguồn, mốc, lý do trong `note`. Giữ null khi chưa chấm. Chấm tính đúng và đủ của mô tả, tính phù hợp của truy xuất. Ghi nhận xét về khuyến nghị riêng trong ghi chú. Sau khi lưu UTF-8, chạy `python -B -X utf8 -m poc evaluate --review $sheet`. Trình chấm kiểm cấu hình và đầu ra trùng với phiếu trước khi thống kê.
+
+Hồi quy mở rộng Q6–Q12, REG-01 và D01–D13 vi/en là [đầu việc riêng](../Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#hoi-quy) cần triển khai. Giữ nguyên mẫu số CLI hiện hành. Khi chấm trên cảnh thật, dùng [phiếu riêng theo cặp](../Scene%20Intelligence%20%26%20Retrieval/T4-04/phieu-cham/phieu-dev-D1-0.4.md) và [quy tắc đánh giá](../Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/06-danh-gia.md).
 
 **Báo cáo phát triển** · `synthetic_dev_only`, tiếng Việt, K = 3. Ba cảnh Chương 9 và năm biến thể kịch bản kiểm D04, D05/D06, D13. Chỉ lấy [đáp án](dev_reference.json) sau khi chạy hai PoC. Các tác nhân, nhãn, vai và mốc phải khớp chính xác trên tập nhỏ cố định.
 
