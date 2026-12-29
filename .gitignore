@@ -3,3 +3,7 @@
 
 # Báo cáo, phiếu ôn tập và các tệp xuất cục bộ.
 /output/
+/xlsx/
+
+# Giữ bản Excel Phase 1 ngoài Git nếu chép lại vào thư mục gốc.
+/Nhom 4 - Tien do 10 ngay dau.xlsx

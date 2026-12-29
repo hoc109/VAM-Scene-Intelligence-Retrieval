@@ -11,7 +11,7 @@ Nhóm 4 phát triển hai PoC dùng chung một kiến trúc để mô tả cả
 - **PoC 1 · Scene-to-Text** tạo mô tả kiểu CoVLA có đối tượng, tương tác, diễn biến và bằng chứng theo thời gian. Nhóm ghi riêng hành vi quan sát được của xe Ego và hành động đề xuất.
 - **PoC 2 · Text-to-Scene** xếp hạng các đoạn phù hợp với truy vấn, kèm khoảng thời gian, khung đại diện và lý do chọn. Nhóm quan tâm cả tình huống hiếm, khó và có nhiều tương tác.
 
-[**Nghiên cứu 10 ngày**](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/README.md) · [Giờ giao nhận](Scene%20Intelligence%20%26%20Retrieval/task.md#lich) · [Hướng dẫn ngày 1](Scene%20Intelligence%20%26%20Retrieval/Ngay-01/Huong-dan.md) · [Hồ sơ bàn giao](Scene%20Intelligence%20%26%20Retrieval/task.md#ban-giao) · [Mẫu Excel ngoại tuyến](Nhom%204%20-%20Tien%20do%2010%20ngay%20dau.xlsx)
+[**Nghiên cứu 10 ngày**](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/README.md) · [Giờ giao nhận](Scene%20Intelligence%20%26%20Retrieval/task.md#lich) · [Hướng dẫn ngày 1](Scene%20Intelligence%20%26%20Retrieval/Ngay-01/Huong-dan.md) · [Hồ sơ bàn giao](Scene%20Intelligence%20%26%20Retrieval/task.md#ban-giao)
 
 ## Kiến trúc và cách chạy
 
@@ -91,7 +91,7 @@ TF-IDF là mốc so sánh ban đầu. Đã so sánh với MiniLM trên hai mô t
 | T4-03 | Dữ liệu, chỉ mục, bộ lọc và cách mở lại đoạn | [Hồ sơ 15 mẫu](Scene%20Intelligence%20%26%20Retrieval/T4-03.md) |
 | T4-04 · Lead | Phân loại, đáp án tham chiếu, đánh giá và điều phối | [Lịch trưởng nhóm](Scene%20Intelligence%20%26%20Retrieval/T4-04.md#lich-lam-viec) |
 
-Nhóm cập nhật tiến độ trên Google Sheets nội bộ theo mã công việc **CV** và mốc bàn giao **BG**. Mẫu Excel trong repo dùng độc lập khi làm việc ngoại tuyến.
+Nhóm cập nhật tiến độ trên Google Sheets nội bộ theo mã công việc **CV** và mốc bàn giao **BG**. Các bản Excel ngoại tuyến lưu cục bộ trong `output/xlsx/`, ngoài Git.
 
 ## Lộ trình sáu tuần
 
