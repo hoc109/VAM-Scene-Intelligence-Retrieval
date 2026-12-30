@@ -4,6 +4,8 @@
 
 **Cập nhật 28/12/2026.** [ADR 0006](0006-phase2.md) chốt cấu hình làm việc của Lead. Tách lượt xuyên ngôn ngữ khỏi 36 lượt dự kiến. Ngưỡng chất lượng còn phụ thuộc baseline dev.
 
+**Cập nhật 30/12/2026.** [ADR 0007](0007-phase2-indexing.md) bổ sung cách tách lần sinh mới và đọc cache, báo chi phí D3 và ẩn dự đoán khi chấm. Giữ tập và mẫu số của 0006. [Người rà nhãn đầu vào](0007-phase2-indexing.md#gan-nhan) đứng ngoài cặp chấm cùng đoạn. [Đối chứng RQ2](../../Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#doi-chung-rq2) về thứ tự và Ego báo riêng, ngoài 4N lượt Q1/Q4.
+
 ## Bối cảnh
 
 Hai caption A/B và đáp án đã công khai. Điểm cao trên những ví dụ này chỉ kiểm tra cách áp dụng quy tắc. Nếu đưa bản dịch, camera khác hoặc cửa sổ từ cùng cảnh sang tập đánh giá độc lập, kết quả có thể bị ảnh hưởng bởi những gì nhóm đã dùng để phát triển.

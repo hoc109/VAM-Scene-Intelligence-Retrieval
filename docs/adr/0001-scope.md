@@ -2,6 +2,8 @@
 
 **Đang áp dụng** · Phạm vi chốt ngày 24/12/2026. [DL17](../../Scene%20Intelligence%20%26%20Retrieval/Team4_Research_and_Technical_Design.md#dl17) thay DL06. DL22–24 mô tả cách triển khai.
 
+**Cập nhật 30/12/2026.** [ADR 0007](0007-phase2-indexing.md) cụ thể hóa kiến trúc đích. Qwen sinh mô tả lúc lập chỉ mục. Tìm kiếm, phát lại và đường CPU độc lập với dịch vụ mô hình.
+
 ## Bối cảnh
 
 Trong sáu tuần, Nhóm 4 phải giải thích được một cảnh và tìm ngược từ câu hỏi về đúng đoạn. Mentor xác định từng nhóm tự triển khai. Hạ tầng GPU chung chưa được xác nhận. Nếu mỗi PoC tự định nghĩa camera và thời gian thì hai kết quả có thể chỉ về hai lần xảy ra khác nhau.

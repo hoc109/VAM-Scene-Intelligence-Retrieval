@@ -56,7 +56,7 @@ Dưới đây là kết quả rà soát kỹ thuật xuyên suốt `01-taxonomy.
 
 Xem [hồ sơ chuyển giai đoạn](../Phase-1.md#chuyen-giai-doan) để phân biệt phương án làm việc, quyết định đã xác nhận và điều kiện còn thiếu. Dung lượng tải mô hình khác bộ nhớ chạy thực tế.
 
-Lead đã chốt phạm vi làm việc tại [ADR 0006](../../docs/adr/0006-phase2.md). Các câu hỏi gốc bên dưới dùng để đối chiếu khi trình BG39. Chỉ đề nghị mentor xem xét phần cần hỗ trợ thêm hoặc thay đổi phạm vi.
+Lead đã chốt [ADR 0006](../../docs/adr/0006-phase2.md) và [ADR 0007](../../docs/adr/0007-phase2-indexing.md). Nhóm chủ động lấy tập con, dùng Drive theo nguồn và Qwen khi lập chỉ mục với trần 0 đồng. Học kiểm vùng Singapore và Free Quota Only tại BG44. Kiểm riêng [người rà nhãn](../Phase-2.md#gan-nhan) và tách [đối chứng RQ2](../Phase-2.md#doi-chung-rq2) khỏi 4N. Không cần hỏi lại mentor về ba lựa chọn này. Các câu hỏi gốc bên dưới dùng để đối chiếu khi trình BG39. Chỉ đề nghị mentor xem xét phần cần hỗ trợ thêm hoặc thay đổi phạm vi.
 
 ### Nhóm A · Dữ liệu nội bộ E2E Data Foundation & Chính sách bảo mật (Ưu tiên hỏi ngay Ngày 1–2)
 1. **Nguồn cấp phát & gói tập con của `BDD100K`, `CoVLA`, `Waymo E2E`**:

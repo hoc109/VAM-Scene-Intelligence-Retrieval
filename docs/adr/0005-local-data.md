@@ -4,6 +4,8 @@
 
 **Cập nhật 28/12/2026.** [ADR 0006](0006-phase2.md) thay phạm vi cá nhân bằng phạm vi bốn thành viên làm PoC trên máy được phép. Tiếp tục giữ quy tắc bảo mật, kiểm nguồn và lưu cục bộ dưới đây.
 
+**Cập nhật 30/12/2026.** [ADR 0007](0007-phase2-indexing.md) thay giới hạn nơi xử lý ở phần dưới cho tập con dùng trong Phase 2. Xét riêng Drive và từng dịch vụ theo nguồn. Vẫn giữ kín phiếu, hạn chế bản gốc, không huấn luyện hoặc phân phối lại.
+
 ## Bối cảnh ngày 25/12/2026
 
 Người dùng đã xác nhận quyền dùng cá nhân để nghiên cứu học thuật phi thương mại và giữ kín dữ liệu gốc. Việc đăng ký hoặc đọc được một gói trên máy cá nhân chưa xác nhận quyền của cả nhóm, doanh nghiệp, dịch vụ ngoài hoặc quyền dùng để huấn luyện.

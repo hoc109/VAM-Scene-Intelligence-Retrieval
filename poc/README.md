@@ -2,6 +2,8 @@
 
 [Kiến trúc 6 + 1](../Scene%20Intelligence%20%26%20Retrieval/Team4_Research_and_Technical_Design.md#ch12) · [Quy tắc chấm](../Scene%20Intelligence%20%26%20Retrieval/Team4_Research_and_Technical_Design.md#ch11) · [Theo dõi ba nguồn](../Scene%20Intelligence%20%26%20Retrieval/T4-03.md#cv07)
 
+**Phân biệt với kế hoạch Phase 2.** [ADR 0007](../docs/adr/0007-phase2-indexing.md) mô tả các phần cần triển khai ở [ngày 11–20](../Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#kien-truc). CLI hiện chưa đồng bộ Drive, gọi Qwen, đọc cache C1/C2 hoặc mở Streamlit. Không cần API key để chạy các lệnh dưới đây. D05/D06 và D09/D10 hiện là ca dev. [Thử bật/tắt riêng từng điều kiện RQ2](../Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#doi-chung-rq2) và [nhập nhãn CVAT](../Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#gan-nhan) là công việc Phase 2.
+
 Chạy từ thư mục gốc repo với Python 3.10 trong môi trường ảo. Các lệnh mặc định chạy cục bộ sau khi cài thư viện.
 
 ```powershell

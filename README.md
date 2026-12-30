@@ -6,7 +6,11 @@ Nhóm 4 phát triển hai PoC dùng chung một kiến trúc để mô tả cả
 
 [**Hồ sơ Phase 1 và 40 CV / 40 BG**](Scene%20Intelligence%20%26%20Retrieval/Phase-1.md) · [Nghiên cứu 15 mẫu](Scene%20Intelligence%20%26%20Retrieval/T4-03.md) · [Schema 0.4](Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/scene.schema.json)
 
-**Ngày 28/12/2026, Lead đã duyệt chuyển Phase 2.** Hoàn tất 40/40 CV nội bộ và 35/40 BG. BG36–40 chờ trình mentor. [Biên bản và việc đầu tuần 3](Scene%20Intelligence%20%26%20Retrieval/Phase-1.md#chuyen-giai-doan) · [Phạm vi PoC cục bộ](docs/adr/0006-phase2.md) · [Thử nghiệm vi↔en riêng](Scene%20Intelligence%20%26%20Retrieval/T4-02.md#kiem-tra-cheo)
+**Ngày 28/12/2026, Lead đã duyệt chuyển Phase 2.** Hoàn tất 40/40 CV nội bộ và 35/40 BG. BG36–40 chờ trình mentor. [Biên bản và việc đầu tuần 3](Scene%20Intelligence%20%26%20Retrieval/Phase-1.md#chuyen-giai-doan) · [Quyết định ngày 28/12](docs/adr/0006-phase2.md) · [Thử nghiệm vi↔en riêng](Scene%20Intelligence%20%26%20Retrieval/T4-02.md#kiem-tra-cheo)
+
+**Kiến trúc Phase 2 chốt ngày 30/12.** [ADR 0007](docs/adr/0007-phase2-indexing.md) tách khâu lập chỉ mục khỏi truy vấn. Qwen4-35B-A3B API sinh C1 khi cần và chỉ trong hạn mức miễn phí. Nhóm kiểm chứng thành C2, lưu riêng hai bản trong SQLite và lưu vector bằng NumPy. Parser vi/en, tìm và phát lại chạy cục bộ. [Bốn cải tiến và các mốc kiểm](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#kien-truc) là kế hoạch phát triển. Các lệnh CPU bên dưới vẫn dùng bản PoC hiện có.
+
+**Việc đầu tuần 3.** [Tuyển 20–25 đoạn ứng viên](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#chon-lo), kiểm hạn mức Singapore và thử công cụ từ ngày 11–13. [Gán nhãn bán tự động](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#gan-nhan) tận dụng nhãn nguồn. Người ngoài cặp chấm rà gợi ý trên phần thiếu. [Hai phép thử RQ2](Scene%20Intelligence%20%26%20Retrieval/Phase-2.md#doi-chung-rq2) kiểm riêng thứ tự và tín hiệu Ego.
 
 Đã kiểm 15 mẫu trên máy có quyền và đối chiếu 3.398 khóa ảnh hoặc mốc phát lại. Dữ liệu gốc cùng các tệp phân tích chi tiết chỉ nằm trong `data/` do Git bỏ qua. Trên máy có mẫu, mở `data/phase1/index.html`. Trên bản sao công khai, dùng ba cảnh giả lập và lệnh ở cuối hồ sơ Phase 1.
 
@@ -36,7 +40,7 @@ Kết quả mong đợi là mô tả S-C có phần đề xuất riêng, một k
 
 `evaluate` báo 11 lượt có đáp án và hai ca đối chứng. `review` xuất phiếu cho 3 mô tả và 13 lượt tìm kiếm. Điểm kiểm thử trên mẫu giả lập được tách khỏi kết quả chấm độc lập. Nhánh CLIP tùy chọn chạy trên tám ảnh `--fixture day01`.
 
-![Team 4 · Kiến trúc đích, hai PoC, đánh giá và phạm vi sau sáu tuần](docs/team4-architecture.svg)
+![Nhóm 4 · Kiến trúc Phase 2 từ D1 qua hai PoC tới đánh giá D3](docs/team4-architecture.svg)
 
 ## Trọng tâm hai tuần đầu
 

@@ -2,6 +2,8 @@
 
 **Đang áp dụng** · 24–25/12/2026 · DL03, DL05, DL10–13, DL24. [Quy tắc truy vấn](../../Scene%20Intelligence%20%26%20Retrieval/Team4_Research_and_Technical_Design.md#gate) · [Đối chứng thực nghiệm](../../Scene%20Intelligence%20%26%20Retrieval/Nghien-cuu/07-thuc-nghiem.md)
 
+**Cập nhật 30/12/2026.** [ADR 0007](0007-phase2-indexing.md) bổ sung parser vi/en, lọc C1 thành C2 và hai chỉ mục riêng. C1 chỉ dùng đối chứng ngoại tuyến. Các quy tắc trước Top K vẫn áp dụng. [Nhãn bán tự động](0007-phase2-indexing.md#gan-nhan) cần nguồn và mốc riêng. Hộp hoặc track chưa đủ chứng minh hành động.
+
 ## Bối cảnh và phương án
 
 Từ khóa giống nhau có thể mô tả thứ tự ngược nhau. Một khung có người đứng cạnh vạch cũng không chứng minh họ đứng đó suốt đoạn. Cắt Top K theo điểm rồi mới lọc có thể bỏ mất kết quả đúng ở hạng tiếp theo. Ở Q4 trên bộ ảnh Day 1, cả CLIP và TF-IDF ưu tiên A trước khi kiểm bằng chứng thời gian. B mới đáp ứng yêu cầu.
